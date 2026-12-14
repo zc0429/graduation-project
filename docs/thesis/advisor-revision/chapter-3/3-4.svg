@@ -1,1 +1,184 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1150" viewBox="0 0 1200 1150"><title>学生核心业务用例</title><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10z" fill="#304b55"/></marker><marker id="open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1L9 5L1 9" fill="none" stroke="#304b55" stroke-width="1.5"/></marker></defs><style>text{font-family:"Noto Sans CJK SC",sans-serif;text-anchor:middle;fill:#172c37}</style><rect width="100%" height="100%" fill="white"/><rect x="220" y="28" width="952" height="1094" rx="5" fill="#fbfcfc" stroke="#617683"/><text x="690" y="63.16" font-size="24" font-weight="600">错题分析与学习推荐平台</text><g transform="translate(104 128)" stroke="#304b55" stroke-width="2" fill="none"><circle cy="-31" r="10"/><path d="M0-21V5m-23-15h46m-23 15-17 22m17-22 17 22"/></g><polyline points="124,128 185,128 185,1091" fill="none" stroke="#304b55" stroke-width="1.8"/><polyline points="185,128 314,128" fill="none" stroke="#304b55" stroke-width="1.8"/><polyline points="185,235 314,235" fill="none" stroke="#304b55" stroke-width="1.8"/><polyline points="185,342 314,342" fill="none" stroke="#304b55" stroke-width="1.8"/><polyline points="185,449 314,449" fill="none" stroke="#304b55" stroke-width="1.8"/><polyline points="185,556 314,556" fill="none" stroke="#304b55" stroke-width="1.8"/><polyline points="185,663 314,663" fill="none" stroke="#304b55" stroke-width="1.8"/><polyline points="185,770 314,770" fill="none" stroke="#304b55" stroke-width="1.8"/><polyline points="185,877 314,877" fill="none" stroke="#304b55" stroke-width="1.8"/><polyline points="185,984 314,984" fill="none" stroke="#304b55" stroke-width="1.8"/><polyline points="185,1091 314,1091" fill="none" stroke="#304b55" stroke-width="1.8"/><polyline points="846,128 606,128" fill="none" stroke="#304b55" stroke-width="1.8" marker-end="url(#open)" stroke-dasharray="7 5"/><polyline points="606,235 846,235" fill="none" stroke="#304b55" stroke-width="1.8" marker-end="url(#open)" stroke-dasharray="7 5"/><polyline points="606,342 846,342" fill="none" stroke="#304b55" stroke-width="1.8" marker-end="url(#open)" stroke-dasharray="7 5"/><polyline points="846,449 606,449" fill="none" stroke="#304b55" stroke-width="1.8" marker-end="url(#open)" stroke-dasharray="7 5"/><polyline points="846,556 606,556" fill="none" stroke="#304b55" stroke-width="1.8" marker-end="url(#open)" stroke-dasharray="7 5"/><polyline points="606,663 846,663" fill="none" stroke="#304b55" stroke-width="1.8" marker-end="url(#open)" stroke-dasharray="7 5"/><polyline points="846,770 606,770" fill="none" stroke="#304b55" stroke-width="1.8" marker-end="url(#open)" stroke-dasharray="7 5"/><polyline points="846,877 606,877" fill="none" stroke="#304b55" stroke-width="1.8" marker-end="url(#open)" stroke-dasharray="7 5"/><g stroke="#304b55" stroke-width="1.8"><ellipse cx="460" cy="128" rx="146.0" ry="37.0" fill="white"/></g><text x="460" y="134.8" font-size="20" font-weight="400">录入本人错题 · FR04</text><g stroke="#304b55" stroke-width="1.8"><ellipse cx="992" cy="128" rx="146.0" ry="37.0" fill="white"/></g><text x="992" y="134.8" font-size="20" font-weight="400">图片辅助录入 · FR04</text><g stroke="#304b55" stroke-width="1.8"><ellipse cx="460" cy="235" rx="146.0" ry="37.0" fill="white"/></g><text x="460" y="241.8" font-size="20" font-weight="400">录入时确认题目 · FR04</text><g stroke="#304b55" stroke-width="1.8"><ellipse cx="992" cy="235" rx="146.0" ry="37.0" fill="white"/></g><text x="992" y="241.8" font-size="20" font-weight="400">建立固定复习节点 · FR09</text><g stroke="#304b55" stroke-width="1.8"><ellipse cx="460" cy="342" rx="146.0" ry="37.0" fill="white"/></g><text x="460" y="348.8" font-size="20" font-weight="400">分析错题 · FR05</text><g stroke="#304b55" stroke-width="1.8"><ellipse cx="992" cy="342" rx="146.0" ry="37.0" fill="white"/></g><text x="992" y="348.8" font-size="20" font-weight="400">检索本人参考题 · FR05</text><g stroke="#304b55" stroke-width="1.8"><ellipse cx="460" cy="449" rx="146.0" ry="37.0" fill="white"/></g><text x="460" y="455.8" font-size="20" font-weight="400">学习知识内容 · FR06</text><g stroke="#304b55" stroke-width="1.8"><ellipse cx="992" cy="449" rx="146.0" ry="37.0" fill="white"/></g><text x="992" y="455.8" font-size="20" font-weight="400">补充缺少的讲解 · FR06</text><g stroke="#304b55" stroke-width="1.8"><ellipse cx="460" cy="556" rx="146.0" ry="37.0" fill="white"/></g><text x="460" y="562.8" font-size="20" font-weight="400">继续练习 · FR08</text><g stroke="#304b55" stroke-width="1.8"><ellipse cx="992" cy="556" rx="146.0" ry="37.0" fill="white"/></g><text x="992" y="562.8" font-size="20" font-weight="400">耗尽后补充变式 · FR08</text><g stroke="#304b55" stroke-width="1.8"><ellipse cx="460" cy="663" rx="146.0" ry="37.0" fill="white"/></g><text x="460" y="669.8" font-size="20" font-weight="400">提交并查看作答 · FR10</text><g stroke="#304b55" stroke-width="1.8"><ellipse cx="992" cy="663" rx="146.0" ry="37.0" fill="white"/></g><text x="992" y="669.8" font-size="20" font-weight="400">保存自评并更新分值 · FR10</text><g stroke="#304b55" stroke-width="1.8"><ellipse cx="460" cy="770" rx="146.0" ry="37.0" fill="white"/></g><text x="460" y="776.8" font-size="20" font-weight="400">查询复习任务 · FR09</text><g stroke="#304b55" stroke-width="1.8"><ellipse cx="992" cy="770" rx="146.0" ry="37.0" fill="white"/></g><text x="992" y="776.8" font-size="20" font-weight="400">确认所选任务完成 · FR09</text><g stroke="#304b55" stroke-width="1.8"><ellipse cx="460" cy="877" rx="146.0" ry="37.0" fill="white"/></g><text x="460" y="883.8" font-size="20" font-weight="400">管理本人错题 · FR04</text><g stroke="#304b55" stroke-width="1.8"><ellipse cx="992" cy="877" rx="146.0" ry="37.0" fill="white"/></g><text x="992" y="883.8" font-size="20" font-weight="400">按筛选导出 · FR12</text><g stroke="#304b55" stroke-width="1.8"><ellipse cx="460" cy="984" rx="146.0" ry="37.0" fill="white"/></g><text x="460" y="990.8" font-size="20" font-weight="400">查找相似题 · FR07</text><g stroke="#304b55" stroke-width="1.8"><ellipse cx="460" cy="1091" rx="146.0" ry="37.0" fill="white"/></g><text x="460" y="1097.8" font-size="20" font-weight="400">查看个人学情 · FR11</text><text x="104" y="185.14" font-size="21" font-weight="400">学生</text><rect x="672" y="102" width="108" height="22" fill="white"/><text x="726" y="119.12" font-size="18" font-weight="400">«extend»</text><rect x="672" y="209" width="108" height="22" fill="white"/><text x="726" y="226.12" font-size="18" font-weight="400">«include»</text><rect x="672" y="316" width="108" height="22" fill="white"/><text x="726" y="333.12" font-size="18" font-weight="400">«include»</text><rect x="672" y="423" width="108" height="22" fill="white"/><text x="726" y="440.12" font-size="18" font-weight="400">«extend»</text><rect x="672" y="530" width="108" height="22" fill="white"/><text x="726" y="547.12" font-size="18" font-weight="400">«extend»</text><rect x="672" y="637" width="108" height="22" fill="white"/><text x="726" y="654.12" font-size="18" font-weight="400">«include»</text><rect x="672" y="744" width="108" height="22" fill="white"/><text x="726" y="761.12" font-size="18" font-weight="400">«extend»</text><rect x="672" y="851" width="108" height="22" fill="white"/><text x="726" y="868.12" font-size="18" font-weight="400">«extend»</text></svg>
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1220" height="1248" viewBox="0 0 1220 1248">
+  <desc>学生核心业务，含两端共用用例和端侧差异。</desc>
+  <defs>
+    <marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 Z" fill="#27313a" stroke="#27313a" stroke-width="1.2"/>
+    </marker>
+    <marker id="open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#27313a" stroke-width="1.2"/>
+    </marker>
+  </defs>
+  <rect width="1220" height="1248" fill="#fff"/>
+  <rect x="218" y="25" width="977" height="1198" fill="#fafbfb" stroke="#27313a" stroke-width="1.8"/>
+  <text x="707" y="51" text-anchor="middle" fill="#1d2730" font-family="SimSun, Noto Serif CJK SC, serif" font-size="24" font-weight="600">
+    <tspan x="707" y="59.4">错题分析与学习推荐平台</tspan>
+  </text>
+  <ellipse cx="462" cy="114" rx="187" ry="33" fill="#fff" stroke="#27313a" stroke-width="1.5"/>
+  <text x="462" y="114" text-anchor="middle" fill="#1d2730" font-family="SimSun, Noto Serif CJK SC, serif" font-size="21" font-weight="400">
+    <tspan x="462" y="108.54">录入本人错题</tspan>
+    <tspan x="462" y="134.16">两端 FR04</tspan>
+  </text>
+  <ellipse cx="960" cy="114" rx="192" ry="33" fill="#fff" stroke="#27313a" stroke-width="1.5"/>
+  <text x="960" y="114" text-anchor="middle" fill="#1d2730" font-family="SimSun, Noto Serif CJK SC, serif" font-size="21" font-weight="400">
+    <tspan x="960" y="108.54">选题图辅助录入</tspan>
+    <tspan x="960" y="134.16">两端 FR04</tspan>
+  </text>
+  <polyline points="768,114 649,114" fill="none" stroke="#27313a" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#open)" stroke-dasharray="6 4"/>
+  <text x="708.5" y="98" text-anchor="middle" fill="#1d2730" font-family="SimSun, Noto Serif CJK SC, serif" font-size="18" font-weight="400" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">
+    <tspan x="708.5" y="104.3">«extend»</tspan>
+  </text>
+  <ellipse cx="462" cy="203" rx="187" ry="33" fill="#fff" stroke="#27313a" stroke-width="1.5"/>
+  <text x="462" y="203" text-anchor="middle" fill="#1d2730" font-family="SimSun, Noto Serif CJK SC, serif" font-size="21" font-weight="400">
+    <tspan x="462" y="197.54">提交并保存错题</tspan>
+    <tspan x="462" y="223.16">两端 FR04</tspan>
+  </text>
+  <ellipse cx="960" cy="203" rx="192" ry="33" fill="#fff" stroke="#27313a" stroke-width="1.5"/>
+  <text x="960" y="203" text-anchor="middle" fill="#1d2730" font-family="SimSun, Noto Serif CJK SC, serif" font-size="21" font-weight="400">
+    <tspan x="960" y="197.54">建立固定复习节点</tspan>
+    <tspan x="960" y="223.16">两端 FR09</tspan>
+  </text>
+  <polyline points="649,203 768,203" fill="none" stroke="#27313a" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#open)" stroke-dasharray="6 4"/>
+  <text x="708.5" y="187" text-anchor="middle" fill="#1d2730" font-family="SimSun, Noto Serif CJK SC, serif" font-size="18" font-weight="400" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">
+    <tspan x="708.5" y="193.3">«include»</tspan>
+  </text>
+  <ellipse cx="462" cy="292" rx="187" ry="33" fill="#fff" stroke="#27313a" stroke-width="1.5"/>
+  <text x="462" y="292" text-anchor="middle" fill="#1d2730" font-family="SimSun, Noto Serif CJK SC, serif" font-size="21" font-weight="400">
+    <tspan x="462" y="286.54">筛选和回看本人错题</tspan>
+    <tspan x="462" y="312.16">两端 FR04</tspan>
+  </text>
+  <ellipse cx="960" cy="292" rx="192" ry="33" fill="#fff" stroke="#27313a" stroke-width="1.5"/>
+  <text x="960" y="292" text-anchor="middle" fill="#1d2730" font-family="SimSun, Noto Serif CJK SC, serif" font-size="21" font-weight="400">
+    <tspan x="960" y="286.54">编辑、删除或导出所选资料</tspan>
+    <tspan x="960" y="312.16">PC 端 FR04／FR12</tspan>
+  </text>
+  <polyline points="768,292 649,292" fill="none" stroke="#27313a" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#open)" stroke-dasharray="6 4"/>
+  <text x="708.5" y="276" text-anchor="middle" fill="#1d2730" font-family="SimSun, Noto Serif CJK SC, serif" font-size="18" font-weight="400" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">
+    <tspan x="708.5" y="282.3">«extend»</tspan>
+  </text>
+  <ellipse cx="462" cy="381" rx="187" ry="33" fill="#fff" stroke="#27313a" stroke-width="1.5"/>
+  <text x="462" y="381" text-anchor="middle" fill="#1d2730" font-family="SimSun, Noto Serif CJK SC, serif" font-size="21" font-weight="400">
+    <tspan x="462" y="375.54">发起或重试解析</tspan>
+    <tspan x="462" y="401.16">两端 FR05</tspan>
+  </text>
+  <ellipse cx="960" cy="381" rx="192" ry="33" fill="#fff" stroke="#27313a" stroke-width="1.5"/>
+  <text x="960" y="381" text-anchor="middle" fill="#1d2730" font-family="SimSun, Noto Serif CJK SC, serif" font-size="21" font-weight="400">
+    <tspan x="960" y="375.54">检索本人参考题以准备上下文</tspan>
+    <tspan x="960" y="401.16">平台 FR05</tspan>
+  </text>
+  <polyline points="649,381 768,381" fill="none" stroke="#27313a" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#open)" stroke-dasharray="6 4"/>
+  <text x="708.5" y="365" text-anchor="middle" fill="#1d2730" font-family="SimSun, Noto Serif CJK SC, serif" font-size="18" font-weight="400" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">
+    <tspan x="708.5" y="371.3">«include»</tspan>
+  </text>
+  <ellipse cx="462" cy="470" rx="187" ry="33" fill="#fff" stroke="#27313a" stroke-width="1.5"/>
+  <text x="462" y="470" text-anchor="middle" fill="#1d2730" font-family="SimSun, Noto Serif CJK SC, serif" font-size="21" font-weight="400">
+    <tspan x="462" y="464.54">查看状态和解析</tspan>
+    <tspan x="462" y="490.16">两端 FR05</tspan>
+  </text>
+  <ellipse cx="960" cy="470" rx="192" ry="33" fill="#fff" stroke="#27313a" stroke-width="1.5"/>
+  <text x="960" y="470" text-anchor="middle" fill="#1d2730" font-family="SimSun, Noto Serif CJK SC, serif" font-size="21" font-weight="400">
+    <tspan x="960" y="464.54">查看实际参考题标识</tspan>
+    <tspan x="960" y="490.16">PC 端 FR05</tspan>
+  </text>
+  <polyline points="768,470 649,470" fill="none" stroke="#27313a" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#open)" stroke-dasharray="6 4"/>
+  <text x="708.5" y="454" text-anchor="middle" fill="#1d2730" font-family="SimSun, Noto Serif CJK SC, serif" font-size="18" font-weight="400" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">
+    <tspan x="708.5" y="460.3">«extend»</tspan>
+  </text>
+  <ellipse cx="462" cy="559" rx="187" ry="33" fill="#fff" stroke="#27313a" stroke-width="1.5"/>
+  <text x="462" y="559" text-anchor="middle" fill="#1d2730" font-family="SimSun, Noto Serif CJK SC, serif" font-size="21" font-weight="400">
+    <tspan x="462" y="553.54">学习知识内容</tspan>
+    <tspan x="462" y="579.16">两端 FR06</tspan>
+  </text>
+  <ellipse cx="960" cy="559" rx="192" ry="33" fill="#fff" stroke="#27313a" stroke-width="1.5"/>
+  <text x="960" y="559" text-anchor="middle" fill="#1d2730" font-family="SimSun, Noto Serif CJK SC, serif" font-size="21" font-weight="400">
+    <tspan x="960" y="553.54">缺少讲解时补充资源</tspan>
+    <tspan x="960" y="579.16">两端 FR06</tspan>
+  </text>
+  <polyline points="768,559 649,559" fill="none" stroke="#27313a" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#open)" stroke-dasharray="6 4"/>
+  <text x="708.5" y="543" text-anchor="middle" fill="#1d2730" font-family="SimSun, Noto Serif CJK SC, serif" font-size="18" font-weight="400" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">
+    <tspan x="708.5" y="549.3">«extend»</tspan>
+  </text>
+  <ellipse cx="462" cy="648" rx="187" ry="33" fill="#fff" stroke="#27313a" stroke-width="1.5"/>
+  <text x="462" y="648" text-anchor="middle" fill="#1d2730" font-family="SimSun, Noto Serif CJK SC, serif" font-size="21" font-weight="400">
+    <tspan x="462" y="642.54">获取练习题</tspan>
+    <tspan x="462" y="668.16">两端 FR08</tspan>
+  </text>
+  <ellipse cx="960" cy="648" rx="192" ry="33" fill="#fff" stroke="#27313a" stroke-width="1.5"/>
+  <text x="960" y="648" text-anchor="middle" fill="#1d2730" font-family="SimSun, Noto Serif CJK SC, serif" font-size="21" font-weight="400">
+    <tspan x="960" y="642.54">题池耗尽时补充变式</tspan>
+    <tspan x="960" y="668.16">两端 FR08</tspan>
+  </text>
+  <polyline points="768,648 649,648" fill="none" stroke="#27313a" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#open)" stroke-dasharray="6 4"/>
+  <text x="708.5" y="632" text-anchor="middle" fill="#1d2730" font-family="SimSun, Noto Serif CJK SC, serif" font-size="18" font-weight="400" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">
+    <tspan x="708.5" y="638.3">«extend»</tspan>
+  </text>
+  <ellipse cx="462" cy="737" rx="187" ry="33" fill="#fff" stroke="#27313a" stroke-width="1.5"/>
+  <text x="462" y="737" text-anchor="middle" fill="#1d2730" font-family="SimSun, Noto Serif CJK SC, serif" font-size="21" font-weight="400">
+    <tspan x="462" y="731.54">提交作答自评</tspan>
+    <tspan x="462" y="757.16">两端 FR10</tspan>
+  </text>
+  <ellipse cx="960" cy="737" rx="192" ry="33" fill="#fff" stroke="#27313a" stroke-width="1.5"/>
+  <text x="960" y="737" text-anchor="middle" fill="#1d2730" font-family="SimSun, Noto Serif CJK SC, serif" font-size="21" font-weight="400">
+    <tspan x="960" y="731.54">记录自评并更新分值</tspan>
+    <tspan x="960" y="757.16">两端 FR10</tspan>
+  </text>
+  <polyline points="649,737 768,737" fill="none" stroke="#27313a" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#open)" stroke-dasharray="6 4"/>
+  <text x="708.5" y="721" text-anchor="middle" fill="#1d2730" font-family="SimSun, Noto Serif CJK SC, serif" font-size="18" font-weight="400" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">
+    <tspan x="708.5" y="727.3">«include»</tspan>
+  </text>
+  <ellipse cx="462" cy="826" rx="187" ry="33" fill="#fff" stroke="#27313a" stroke-width="1.5"/>
+  <text x="462" y="826" text-anchor="middle" fill="#1d2730" font-family="SimSun, Noto Serif CJK SC, serif" font-size="21" font-weight="400">
+    <tspan x="462" y="820.54">查询任务并复习原题</tspan>
+    <tspan x="462" y="846.16">两端 FR09</tspan>
+  </text>
+  <ellipse cx="960" cy="826" rx="192" ry="33" fill="#fff" stroke="#27313a" stroke-width="1.5"/>
+  <text x="960" y="826" text-anchor="middle" fill="#1d2730" font-family="SimSun, Noto Serif CJK SC, serif" font-size="21" font-weight="400">
+    <tspan x="960" y="820.54">确认任务完成</tspan>
+    <tspan x="960" y="846.16">PC 确认／小程序回写</tspan>
+  </text>
+  <polyline points="768,826 649,826" fill="none" stroke="#27313a" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#open)" stroke-dasharray="6 4"/>
+  <text x="708.5" y="810" text-anchor="middle" fill="#1d2730" font-family="SimSun, Noto Serif CJK SC, serif" font-size="18" font-weight="400" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">
+    <tspan x="708.5" y="816.3">«extend»</tspan>
+  </text>
+  <ellipse cx="462" cy="915" rx="187" ry="33" fill="#fff" stroke="#27313a" stroke-width="1.5"/>
+  <text x="462" y="915" text-anchor="middle" fill="#1d2730" font-family="SimSun, Noto Serif CJK SC, serif" font-size="21" font-weight="400">
+    <tspan x="462" y="909.54">查本人相似题</tspan>
+    <tspan x="462" y="935.16">PC 端 FR07</tspan>
+  </text>
+  <ellipse cx="462" cy="1004" rx="187" ry="33" fill="#fff" stroke="#27313a" stroke-width="1.5"/>
+  <text x="462" y="1004" text-anchor="middle" fill="#1d2730" font-family="SimSun, Noto Serif CJK SC, serif" font-size="21" font-weight="400">
+    <tspan x="462" y="998.54">查进度和变式，或重做</tspan>
+    <tspan x="462" y="1024.16">PC 端 FR08</tspan>
+  </text>
+  <ellipse cx="462" cy="1093" rx="187" ry="33" fill="#fff" stroke="#27313a" stroke-width="1.5"/>
+  <text x="462" y="1093" text-anchor="middle" fill="#1d2730" font-family="SimSun, Noto Serif CJK SC, serif" font-size="21" font-weight="400">
+    <tspan x="462" y="1087.54">查练习历史</tspan>
+    <tspan x="462" y="1113.16">PC 端 FR10</tspan>
+  </text>
+  <ellipse cx="462" cy="1182" rx="187" ry="33" fill="#fff" stroke="#27313a" stroke-width="1.5"/>
+  <text x="462" y="1182" text-anchor="middle" fill="#1d2730" font-family="SimSun, Noto Serif CJK SC, serif" font-size="21" font-weight="400">
+    <tspan x="462" y="1176.54">查看个人学情</tspan>
+    <tspan x="462" y="1202.16">两端 FR11</tspan>
+  </text>
+  <circle cx="111" cy="87" r="8" stroke="#27313a" stroke-width="1.8" fill="white"/>
+  <polyline points="111,95 111,121" fill="none" stroke="#27313a" stroke-width="1.6" stroke-linejoin="round"/>
+  <polyline points="97,105 125,105" fill="none" stroke="#27313a" stroke-width="1.6" stroke-linejoin="round"/>
+  <polyline points="98,136 111,121 124,136" fill="none" stroke="#27313a" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="111" y="159" text-anchor="middle" fill="#1d2730" font-family="SimSun, Noto Serif CJK SC, serif" font-size="21" font-weight="400">
+    <tspan x="111" y="166.35">学生</tspan>
+  </text>
+  <polyline points="125,105 182,105 182,1182" fill="none" stroke="#27313a" stroke-width="1.6" stroke-linejoin="round"/>
+  <polyline points="182,114 275,114" fill="none" stroke="#27313a" stroke-width="1.6" stroke-linejoin="round"/>
+  <polyline points="182,203 275,203" fill="none" stroke="#27313a" stroke-width="1.6" stroke-linejoin="round"/>
+  <polyline points="182,292 275,292" fill="none" stroke="#27313a" stroke-width="1.6" stroke-linejoin="round"/>
+  <polyline points="182,381 275,381" fill="none" stroke="#27313a" stroke-width="1.6" stroke-linejoin="round"/>
+  <polyline points="182,470 275,470" fill="none" stroke="#27313a" stroke-width="1.6" stroke-linejoin="round"/>
+  <polyline points="182,559 275,559" fill="none" stroke="#27313a" stroke-width="1.6" stroke-linejoin="round"/>
+  <polyline points="182,648 275,648" fill="none" stroke="#27313a" stroke-width="1.6" stroke-linejoin="round"/>
+  <polyline points="182,737 275,737" fill="none" stroke="#27313a" stroke-width="1.6" stroke-linejoin="round"/>
+  <polyline points="182,826 275,826" fill="none" stroke="#27313a" stroke-width="1.6" stroke-linejoin="round"/>
+  <polyline points="182,915 275,915" fill="none" stroke="#27313a" stroke-width="1.6" stroke-linejoin="round"/>
+  <polyline points="182,1004 275,1004" fill="none" stroke="#27313a" stroke-width="1.6" stroke-linejoin="round"/>
+  <polyline points="182,1093 275,1093" fill="none" stroke="#27313a" stroke-width="1.6" stroke-linejoin="round"/>
+  <polyline points="182,1182 275,1182" fill="none" stroke="#27313a" stroke-width="1.6" stroke-linejoin="round"/>
+</svg>

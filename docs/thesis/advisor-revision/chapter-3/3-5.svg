@@ -1,1 +1,56 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="508" viewBox="0 0 1200 508"><title>教师学情用例</title><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10z" fill="#304b55"/></marker><marker id="open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1L9 5L1 9" fill="none" stroke="#304b55" stroke-width="1.5"/></marker></defs><style>text{font-family:"Noto Sans CJK SC",sans-serif;text-anchor:middle;fill:#172c37}</style><rect width="100%" height="100%" fill="white"/><rect x="220" y="28" width="952" height="452" rx="5" fill="#fbfcfc" stroke="#617683"/><text x="690" y="63.16" font-size="24" font-weight="600">错题分析与学习推荐平台</text><g transform="translate(104 132)" stroke="#304b55" stroke-width="2" fill="none"><circle cy="-31" r="10"/><path d="M0-21V5m-23-15h46m-23 15-17 22m17-22 17 22"/></g><polyline points="124,132 185,132 185,372" fill="none" stroke="#304b55" stroke-width="1.8"/><polyline points="185,132 314,132" fill="none" stroke="#304b55" stroke-width="1.8"/><polyline points="185,252 314,252" fill="none" stroke="#304b55" stroke-width="1.8"/><polyline points="185,372 314,372" fill="none" stroke="#304b55" stroke-width="1.8"/><polyline points="606,132 846,132" fill="none" stroke="#304b55" stroke-width="1.8" marker-end="url(#open)" stroke-dasharray="7 5"/><polyline points="606,252 846,252" fill="none" stroke="#304b55" stroke-width="1.8" marker-end="url(#open)" stroke-dasharray="7 5"/><polyline points="846,372 606,372" fill="none" stroke="#304b55" stroke-width="1.8" marker-end="url(#open)" stroke-dasharray="7 5"/><g stroke="#304b55" stroke-width="1.8"><ellipse cx="460" cy="132" rx="146.0" ry="37.0" fill="white"/></g><text x="460" y="138.8" font-size="20" font-weight="400">查看学情报告 · FR11</text><g stroke="#304b55" stroke-width="1.8"><ellipse cx="992" cy="132" rx="146.0" ry="37.0" fill="white"/></g><text x="992" y="138.8" font-size="20" font-weight="400">按全站范围汇总 · FR11</text><g stroke="#304b55" stroke-width="1.8"><ellipse cx="460" cy="252" rx="146.0" ry="37.0" fill="white"/></g><text x="460" y="258.8" font-size="20" font-weight="400">请求报告 · FR11</text><g stroke="#304b55" stroke-width="1.8"><ellipse cx="992" cy="252" rx="146.0" ry="37.0" fill="white"/></g><text x="992" y="258.8" font-size="20" font-weight="400">发送报告查看提示 · FR13</text><g stroke="#304b55" stroke-width="1.8"><ellipse cx="460" cy="372" rx="146.0" ry="37.0" fill="white"/></g><text x="460" y="378.8" font-size="20" font-weight="400">查阅公用信息 · FR02/03/14</text><g stroke="#304b55" stroke-width="1.8"><ellipse cx="992" cy="372" rx="146.0" ry="37.0" fill="white"/></g><text x="992" y="378.8" font-size="20" font-weight="400">按科目查知识点 · FR03</text><text x="104" y="189.14" font-size="21" font-weight="400">教师</text><rect x="672" y="106" width="108" height="22" fill="white"/><text x="726" y="123.12" font-size="18" font-weight="400">«include»</text><rect x="672" y="226" width="108" height="22" fill="white"/><text x="726" y="243.12" font-size="18" font-weight="400">«include»</text><rect x="672" y="346" width="108" height="22" fill="white"/><text x="726" y="363.12" font-size="18" font-weight="400">«extend»</text></svg>
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1220" height="283" viewBox="0 0 1220 283">
+  <desc>教师学情用例。教师在 PC 端查看及汇总系统学情。</desc>
+  <defs>
+    <marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 Z" fill="#27313a" stroke="#27313a" stroke-width="1.2"/>
+    </marker>
+    <marker id="open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#27313a" stroke-width="1.2"/>
+    </marker>
+  </defs>
+  <rect width="1220" height="283" fill="#fff"/>
+  <rect x="218" y="25" width="977" height="233" fill="#fafbfb" stroke="#27313a" stroke-width="1.8"/>
+  <text x="707" y="51" text-anchor="middle" fill="#1d2730" font-family="SimSun, Noto Serif CJK SC, serif" font-size="24" font-weight="600">
+    <tspan x="707" y="59.4">错题分析与学习推荐平台</tspan>
+  </text>
+  <ellipse cx="462" cy="120" rx="187" ry="33" fill="#fff" stroke="#27313a" stroke-width="1.5"/>
+  <text x="462" y="120" text-anchor="middle" fill="#1d2730" font-family="SimSun, Noto Serif CJK SC, serif" font-size="21" font-weight="400">
+    <tspan x="462" y="114.54">查看系统学情周报</tspan>
+    <tspan x="462" y="140.16">FR11</tspan>
+  </text>
+  <ellipse cx="960" cy="120" rx="192" ry="33" fill="#fff" stroke="#27313a" stroke-width="1.5"/>
+  <text x="960" y="120" text-anchor="middle" fill="#1d2730" font-family="SimSun, Noto Serif CJK SC, serif" font-size="21" font-weight="400">
+    <tspan x="960" y="114.54">读取记录并按系统范围汇总</tspan>
+    <tspan x="960" y="140.16">FR11</tspan>
+  </text>
+  <polyline points="649,120 768,120" fill="none" stroke="#27313a" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#open)" stroke-dasharray="6 4"/>
+  <text x="708.5" y="104" text-anchor="middle" fill="#1d2730" font-family="SimSun, Noto Serif CJK SC, serif" font-size="18" font-weight="400" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">
+    <tspan x="708.5" y="110.3">«include»</tspan>
+  </text>
+  <ellipse cx="462" cy="217" rx="187" ry="33" fill="#fff" stroke="#27313a" stroke-width="1.5"/>
+  <text x="462" y="217" text-anchor="middle" fill="#1d2730" font-family="SimSun, Noto Serif CJK SC, serif" font-size="21" font-weight="400">
+    <tspan x="462" y="211.54">主动汇总周报</tspan>
+    <tspan x="462" y="237.16">FR11</tspan>
+  </text>
+  <ellipse cx="960" cy="217" rx="192" ry="33" fill="#fff" stroke="#27313a" stroke-width="1.5"/>
+  <text x="960" y="217" text-anchor="middle" fill="#1d2730" font-family="SimSun, Noto Serif CJK SC, serif" font-size="21" font-weight="400">
+    <tspan x="960" y="211.54">登记周报查看提醒</tspan>
+    <tspan x="960" y="237.16">FR13</tspan>
+  </text>
+  <polyline points="649,217 768,217" fill="none" stroke="#27313a" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#open)" stroke-dasharray="6 4"/>
+  <text x="708.5" y="201" text-anchor="middle" fill="#1d2730" font-family="SimSun, Noto Serif CJK SC, serif" font-size="18" font-weight="400" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">
+    <tspan x="708.5" y="207.3">«include»</tspan>
+  </text>
+  <circle cx="111" cy="93" r="8" stroke="#27313a" stroke-width="1.8" fill="white"/>
+  <polyline points="111,101 111,127" fill="none" stroke="#27313a" stroke-width="1.6" stroke-linejoin="round"/>
+  <polyline points="97,111 125,111" fill="none" stroke="#27313a" stroke-width="1.6" stroke-linejoin="round"/>
+  <polyline points="98,142 111,127 124,142" fill="none" stroke="#27313a" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="111" y="165" text-anchor="middle" fill="#1d2730" font-family="SimSun, Noto Serif CJK SC, serif" font-size="21" font-weight="400">
+    <tspan x="111" y="159.54">教师</tspan>
+    <tspan x="111" y="185.16">PC 端</tspan>
+  </text>
+  <polyline points="125,111 182,111 182,217" fill="none" stroke="#27313a" stroke-width="1.6" stroke-linejoin="round"/>
+  <polyline points="182,120 275,120" fill="none" stroke="#27313a" stroke-width="1.6" stroke-linejoin="round"/>
+  <polyline points="182,217 275,217" fill="none" stroke="#27313a" stroke-width="1.6" stroke-linejoin="round"/>
+</svg>

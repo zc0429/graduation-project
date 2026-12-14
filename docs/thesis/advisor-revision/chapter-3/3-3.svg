@@ -1,1 +1,197 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="930" viewBox="0 0 1180 930"><title>公共操作、管理与学情查看</title><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10z" fill="#304b55"/></marker><marker id="open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1L9 5L1 9" fill="none" stroke="#304b55" stroke-width="1.5"/></marker></defs><style>text{font-family:"Noto Sans CJK SC",sans-serif;text-anchor:middle;fill:#172c37}</style><rect width="100%" height="100%" fill="white"/><rect x="24" y="25" width="542" height="880" fill="white" stroke="#617683"/><rect x="24" y="25" width="542" height="52" fill="#e8eef0" stroke="#617683"/><text x="295.0" y="59.5" font-size="25" font-weight="600">学生、教师及管理员（按标注角色发起）</text><rect x="566" y="25" width="590" height="880" fill="white" stroke="#617683"/><rect x="566" y="25" width="590" height="52" fill="#e8eef0" stroke="#617683"/><text x="861.0" y="59.5" font-size="25" font-weight="600">学习平台</text><polyline points="454.5,129 736,129" fill="none" stroke="#304b55" stroke-width="1.8" marker-end="url(#arrow)"/><polyline points="736,186 675,186 675,210 454.5,210" fill="none" stroke="#304b55" stroke-width="1.8" marker-end="url(#arrow)"/><polyline points="454.5,288 736,288" fill="none" stroke="#304b55" stroke-width="1.8" marker-end="url(#arrow)"/><polyline points="736,345 675,345 675,369 454.5,369" fill="none" stroke="#304b55" stroke-width="1.8" marker-end="url(#arrow)"/><polyline points="454.5,447 736,447" fill="none" stroke="#304b55" stroke-width="1.8" marker-end="url(#arrow)"/><polyline points="736,504 675,504 675,528 454.5,528" fill="none" stroke="#304b55" stroke-width="1.8" marker-end="url(#arrow)"/><polyline points="454.5,606 736,606" fill="none" stroke="#304b55" stroke-width="1.8" marker-end="url(#arrow)"/><polyline points="736,663 675,663 675,687 454.5,687" fill="none" stroke="#304b55" stroke-width="1.8" marker-end="url(#arrow)"/><polyline points="454.5,765 736,765" fill="none" stroke="#304b55" stroke-width="1.8" marker-end="url(#arrow)"/><polyline points="736,822 675,822 675,846 454.5,846" fill="none" stroke="#304b55" stroke-width="1.8" marker-end="url(#arrow)"/><g stroke="#304b55" stroke-width="1.8"><rect x="121.5" y="98.0" width="333" height="62" rx="7" fill="#e9f1f3"/></g><text x="288" y="123.54" font-size="21" font-weight="400">学生注册；各角色登录</text><text x="288" y="148.74" font-size="21" font-weight="400">查看或修改本人资料</text><g stroke="#304b55" stroke-width="1.8"><rect x="736.0" y="122.5" width="288" height="69" rx="7" fill="#e9f1f3"/></g><text x="880" y="151.54000000000002" font-size="21" font-weight="400">校验账户资料与凭据</text><text x="880" y="176.74" font-size="21" font-weight="400">读取或更新账户</text><g stroke="#304b55" stroke-width="1.8"><rect x="121.5" y="186.0" width="333" height="48" rx="7" fill="#e9f1f3"/></g><text x="288" y="217.14" font-size="21" font-weight="400">取得认证或资料结果</text><g stroke="#304b55" stroke-width="1.8"><rect x="121.5" y="257.0" width="333" height="62" rx="7" fill="#e9f1f3"/></g><text x="288" y="282.53999999999996" font-size="21" font-weight="400">管理员选择账号、科目、</text><text x="288" y="307.74" font-size="21" font-weight="400">知识点或公告事项</text><g stroke="#304b55" stroke-width="1.8"><rect x="736.0" y="281.5" width="288" height="69" rx="7" fill="#e9f1f3"/></g><text x="880" y="310.53999999999996" font-size="21" font-weight="400">核验角色与数据约束</text><text x="880" y="335.74" font-size="21" font-weight="400">查询、维护或发布</text><g stroke="#304b55" stroke-width="1.8"><rect x="121.5" y="345.0" width="333" height="48" rx="7" fill="#e9f1f3"/></g><text x="288" y="376.14" font-size="21" font-weight="400">管理员查看办理结果</text><g stroke="#304b55" stroke-width="1.8"><rect x="121.5" y="416.0" width="333" height="62" rx="7" fill="#e9f1f3"/></g><text x="288" y="454.14" font-size="21" font-weight="400">学生或教师请求学情</text><g stroke="#304b55" stroke-width="1.8"><rect x="736.0" y="440.5" width="288" height="69" rx="7" fill="#e9f1f3"/></g><text x="880" y="469.53999999999996" font-size="21" font-weight="400">校验身份并读取记录</text><text x="880" y="494.74" font-size="21" font-weight="400">按本人或系统范围聚合</text><g stroke="#304b55" stroke-width="1.8"><rect x="121.5" y="504.0" width="333" height="48" rx="7" fill="#e9f1f3"/></g><text x="288" y="535.14" font-size="21" font-weight="400">学生或教师查看报告</text><g stroke="#304b55" stroke-width="1.8"><rect x="121.5" y="575.0" width="333" height="62" rx="7" fill="#e9f1f3"/></g><text x="288" y="600.54" font-size="21" font-weight="400">各角色查看公告、个人消息</text><text x="288" y="625.74" font-size="21" font-weight="400">或提交已读操作</text><g stroke="#304b55" stroke-width="1.8"><rect x="736.0" y="599.5" width="288" height="69" rx="7" fill="#e9f1f3"/></g><text x="880" y="628.54" font-size="21" font-weight="400">读取公告、解析或复习提醒</text><text x="880" y="653.74" font-size="21" font-weight="400">处理消息未读和已读状态</text><g stroke="#304b55" stroke-width="1.8"><rect x="121.5" y="663.0" width="333" height="48" rx="7" fill="#e9f1f3"/></g><text x="288" y="694.14" font-size="21" font-weight="400">查看公告、消息或操作结果</text><g stroke="#304b55" stroke-width="1.8"><rect x="121.5" y="734.0" width="333" height="62" rx="7" fill="#e9f1f3"/></g><text x="288" y="772.14" font-size="21" font-weight="400">各角色查询科目与知识点</text><g stroke="#304b55" stroke-width="1.8"><rect x="736.0" y="758.5" width="288" height="69" rx="7" fill="#e9f1f3"/></g><text x="880" y="800.14" font-size="21" font-weight="400">读取科目及其知识点目录</text><g stroke="#304b55" stroke-width="1.8"><rect x="121.5" y="822.0" width="333" height="48" rx="7" fill="#e9f1f3"/></g><text x="288" y="853.14" font-size="21" font-weight="400">取得科目与归类选项</text><text x="606" y="118.12" font-size="18" font-weight="400">凭据／资料</text><text x="566" y="231.12" font-size="18" font-weight="400">状态／资料</text><text x="606" y="277.12" font-size="18" font-weight="400">查询／维护资料</text><text x="566" y="390.12" font-size="18" font-weight="400">处理结果</text><text x="606" y="436.12" font-size="18" font-weight="400">报告请求</text><text x="566" y="549.12" font-size="18" font-weight="400">统计／空状态</text><text x="606" y="595.12" font-size="18" font-weight="400">查询／已读请求</text><text x="566" y="708.12" font-size="18" font-weight="400">公告／消息／状态</text><text x="606" y="754.12" font-size="18" font-weight="400">分类查询</text><text x="566" y="867.12" font-size="18" font-weight="400">分类资料</text></svg>
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1220" height="1045" viewBox="0 0 1220 1045">
+  <desc>公共操作、管理与学情查看。四列分别标明处理职责。每组请求独立发起。</desc>
+  <defs>
+    <marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 Z" fill="#27313a" stroke="#27313a" stroke-width="1.2"/>
+    </marker>
+    <marker id="open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#27313a" stroke-width="1.2"/>
+    </marker>
+  </defs>
+  <rect width="1220" height="1045" fill="#fff"/>
+  <rect x="24" y="24" width="1172" height="45" fill="#e8ecef"/>
+  <line x1="316" x2="316" y1="24" y2="1021" stroke="#67747c" stroke-width="1.3"/>
+  <line x1="560" x2="560" y1="24" y2="1021" stroke="#67747c" stroke-width="1.3"/>
+  <line x1="817" x2="817" y1="24" y2="1021" stroke="#67747c" stroke-width="1.3"/>
+  <line x1="24" x2="1196" y1="292" y2="292" stroke="#8b949a" stroke-width="1.2" stroke-dasharray="6 5"/>
+  <line x1="24" x2="1196" y1="530" y2="530" stroke="#8b949a" stroke-width="1.2" stroke-dasharray="6 5"/>
+  <line x1="24" x2="1196" y1="751" y2="751" stroke="#8b949a" stroke-width="1.2" stroke-dasharray="6 5"/>
+  <line x1="24" x2="1196" y1="69" y2="69" stroke="#27313a" stroke-width="1.6"/>
+  <rect x="24" y="24" width="1172" height="997" fill="none" stroke="#27313a" stroke-width="1.8"/>
+  <text x="170.0" y="46" text-anchor="middle" fill="#1d2730" font-family="SimSun, Noto Serif CJK SC, serif" font-size="24" font-weight="600">
+    <tspan x="170.0" y="54.4">学生</tspan>
+  </text>
+  <text x="438.0" y="46" text-anchor="middle" fill="#1d2730" font-family="SimSun, Noto Serif CJK SC, serif" font-size="24" font-weight="600">
+    <tspan x="438.0" y="54.4">教师</tspan>
+  </text>
+  <text x="688.5" y="46" text-anchor="middle" fill="#1d2730" font-family="SimSun, Noto Serif CJK SC, serif" font-size="24" font-weight="600">
+    <tspan x="688.5" y="54.4">管理员</tspan>
+  </text>
+  <text x="1006.5" y="46" text-anchor="middle" fill="#1d2730" font-family="SimSun, Noto Serif CJK SC, serif" font-size="24" font-weight="600">
+    <tspan x="1006.5" y="54.4">学习平台</tspan>
+  </text>
+  <rect x="58.0" y="107.5" width="224" height="63" rx="4" stroke="#27313a" stroke-width="1.6" fill="#e9edf0"/>
+  <text x="170" y="139" text-anchor="middle" fill="#1d2730" font-family="SimSun, Noto Serif CJK SC, serif" font-size="20" font-weight="400">
+    <tspan x="170" y="146.0">学生注册 FR01</tspan>
+  </text>
+  <rect x="882.0" y="107.5" width="280" height="63" rx="4" stroke="#27313a" stroke-width="1.6" fill="#e9edf0"/>
+  <text x="1022" y="139" text-anchor="middle" fill="#1d2730" font-family="SimSun, Noto Serif CJK SC, serif" font-size="22" font-weight="400">
+    <tspan x="1022" y="146.7">校验并创建学生账号</tspan>
+  </text>
+  <polyline points="282,129 882,129" fill="none" stroke="#27313a" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#tip)"/>
+  <text x="582.0" y="114" text-anchor="middle" fill="#1d2730" font-family="SimSun, Noto Serif CJK SC, serif" font-size="18" font-weight="400" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">
+    <tspan x="582.0" y="120.3">注册资料</tspan>
+  </text>
+  <polyline points="882,151 282,151" fill="none" stroke="#27313a" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#tip)"/>
+  <text x="582.0" y="167" text-anchor="middle" fill="#1d2730" font-family="SimSun, Noto Serif CJK SC, serif" font-size="18" font-weight="400" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">
+    <tspan x="582.0" y="173.3">账户／错误</tspan>
+  </text>
+  <rect x="576.0" y="202.5" width="224" height="63" rx="4" stroke="#27313a" stroke-width="1.6" fill="#e9edf0"/>
+  <text x="688" y="234" text-anchor="middle" fill="#1d2730" font-family="SimSun, Noto Serif CJK SC, serif" font-size="20" font-weight="400">
+    <tspan x="688" y="228.8">各角色登录、查看或</tspan>
+    <tspan x="688" y="253.2">修改本人资料 FR01</tspan>
+  </text>
+  <rect x="882.0" y="202.5" width="280" height="63" rx="4" stroke="#27313a" stroke-width="1.6" fill="#e9edf0"/>
+  <text x="1022" y="234" text-anchor="middle" fill="#1d2730" font-family="SimSun, Noto Serif CJK SC, serif" font-size="22" font-weight="400">
+    <tspan x="1022" y="228.28">校验凭据、读取或更新</tspan>
+    <tspan x="1022" y="255.12">本人资料</tspan>
+  </text>
+  <polyline points="800,224 882,224" fill="none" stroke="#27313a" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#tip)"/>
+  <text x="841.0" y="209" text-anchor="middle" fill="#1d2730" font-family="SimSun, Noto Serif CJK SC, serif" font-size="18" font-weight="400" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">
+    <tspan x="841.0" y="215.3">凭据、资料</tspan>
+  </text>
+  <polyline points="882,246 800,246" fill="none" stroke="#27313a" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#tip)"/>
+  <text x="841.0" y="262" text-anchor="middle" fill="#1d2730" font-family="SimSun, Noto Serif CJK SC, serif" font-size="18" font-weight="400" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">
+    <tspan x="841.0" y="268.3">状态、资料</tspan>
+  </text>
+  <text x="654" y="275" text-anchor="middle" fill="#1d2730" font-family="SimSun, Noto Serif CJK SC, serif" font-size="19" font-weight="400">
+    <tspan x="654" y="281.65">退出时由操作端清除本地登录状态。</tspan>
+  </text>
+  <rect x="58.0" y="315.5" width="224" height="63" rx="4" stroke="#27313a" stroke-width="1.6" fill="#e9edf0"/>
+  <text x="170" y="347" text-anchor="middle" fill="#1d2730" font-family="SimSun, Noto Serif CJK SC, serif" font-size="20" font-weight="400">
+    <tspan x="170" y="341.8">查看公告、消息或标记已读</tspan>
+    <tspan x="170" y="366.2">FR13／FR14（以学生为例）</tspan>
+  </text>
+  <rect x="882.0" y="315.5" width="280" height="63" rx="4" stroke="#27313a" stroke-width="1.6" fill="#e9edf0"/>
+  <text x="1022" y="347" text-anchor="middle" fill="#1d2730" font-family="SimSun, Noto Serif CJK SC, serif" font-size="22" font-weight="400">
+    <tspan x="1022" y="341.28">读取公告或本人消息</tspan>
+    <tspan x="1022" y="368.12">处理未读数与已读标记</tspan>
+  </text>
+  <polyline points="282,337 882,337" fill="none" stroke="#27313a" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#tip)"/>
+  <text x="582.0" y="322" text-anchor="middle" fill="#1d2730" font-family="SimSun, Noto Serif CJK SC, serif" font-size="18" font-weight="400" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">
+    <tspan x="582.0" y="328.3">公告、消息查询或已读请求</tspan>
+  </text>
+  <polyline points="882,359 282,359" fill="none" stroke="#27313a" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#tip)"/>
+  <text x="582.0" y="375" text-anchor="middle" fill="#1d2730" font-family="SimSun, Noto Serif CJK SC, serif" font-size="18" font-weight="400" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">
+    <tspan x="582.0" y="381.3">公告、消息或处理结果</tspan>
+  </text>
+  <rect x="58.0" y="423.5" width="224" height="63" rx="4" stroke="#27313a" stroke-width="1.6" fill="#e9edf0"/>
+  <text x="170" y="455" text-anchor="middle" fill="#1d2730" font-family="SimSun, Noto Serif CJK SC, serif" font-size="20" font-weight="400">
+    <tspan x="170" y="449.8">查询科目与知识点</tspan>
+    <tspan x="170" y="474.2">FR02／FR03</tspan>
+  </text>
+  <rect x="882.0" y="423.5" width="280" height="63" rx="4" stroke="#27313a" stroke-width="1.6" fill="#e9edf0"/>
+  <text x="1022" y="455" text-anchor="middle" fill="#1d2730" font-family="SimSun, Noto Serif CJK SC, serif" font-size="22" font-weight="400">
+    <tspan x="1022" y="462.7">读取科目及知识点目录</tspan>
+  </text>
+  <polyline points="282,445 882,445" fill="none" stroke="#27313a" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#tip)"/>
+  <text x="582.0" y="430" text-anchor="middle" fill="#1d2730" font-family="SimSun, Noto Serif CJK SC, serif" font-size="18" font-weight="400" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">
+    <tspan x="582.0" y="436.3">目录查询</tspan>
+  </text>
+  <polyline points="882,467 282,467" fill="none" stroke="#27313a" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#tip)"/>
+  <text x="582.0" y="483" text-anchor="middle" fill="#1d2730" font-family="SimSun, Noto Serif CJK SC, serif" font-size="18" font-weight="400" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">
+    <tspan x="582.0" y="489.3">分类选项</tspan>
+  </text>
+  <text x="601" y="506" text-anchor="middle" fill="#1d2730" font-family="SimSun, Noto Serif CJK SC, serif" font-size="20" font-weight="400">
+    <tspan x="601" y="513.0">学生查科目时使用两端，知识点目录在 PC 端使用。</tspan>
+  </text>
+  <rect x="58.0" y="555.5" width="224" height="63" rx="4" stroke="#27313a" stroke-width="1.6" fill="#e9edf0"/>
+  <text x="170" y="587" text-anchor="middle" fill="#1d2730" font-family="SimSun, Noto Serif CJK SC, serif" font-size="20" font-weight="400">
+    <tspan x="170" y="581.8">查看个人学情</tspan>
+    <tspan x="170" y="606.2">FR11</tspan>
+  </text>
+  <rect x="882.0" y="555.5" width="280" height="63" rx="4" stroke="#27313a" stroke-width="1.6" fill="#e9edf0"/>
+  <text x="1022" y="587" text-anchor="middle" fill="#1d2730" font-family="SimSun, Noto Serif CJK SC, serif" font-size="22" font-weight="400">
+    <tspan x="1022" y="581.28">读取本人记录并汇总</tspan>
+    <tspan x="1022" y="608.12">主动汇总时写查看消息</tspan>
+  </text>
+  <polyline points="282,577 882,577" fill="none" stroke="#27313a" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#tip)"/>
+  <text x="582.0" y="562" text-anchor="middle" fill="#1d2730" font-family="SimSun, Noto Serif CJK SC, serif" font-size="18" font-weight="400" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">
+    <tspan x="582.0" y="568.3">个人概览／周报查询或汇总</tspan>
+  </text>
+  <polyline points="882,599 282,599" fill="none" stroke="#27313a" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#tip)"/>
+  <text x="582.0" y="615" text-anchor="middle" fill="#1d2730" font-family="SimSun, Noto Serif CJK SC, serif" font-size="18" font-weight="400" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">
+    <tspan x="582.0" y="621.3">个人统计／空结果</tspan>
+  </text>
+  <rect x="326.0" y="652.5" width="224" height="63" rx="4" stroke="#27313a" stroke-width="1.6" fill="#e9edf0"/>
+  <text x="438" y="684" text-anchor="middle" fill="#1d2730" font-family="SimSun, Noto Serif CJK SC, serif" font-size="20" font-weight="400">
+    <tspan x="438" y="678.8">查看或汇总周报</tspan>
+    <tspan x="438" y="703.2">FR11</tspan>
+  </text>
+  <rect x="882.0" y="652.5" width="280" height="63" rx="4" stroke="#27313a" stroke-width="1.6" fill="#e9edf0"/>
+  <text x="1022" y="684" text-anchor="middle" fill="#1d2730" font-family="SimSun, Noto Serif CJK SC, serif" font-size="22" font-weight="400">
+    <tspan x="1022" y="678.28">按系统范围汇总</tspan>
+    <tspan x="1022" y="705.12">主动汇总时写查看消息</tspan>
+  </text>
+  <polyline points="550,674 882,674" fill="none" stroke="#27313a" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#tip)"/>
+  <text x="716.0" y="659" text-anchor="middle" fill="#1d2730" font-family="SimSun, Noto Serif CJK SC, serif" font-size="18" font-weight="400" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">
+    <tspan x="716.0" y="665.3">周报查询／主动汇总请求</tspan>
+  </text>
+  <polyline points="882,696 550,696" fill="none" stroke="#27313a" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#tip)"/>
+  <text x="716.0" y="712" text-anchor="middle" fill="#1d2730" font-family="SimSun, Noto Serif CJK SC, serif" font-size="18" font-weight="400" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">
+    <tspan x="716.0" y="718.3">聚合统计／空结果</tspan>
+  </text>
+  <rect x="576.0" y="777.5" width="224" height="63" rx="4" stroke="#27313a" stroke-width="1.6" fill="#e9edf0"/>
+  <text x="688" y="809" text-anchor="middle" fill="#1d2730" font-family="SimSun, Noto Serif CJK SC, serif" font-size="20" font-weight="400">
+    <tspan x="688" y="803.8">查询或停用账号</tspan>
+    <tspan x="688" y="828.2">FR01</tspan>
+  </text>
+  <rect x="882.0" y="777.5" width="280" height="63" rx="4" stroke="#27313a" stroke-width="1.6" fill="#e9edf0"/>
+  <text x="1022" y="809" text-anchor="middle" fill="#1d2730" font-family="SimSun, Noto Serif CJK SC, serif" font-size="22" font-weight="400">
+    <tspan x="1022" y="803.28">校验角色及账号状态</tspan>
+    <tspan x="1022" y="830.12">查询或停用账号</tspan>
+  </text>
+  <polyline points="800,799 882,799" fill="none" stroke="#27313a" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#tip)"/>
+  <text x="841.0" y="784" text-anchor="middle" fill="#1d2730" font-family="SimSun, Noto Serif CJK SC, serif" font-size="18" font-weight="400" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">
+    <tspan x="841.0" y="790.3">账号资料</tspan>
+  </text>
+  <polyline points="882,821 800,821" fill="none" stroke="#27313a" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#tip)"/>
+  <text x="841.0" y="837" text-anchor="middle" fill="#1d2730" font-family="SimSun, Noto Serif CJK SC, serif" font-size="18" font-weight="400" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">
+    <tspan x="841.0" y="843.3">处理结果</tspan>
+  </text>
+  <rect x="576.0" y="858.5" width="224" height="63" rx="4" stroke="#27313a" stroke-width="1.6" fill="#e9edf0"/>
+  <text x="688" y="890" text-anchor="middle" fill="#1d2730" font-family="SimSun, Noto Serif CJK SC, serif" font-size="20" font-weight="400">
+    <tspan x="688" y="884.8">查询或维护科目、知识点</tspan>
+    <tspan x="688" y="909.2">FR02／FR03</tspan>
+  </text>
+  <rect x="882.0" y="858.5" width="280" height="63" rx="4" stroke="#27313a" stroke-width="1.6" fill="#e9edf0"/>
+  <text x="1022" y="890" text-anchor="middle" fill="#1d2730" font-family="SimSun, Noto Serif CJK SC, serif" font-size="22" font-weight="400">
+    <tspan x="1022" y="884.28">校验分类、检查引用</tspan>
+    <tspan x="1022" y="911.12">维护科目或知识点</tspan>
+  </text>
+  <polyline points="800,880 882,880" fill="none" stroke="#27313a" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#tip)"/>
+  <text x="841.0" y="865" text-anchor="middle" fill="#1d2730" font-family="SimSun, Noto Serif CJK SC, serif" font-size="18" font-weight="400" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">
+    <tspan x="841.0" y="871.3">分类资料</tspan>
+  </text>
+  <polyline points="882,902 800,902" fill="none" stroke="#27313a" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#tip)"/>
+  <text x="841.0" y="918" text-anchor="middle" fill="#1d2730" font-family="SimSun, Noto Serif CJK SC, serif" font-size="18" font-weight="400" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">
+    <tspan x="841.0" y="924.3">结果</tspan>
+  </text>
+  <rect x="576.0" y="949.5" width="224" height="63" rx="4" stroke="#27313a" stroke-width="1.6" fill="#e9edf0"/>
+  <text x="688" y="981" text-anchor="middle" fill="#1d2730" font-family="SimSun, Noto Serif CJK SC, serif" font-size="20" font-weight="400">
+    <tspan x="688" y="988.0">发布公告 FR14</tspan>
+  </text>
+  <rect x="882.0" y="949.5" width="280" height="63" rx="4" stroke="#27313a" stroke-width="1.6" fill="#e9edf0"/>
+  <text x="1022" y="981" text-anchor="middle" fill="#1d2730" font-family="SimSun, Noto Serif CJK SC, serif" font-size="22" font-weight="400">
+    <tspan x="1022" y="988.7">校验并保存公告</tspan>
+  </text>
+  <polyline points="800,971 882,971" fill="none" stroke="#27313a" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#tip)"/>
+  <text x="841.0" y="956" text-anchor="middle" fill="#1d2730" font-family="SimSun, Noto Serif CJK SC, serif" font-size="18" font-weight="400" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">
+    <tspan x="841.0" y="962.3">公告内容</tspan>
+  </text>
+  <polyline points="882,993 800,993" fill="none" stroke="#27313a" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#tip)"/>
+  <text x="841.0" y="1009" text-anchor="middle" fill="#1d2730" font-family="SimSun, Noto Serif CJK SC, serif" font-size="18" font-weight="400" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">
+    <tspan x="841.0" y="1015.3">发布结果</tspan>
+  </text>
+</svg>

@@ -1,1 +1,177 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="1110" viewBox="0 0 1180 1110"><title>错题录入与分析</title><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10z" fill="#304b55"/></marker><marker id="open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1L9 5L1 9" fill="none" stroke="#304b55" stroke-width="1.5"/></marker></defs><style>text{font-family:"Noto Sans CJK SC",sans-serif;text-anchor:middle;fill:#172c37}</style><rect width="100%" height="100%" fill="white"/><rect x="24" y="25" width="340" height="1060" fill="white" stroke="#617683"/><rect x="24" y="25" width="340" height="52" fill="#e8eef0" stroke="#617683"/><text x="194.0" y="59.5" font-size="25" font-weight="600">学生</text><rect x="364" y="25" width="434" height="1060" fill="white" stroke="#617683"/><rect x="364" y="25" width="434" height="52" fill="#e8eef0" stroke="#617683"/><text x="581.0" y="59.5" font-size="25" font-weight="600">学习平台</text><rect x="798" y="25" width="358" height="1060" fill="white" stroke="#617683"/><rect x="798" y="25" width="358" height="52" fill="#e8eef0" stroke="#617683"/><text x="977.0" y="59.5" font-size="25" font-weight="600">GLM 大模型</text><polyline points="195,151 195,188" fill="none" stroke="#304b55" stroke-width="1.8" marker-end="url(#arrow)"/><polyline points="320,218 452,218" fill="none" stroke="#304b55" stroke-width="1.8" marker-end="url(#arrow)"/><polyline points="702,218 852,218" fill="none" stroke="#304b55" stroke-width="1.8" marker-end="url(#arrow)"/><polyline points="977,250 977,319 702,319" fill="none" stroke="#304b55" stroke-width="1.8" marker-end="url(#arrow)"/><polyline points="452,319 320,319" fill="none" stroke="#304b55" stroke-width="1.8" marker-end="url(#arrow)"/><polyline points="195,250 195,288" fill="none" stroke="#304b55" stroke-width="1.8" marker-end="url(#arrow)"/><polyline points="195,350 195,389" fill="none" stroke="#304b55" stroke-width="1.8" marker-end="url(#arrow)"/><polyline points="320,420 452,420" fill="none" stroke="#304b55" stroke-width="1.8" marker-end="url(#arrow)"/><polyline points="577,451 577,530 320,530" fill="none" stroke="#304b55" stroke-width="1.8" marker-end="url(#arrow)"/><polyline points="320,545 577,545 577,604" fill="none" stroke="#304b55" stroke-width="1.8" marker-end="url(#arrow)"/><polyline points="702,635 852,635" fill="none" stroke="#304b55" stroke-width="1.8" marker-end="url(#arrow)"/><polyline points="977,666 977,735 702,735" fill="none" stroke="#304b55" stroke-width="1.8" marker-end="url(#arrow)"/><polyline points="452,735 320,735" fill="none" stroke="#304b55" stroke-width="1.8" marker-end="url(#arrow)"/><polyline points="195,561 195,704" fill="none" stroke="#304b55" stroke-width="1.8" marker-end="url(#arrow)"/><polyline points="70,530 48,530 48,319 70,319" fill="none" stroke="#304b55" stroke-width="1.8" marker-end="url(#arrow)"/><polyline points="320,749 413,749 413,651 452,651" fill="none" stroke="#304b55" stroke-width="1.8" marker-end="url(#arrow)"/><polyline points="195,766 195,824" fill="none" stroke="#304b55" stroke-width="1.8" marker-end="url(#arrow)"/><polyline points="320,855 452,855" fill="none" stroke="#304b55" stroke-width="1.8" marker-end="url(#arrow)"/><polyline points="195,886 195,914 577,914 577,939" fill="none" stroke="#304b55" stroke-width="1.8" marker-end="url(#arrow)"/><polyline points="452,970 320,970" fill="none" stroke="#304b55" stroke-width="1.8" marker-end="url(#arrow)"/><polyline points="577,886 577,895 716,895 716,1027 195,1027 195,1001" fill="none" stroke="#304b55" stroke-width="1.8" marker-end="url(#arrow)"/><g stroke="#304b55" stroke-width="1.8"><rect x="70.0" y="89.0" width="250" height="62" rx="7" fill="#e9f1f3"/></g><text x="195" y="127.14" font-size="21" font-weight="400">开始录入</text><g stroke="#304b55" stroke-width="1.8"><rect x="70.0" y="188.0" width="250" height="62" rx="7" fill="#e9f1f3"/></g><text x="195" y="226.14" font-size="21" font-weight="400">选择手录或图片</text><g stroke="#304b55" stroke-width="1.8"><rect x="452.0" y="188.0" width="250" height="62" rx="7" fill="#e9f1f3"/></g><text x="577" y="226.14" font-size="21" font-weight="400">检查题图并准备请求</text><g stroke="#304b55" stroke-width="1.8"><rect x="852.0" y="188.0" width="250" height="62" rx="7" fill="#e9f1f3"/></g><text x="977" y="226.14" font-size="21" font-weight="400">识别题图内容</text><g stroke="#304b55" stroke-width="1.8"><rect x="452.0" y="288.0" width="250" height="62" rx="7" fill="#e9f1f3"/></g><text x="577" y="326.14" font-size="21" font-weight="400">接收识别结果并回填</text><g stroke="#304b55" stroke-width="1.8"><rect x="70.0" y="288.0" width="250" height="62" rx="7" fill="#e9f1f3"/></g><text x="195" y="326.14" font-size="21" font-weight="400">核对候选或手填题干</text><g stroke="#304b55" stroke-width="1.8"><rect x="70.0" y="389.0" width="250" height="62" rx="7" fill="#e9f1f3"/></g><text x="195" y="427.14" font-size="21" font-weight="400">提交科目、题干和答案</text><g stroke="#304b55" stroke-width="1.8"><rect x="452.0" y="389.0" width="250" height="62" rx="7" fill="#e9f1f3"/></g><text x="577" y="414.53999999999996" font-size="21" font-weight="400">核对资料并保存错题</text><text x="577" y="439.74" font-size="21" font-weight="400">建立五阶段复习节点</text><g stroke="#304b55" stroke-width="1.8"><rect x="70.0" y="499.0" width="250" height="62" rx="7" fill="#e9f1f3"/></g><text x="195" y="537.14" font-size="21" font-weight="400">查看原题或修改后重交</text><g stroke="#304b55" stroke-width="1.8"><rect x="452.0" y="604.0" width="250" height="62" rx="7" fill="#e9f1f3"/></g><text x="577" y="629.54" font-size="21" font-weight="400">查询本人参考题</text><text x="577" y="654.74" font-size="21" font-weight="400">组织分析上下文</text><g stroke="#304b55" stroke-width="1.8"><rect x="852.0" y="604.0" width="250" height="62" rx="7" fill="#e9f1f3"/></g><text x="977" y="642.14" font-size="21" font-weight="400">返回知识点与错因解析</text><g stroke="#304b55" stroke-width="1.8"><rect x="452.0" y="704.0" width="250" height="62" rx="7" fill="#e9f1f3"/></g><text x="577" y="729.54" font-size="21" font-weight="400">校验并保存解析</text><text x="577" y="754.74" font-size="21" font-weight="400">登记所用参考题标识</text><g stroke="#304b55" stroke-width="1.8"><rect x="70.0" y="704.0" width="250" height="62" rx="7" fill="#e9f1f3"/></g><text x="195" y="742.14" font-size="21" font-weight="400">查看解析或失败状态</text><g stroke="#304b55" stroke-width="1.8"><rect x="70.0" y="824.0" width="250" height="62" rx="7" fill="#e9f1f3"/></g><text x="195" y="849.54" font-size="21" font-weight="400">回查错题或</text><text x="195" y="874.74" font-size="21" font-weight="400">选择后续操作</text><g stroke="#304b55" stroke-width="1.8"><rect x="452.0" y="824.0" width="250" height="62" rx="7" fill="#e9f1f3"/></g><text x="577" y="849.54" font-size="21" font-weight="400">筛选、更新或删除</text><text x="577" y="874.74" font-size="21" font-weight="400">本人错题</text><g stroke="#304b55" stroke-width="1.8"><rect x="452.0" y="939.0" width="250" height="62" rx="7" fill="#e9f1f3"/></g><text x="577" y="964.54" font-size="21" font-weight="400">导出错题或查询</text><text x="577" y="989.74" font-size="21" font-weight="400">本人相似题</text><g stroke="#304b55" stroke-width="1.8"><rect x="70.0" y="939.0" width="250" height="62" rx="7" fill="#e9f1f3"/></g><text x="195" y="977.14" font-size="21" font-weight="400">取得所选操作的结果</text><text x="385" y="207.12" font-size="18" font-weight="400">题图</text><text x="777" y="205.12" font-size="18" font-weight="400">识别请求</text><text x="832" y="306.12" font-size="18" font-weight="400">候选／失败</text><text x="386" y="306.12" font-size="18" font-weight="400">候选／手录提示</text><text x="232" y="274.12" font-size="18" font-weight="400">手录</text><text x="386" y="408.12" font-size="18" font-weight="400">录入资料</text><text x="378" y="516.12" font-size="18" font-weight="400">题目标识／错误</text><text x="390" y="573.12" font-size="18" font-weight="400">分析请求</text><text x="776" y="622.12" font-size="18" font-weight="400">题干与参考内容</text><text x="838" y="723.12" font-size="18" font-weight="400">模型结果</text><text x="385" y="722.12" font-size="18" font-weight="400">结果／状态</text><text x="250" y="616.12" font-size="18" font-weight="400">回查原题</text><text x="113" y="488.12" font-size="18" font-weight="400">保存失败</text><text x="384" y="691.12" font-size="18" font-weight="400">重试请求</text><text x="386" y="843.12" font-size="18" font-weight="400">查询／修改</text><text x="386" y="905.12" font-size="18" font-weight="400">导出／相似题请求</text><text x="386" y="957.12" font-size="18" font-weight="400">结果</text><text x="465" y="1052.12" font-size="18" font-weight="400">错题处理结果</text></svg>
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1220" height="1020" viewBox="0 0 1220 1020">
+  <desc>错题录入、分析和回查。虚线分隔可独立发起的操作。</desc>
+  <defs>
+    <marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 Z" fill="#27313a" stroke="#27313a" stroke-width="1.2"/>
+    </marker>
+    <marker id="open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#27313a" stroke-width="1.2"/>
+    </marker>
+  </defs>
+  <rect width="1220" height="1020" fill="#fff"/>
+  <rect x="24" y="24" width="1172" height="45" fill="#e8ecef"/>
+  <line x1="401" x2="401" y1="24" y2="996" stroke="#67747c" stroke-width="1.3"/>
+  <line x1="846" x2="846" y1="24" y2="996" stroke="#67747c" stroke-width="1.3"/>
+  <line x1="24" x2="1196" y1="450" y2="450" stroke="#8b949a" stroke-width="1.2" stroke-dasharray="6 5"/>
+  <line x1="24" x2="1196" y1="759" y2="759" stroke="#8b949a" stroke-width="1.2" stroke-dasharray="6 5"/>
+  <line x1="24" x2="1196" y1="69" y2="69" stroke="#27313a" stroke-width="1.6"/>
+  <rect x="24" y="24" width="1172" height="972" fill="none" stroke="#27313a" stroke-width="1.8"/>
+  <text x="212.5" y="46" text-anchor="middle" fill="#1d2730" font-family="SimSun, Noto Serif CJK SC, serif" font-size="24" font-weight="600">
+    <tspan x="212.5" y="54.4">学生</tspan>
+  </text>
+  <text x="623.5" y="46" text-anchor="middle" fill="#1d2730" font-family="SimSun, Noto Serif CJK SC, serif" font-size="24" font-weight="600">
+    <tspan x="623.5" y="54.4">学习平台</tspan>
+  </text>
+  <text x="1021.0" y="46" text-anchor="middle" fill="#1d2730" font-family="SimSun, Noto Serif CJK SC, serif" font-size="24" font-weight="600">
+    <tspan x="1021.0" y="54.4">GLM 大模型</tspan>
+  </text>
+  <rect x="74.0" y="94.5" width="274" height="63" rx="4" stroke="#27313a" stroke-width="1.6" fill="#e9edf0"/>
+  <text x="211" y="126" text-anchor="middle" fill="#1d2730" font-family="SimSun, Noto Serif CJK SC, serif" font-size="22" font-weight="400">
+    <tspan x="211" y="120.28">选择录入方式</tspan>
+    <tspan x="211" y="147.12">FR04</tspan>
+  </text>
+  <rect x="477.0" y="94.5" width="286" height="63" rx="4" stroke="#27313a" stroke-width="1.6" fill="#e9edf0"/>
+  <text x="620" y="126" text-anchor="middle" fill="#1d2730" font-family="SimSun, Noto Serif CJK SC, serif" font-size="22" font-weight="400">
+    <tspan x="620" y="133.7">检查题图并组织识别请求</tspan>
+  </text>
+  <rect x="915.0" y="94.5" width="238" height="63" rx="4" stroke="#27313a" stroke-width="1.6" fill="#e9edf0"/>
+  <text x="1034" y="126" text-anchor="middle" fill="#1d2730" font-family="SimSun, Noto Serif CJK SC, serif" font-size="22" font-weight="400">
+    <tspan x="1034" y="133.7">提取题干与答案候选</tspan>
+  </text>
+  <polyline points="348,121 477,121" fill="none" stroke="#27313a" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#tip)"/>
+  <text x="412.5" y="106" text-anchor="middle" fill="#1d2730" font-family="SimSun, Noto Serif CJK SC, serif" font-size="19" font-weight="400" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">
+    <tspan x="412.5" y="112.65">所选题图</tspan>
+  </text>
+  <polyline points="763,121 915,121" fill="none" stroke="#27313a" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#tip)"/>
+  <text x="839.0" y="106" text-anchor="middle" fill="#1d2730" font-family="SimSun, Noto Serif CJK SC, serif" font-size="19" font-weight="400" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">
+    <tspan x="839.0" y="112.65">识别请求</tspan>
+  </text>
+  <rect x="477.0" y="201.5" width="286" height="63" rx="4" stroke="#27313a" stroke-width="1.6" fill="#e9edf0"/>
+  <text x="620" y="233" text-anchor="middle" fill="#1d2730" font-family="SimSun, Noto Serif CJK SC, serif" font-size="22" font-weight="400">
+    <tspan x="620" y="240.7">接收识别结果</tspan>
+  </text>
+  <polyline points="1034,158 1034,233 763,233" fill="none" stroke="#27313a" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#tip)"/>
+  <text x="863" y="215" text-anchor="middle" fill="#1d2730" font-family="SimSun, Noto Serif CJK SC, serif" font-size="19" font-weight="400" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">
+    <tspan x="863" y="221.65">候选／错误</tspan>
+  </text>
+  <rect x="74.0" y="201.5" width="274" height="63" rx="4" stroke="#27313a" stroke-width="1.6" fill="#e9edf0"/>
+  <text x="211" y="233" text-anchor="middle" fill="#1d2730" font-family="SimSun, Noto Serif CJK SC, serif" font-size="22" font-weight="400">
+    <tspan x="211" y="227.28">核对候选或手工填题</tspan>
+    <tspan x="211" y="254.12">FR04</tspan>
+  </text>
+  <polyline points="477,233 348,233" fill="none" stroke="#27313a" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#tip)"/>
+  <text x="412.5" y="218" text-anchor="middle" fill="#1d2730" font-family="SimSun, Noto Serif CJK SC, serif" font-size="19" font-weight="400" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">
+    <tspan x="412.5" y="224.65">候选／提示</tspan>
+  </text>
+  <polyline points="74,131 54,131 54,233 74,233" fill="none" stroke="#27313a" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#tip)"/>
+  <text x="90" y="179" text-anchor="middle" fill="#1d2730" font-family="SimSun, Noto Serif CJK SC, serif" font-size="19" font-weight="400" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">
+    <tspan x="90" y="185.65">手录</tspan>
+  </text>
+  <polyline points="211,265 211,305" fill="none" stroke="#27313a" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#tip)"/>
+  <rect x="74.0" y="305.5" width="274" height="63" rx="4" stroke="#27313a" stroke-width="1.6" fill="#e9edf0"/>
+  <text x="211" y="337" text-anchor="middle" fill="#1d2730" font-family="SimSun, Noto Serif CJK SC, serif" font-size="22" font-weight="400">
+    <tspan x="211" y="331.28">确认并提交录入资料</tspan>
+    <tspan x="211" y="358.12">FR04</tspan>
+  </text>
+  <rect x="477.0" y="305.5" width="286" height="63" rx="4" stroke="#27313a" stroke-width="1.6" fill="#e9edf0"/>
+  <text x="620" y="337" text-anchor="middle" fill="#1d2730" font-family="SimSun, Noto Serif CJK SC, serif" font-size="22" font-weight="400">
+    <tspan x="620" y="331.28">校验并保存错题</tspan>
+    <tspan x="620" y="358.12">建立复习节点 FR09</tspan>
+  </text>
+  <polyline points="348,337 477,337" fill="none" stroke="#27313a" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#tip)"/>
+  <text x="412.5" y="322" text-anchor="middle" fill="#1d2730" font-family="SimSun, Noto Serif CJK SC, serif" font-size="17" font-weight="400" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">
+    <tspan x="412.5" y="327.95">科目、题干、答案</tspan>
+  </text>
+  <polyline points="620,369 620,403 351,403" fill="none" stroke="#27313a" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#tip)"/>
+  <text x="471" y="390" text-anchor="middle" fill="#1d2730" font-family="SimSun, Noto Serif CJK SC, serif" font-size="19" font-weight="400" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">
+    <tspan x="471" y="396.65">题目标识／修改提示</tspan>
+  </text>
+  <rect x="74.0" y="379.0" width="274" height="48" rx="4" stroke="#27313a" stroke-width="1.6" fill="#e9edf0"/>
+  <text x="211" y="403" text-anchor="middle" fill="#1d2730" font-family="SimSun, Noto Serif CJK SC, serif" font-size="22" font-weight="400">
+    <tspan x="211" y="410.7">查看保存结果</tspan>
+  </text>
+  <polyline points="211,427 211,484" fill="none" stroke="#27313a" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#tip)"/>
+  <text x="294" y="460" text-anchor="middle" fill="#1d2730" font-family="SimSun, Noto Serif CJK SC, serif" font-size="19" font-weight="400" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">
+    <tspan x="294" y="466.65">保存后可发起分析</tspan>
+  </text>
+  <rect x="74.0" y="484.5" width="274" height="63" rx="4" stroke="#27313a" stroke-width="1.6" fill="#e9edf0"/>
+  <text x="211" y="516" text-anchor="middle" fill="#1d2730" font-family="SimSun, Noto Serif CJK SC, serif" font-size="22" font-weight="400">
+    <tspan x="211" y="510.28">发起或重试错题分析</tspan>
+    <tspan x="211" y="537.12">FR05</tspan>
+  </text>
+  <rect x="477.0" y="484.5" width="286" height="63" rx="4" stroke="#27313a" stroke-width="1.6" fill="#e9edf0"/>
+  <text x="620" y="516" text-anchor="middle" fill="#1d2730" font-family="SimSun, Noto Serif CJK SC, serif" font-size="22" font-weight="400">
+    <tspan x="620" y="510.28">检索本人参考题</tspan>
+    <tspan x="620" y="537.12">组织分析上下文</tspan>
+  </text>
+  <rect x="915.0" y="484.5" width="238" height="63" rx="4" stroke="#27313a" stroke-width="1.6" fill="#e9edf0"/>
+  <text x="1034" y="516" text-anchor="middle" fill="#1d2730" font-family="SimSun, Noto Serif CJK SC, serif" font-size="22" font-weight="400">
+    <tspan x="1034" y="523.7">分析错因与解题思路</tspan>
+  </text>
+  <polyline points="348,516 477,516" fill="none" stroke="#27313a" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#tip)"/>
+  <text x="412.5" y="501" text-anchor="middle" fill="#1d2730" font-family="SimSun, Noto Serif CJK SC, serif" font-size="19" font-weight="400" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">
+    <tspan x="412.5" y="507.65">题目标识</tspan>
+  </text>
+  <polyline points="763,516 915,516" fill="none" stroke="#27313a" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#tip)"/>
+  <text x="839.0" y="501" text-anchor="middle" fill="#1d2730" font-family="SimSun, Noto Serif CJK SC, serif" font-size="17" font-weight="400" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">
+    <tspan x="839.0" y="506.95">原题与参考内容</tspan>
+  </text>
+  <rect x="477.0" y="618.5" width="286" height="63" rx="4" stroke="#27313a" stroke-width="1.6" fill="#e9edf0"/>
+  <text x="620" y="650" text-anchor="middle" fill="#1d2730" font-family="SimSun, Noto Serif CJK SC, serif" font-size="22" font-weight="400">
+    <tspan x="620" y="644.28">校验并保存解析</tspan>
+    <tspan x="620" y="671.12">登记参考题标识</tspan>
+  </text>
+  <polyline points="1034,548 1034,650 763,650" fill="none" stroke="#27313a" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#tip)"/>
+  <text x="877" y="631" text-anchor="middle" fill="#1d2730" font-family="SimSun, Noto Serif CJK SC, serif" font-size="19" font-weight="400" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">
+    <tspan x="877" y="637.65">解析结果／错误</tspan>
+  </text>
+  <rect x="74.0" y="618.5" width="274" height="63" rx="4" stroke="#27313a" stroke-width="1.6" fill="#e9edf0"/>
+  <text x="211" y="650" text-anchor="middle" fill="#1d2730" font-family="SimSun, Noto Serif CJK SC, serif" font-size="22" font-weight="400">
+    <tspan x="211" y="644.28">查看解析状态与结果</tspan>
+    <tspan x="211" y="671.12">PC 端可回查参考题标识</tspan>
+  </text>
+  <polyline points="477,650 348,650" fill="none" stroke="#27313a" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#tip)"/>
+  <text x="412.5" y="635" text-anchor="middle" fill="#1d2730" font-family="SimSun, Noto Serif CJK SC, serif" font-size="19" font-weight="400" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">
+    <tspan x="412.5" y="641.65">解析／状态</tspan>
+  </text>
+  <polyline points="74,650 54,650 54,516 74,516" fill="none" stroke="#27313a" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#tip)"/>
+  <text x="123" y="598" text-anchor="middle" fill="#1d2730" font-family="SimSun, Noto Serif CJK SC, serif" font-size="19" font-weight="400" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">
+    <tspan x="123" y="604.65">失败可重试</tspan>
+  </text>
+  <rect x="74.0" y="795.5" width="274" height="63" rx="4" stroke="#27313a" stroke-width="1.6" fill="#e9edf0"/>
+  <text x="211" y="827" text-anchor="middle" fill="#1d2730" font-family="SimSun, Noto Serif CJK SC, serif" font-size="22" font-weight="400">
+    <tspan x="211" y="821.28">筛选、查看、编辑或删除</tspan>
+    <tspan x="211" y="848.12">FR04</tspan>
+  </text>
+  <rect x="477.0" y="795.5" width="286" height="63" rx="4" stroke="#27313a" stroke-width="1.6" fill="#e9edf0"/>
+  <text x="620" y="827" text-anchor="middle" fill="#1d2730" font-family="SimSun, Noto Serif CJK SC, serif" font-size="22" font-weight="400">
+    <tspan x="620" y="834.7">检查归属并查询或维护</tspan>
+  </text>
+  <polyline points="348,818 477,818" fill="none" stroke="#27313a" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#tip)"/>
+  <text x="412.5" y="803" text-anchor="middle" fill="#1d2730" font-family="SimSun, Noto Serif CJK SC, serif" font-size="18" font-weight="400" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">
+    <tspan x="412.5" y="809.3">查询／修改</tspan>
+  </text>
+  <polyline points="477,839 348,839" fill="none" stroke="#27313a" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#tip)"/>
+  <text x="412.5" y="857" text-anchor="middle" fill="#1d2730" font-family="SimSun, Noto Serif CJK SC, serif" font-size="18" font-weight="400" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">
+    <tspan x="412.5" y="863.3">资料／结果</tspan>
+  </text>
+  <rect x="74.0" y="902.5" width="274" height="63" rx="4" stroke="#27313a" stroke-width="1.6" fill="#e9edf0"/>
+  <text x="211" y="934" text-anchor="middle" fill="#1d2730" font-family="SimSun, Noto Serif CJK SC, serif" font-size="22" font-weight="400">
+    <tspan x="211" y="928.28">请求本人相似题或导出</tspan>
+    <tspan x="211" y="955.12">PC 端 FR07／FR12</tspan>
+  </text>
+  <rect x="477.0" y="902.5" width="286" height="63" rx="4" stroke="#27313a" stroke-width="1.6" fill="#e9edf0"/>
+  <text x="620" y="934" text-anchor="middle" fill="#1d2730" font-family="SimSun, Noto Serif CJK SC, serif" font-size="22" font-weight="400">
+    <tspan x="620" y="928.28">按本人题库查相似题</tspan>
+    <tspan x="620" y="955.12">或按筛选结果导出</tspan>
+  </text>
+  <polyline points="348,925 477,925" fill="none" stroke="#27313a" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#tip)"/>
+  <text x="412.5" y="910" text-anchor="middle" fill="#1d2730" font-family="SimSun, Noto Serif CJK SC, serif" font-size="17" font-weight="400" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">
+    <tspan x="412.5" y="915.95">原题／筛选条件</tspan>
+  </text>
+  <polyline points="477,947 348,947" fill="none" stroke="#27313a" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#tip)"/>
+  <text x="412.5" y="964" text-anchor="middle" fill="#1d2730" font-family="SimSun, Noto Serif CJK SC, serif" font-size="17" font-weight="400" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">
+    <tspan x="412.5" y="969.95">相似题／文件</tspan>
+  </text>
+</svg>
