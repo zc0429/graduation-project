@@ -1,0 +1,60 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="983" viewBox="0 0 1200 983">
+  <desc>解析先计算题干向量并检索本人同科目候选。无匹配时继续使用原题。模型结果通过结构与输入校验才写回。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" markerWidth="6" markerHeight="6" orient="auto" refX="9" refY="5">
+      <path d="M 0 1 L 9 5 L 0 9 Z" fill="#34434a"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1200" height="983" fill="#fff"/>
+  <rect x="268" y="25" width="664" height="75" rx="3" stroke="#42535b" stroke-width="1.7" fill="#edf1f2"/>
+  <text x="600.0" y="54.5" text-anchor="middle" font-family="SimSun, Noto Serif CJK SC, serif" fill="#1b252b" font-size="26" font-weight="600">读取原题输入快照</text>
+  <text x="600.0" y="86.5" text-anchor="middle" font-family="SimSun, Noto Serif CJK SC, serif" fill="#1b252b" font-size="22">纯文本题干、科目、可选答案</text>
+  <polyline points="600,100 600,134" fill="none" stroke="#34434a" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <rect x="268" y="134" width="664" height="75" rx="3" stroke="#42535b" stroke-width="1.7" fill="#edf1f2"/>
+  <text x="600.0" y="163.5" text-anchor="middle" font-family="SimSun, Noto Serif CJK SC, serif" fill="#1b252b" font-size="26" font-weight="600">调用向量服务并校验结果</text>
+  <text x="600.0" y="195.5" text-anchor="middle" font-family="SimSun, Noto Serif CJK SC, serif" fill="#1b252b" font-size="22">检查模型、1024 维及有限数值</text>
+  <polyline points="932,172 974,172" fill="none" stroke="#34434a" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <text x="952" y="144" text-anchor="middle" font-family="SimSun, Noto Serif CJK SC, serif" fill="#1b252b" font-size="18" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">失败</text>
+  <rect x="974" y="144" width="200" height="58" rx="3" stroke="#42535b" stroke-width="1.7" fill="#edf1f2"/>
+  <text x="1074.0" y="181.0" text-anchor="middle" font-family="SimSun, Noto Serif CJK SC, serif" fill="#1b252b" font-size="26" font-weight="600">记为解析失败</text>
+  <polyline points="600,209 600,244" fill="none" stroke="#34434a" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <rect x="268" y="244" width="664" height="75" rx="3" stroke="#42535b" stroke-width="1.7" fill="#edf1f2"/>
+  <text x="600.0" y="273.5" text-anchor="middle" font-family="SimSun, Noto Serif CJK SC, serif" fill="#1b252b" font-size="26" font-weight="600">检索本人同科目错题</text>
+  <text x="600.0" y="305.5" text-anchor="middle" font-family="SimSun, Noto Serif CJK SC, serif" fill="#1b252b" font-size="22">排除原题，对可用向量按相似度排序</text>
+  <polyline points="462,319 462,348 294,348 294,374" fill="none" stroke="#34434a" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <polyline points="740,319 740,348 907,348 907,374" fill="none" stroke="#34434a" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <rect x="28" y="374" width="530" height="76" rx="3" stroke="#42535b" stroke-width="1.7" fill="#edf1f2"/>
+  <text x="293.0" y="404.0" text-anchor="middle" font-family="SimSun, Noto Serif CJK SC, serif" fill="#1b252b" font-size="26" font-weight="600">有合适候选</text>
+  <text x="293.0" y="436.0" text-anchor="middle" font-family="SimSun, Noto Serif CJK SC, serif" fill="#1b252b" font-size="22">最多取 3 条，各取题干前 50 个字符</text>
+  <rect x="642" y="374" width="530" height="76" rx="3" stroke="#42535b" stroke-width="1.7" fill="#edf1f2"/>
+  <text x="907.0" y="404.0" text-anchor="middle" font-family="SimSun, Noto Serif CJK SC, serif" fill="#1b252b" font-size="26" font-weight="600">无合适候选</text>
+  <text x="907.0" y="436.0" text-anchor="middle" font-family="SimSun, Noto Serif CJK SC, serif" fill="#1b252b" font-size="22">使用原题及本科目知识点候选</text>
+  <polyline points="294,450 294,475 462,475 462,498" fill="none" stroke="#34434a" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <polyline points="907,450 907,475 740,475 740,498" fill="none" stroke="#34434a" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <rect x="268" y="498" width="664" height="75" rx="3" stroke="#42535b" stroke-width="1.7" fill="#edf1f2"/>
+  <text x="600.0" y="527.5" text-anchor="middle" font-family="SimSun, Noto Serif CJK SC, serif" fill="#1b252b" font-size="26" font-weight="600">组织解析输入并调用 GLM 大模型</text>
+  <text x="600.0" y="559.5" text-anchor="middle" font-family="SimSun, Noto Serif CJK SC, serif" fill="#1b252b" font-size="22">原题、可选答案、知识点候选、取得的参考片段</text>
+  <polyline points="600,573 600,612" fill="none" stroke="#34434a" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <rect x="268" y="612" width="664" height="75" rx="3" stroke="#42535b" stroke-width="1.7" fill="#edf1f2"/>
+  <text x="600.0" y="641.5" text-anchor="middle" font-family="SimSun, Noto Serif CJK SC, serif" fill="#1b252b" font-size="26" font-weight="600">平台检查模型返回</text>
+  <text x="600.0" y="673.5" text-anchor="middle" font-family="SimSun, Noto Serif CJK SC, serif" fill="#1b252b" font-size="22">字段结构、知识点候选编号、难度及中文内容</text>
+  <polyline points="932,650 974,650" fill="none" stroke="#34434a" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <text x="1040" y="604" text-anchor="middle" font-family="SimSun, Noto Serif CJK SC, serif" fill="#1b252b" font-size="18" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">不合格</text>
+  <rect x="974" y="622" width="200" height="58" rx="3" stroke="#42535b" stroke-width="1.7" fill="#edf1f2"/>
+  <text x="1074.0" y="659.0" text-anchor="middle" font-family="SimSun, Noto Serif CJK SC, serif" fill="#1b252b" font-size="26" font-weight="600">记为解析失败</text>
+  <polyline points="600,687 600,724" fill="none" stroke="#34434a" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <text x="741" y="712" text-anchor="middle" font-family="SimSun, Noto Serif CJK SC, serif" fill="#1b252b" font-size="21" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">通过后校对输入快照</text>
+  <rect x="268" y="724" width="664" height="75" rx="3" stroke="#42535b" stroke-width="1.7" fill="#edf1f2"/>
+  <text x="600.0" y="753.5" text-anchor="middle" font-family="SimSun, Noto Serif CJK SC, serif" fill="#1b252b" font-size="26" font-weight="600">短事务核对原题和解析记录</text>
+  <text x="600.0" y="785.5" text-anchor="middle" font-family="SimSun, Noto Serif CJK SC, serif" fill="#1b252b" font-size="22">比对当前输入与进行中的记录</text>
+  <polyline points="462,799 462,827 322,827 322,862" fill="none" stroke="#34434a" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <text x="374" y="820" text-anchor="middle" font-family="SimSun, Noto Serif CJK SC, serif" fill="#1b252b" font-size="21" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">仍匹配</text>
+  <polyline points="740,799 740,827 896,827 896,862" fill="none" stroke="#34434a" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <text x="823" y="820" text-anchor="middle" font-family="SimSun, Noto Serif CJK SC, serif" fill="#1b252b" font-size="21" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">已变化</text>
+  <rect x="33" y="862" width="573" height="90" rx="3" stroke="#42535b" stroke-width="1.7" fill="#edf1f2"/>
+  <text x="319.5" y="899.0" text-anchor="middle" font-family="SimSun, Noto Serif CJK SC, serif" fill="#1b252b" font-size="26" font-weight="600">保存归类、解析和参考题标识</text>
+  <text x="319.5" y="931.0" text-anchor="middle" font-family="SimSun, Noto Serif CJK SC, serif" fill="#1b252b" font-size="22">同一事务内写入解析完成消息</text>
+  <rect x="637" y="862" width="530" height="90" rx="3" stroke="#42535b" stroke-width="1.7" fill="#edf1f2"/>
+  <text x="902.0" y="915.0" text-anchor="middle" font-family="SimSun, Noto Serif CJK SC, serif" fill="#1b252b" font-size="26" font-weight="600">放弃写回旧结果</text>
+</svg>

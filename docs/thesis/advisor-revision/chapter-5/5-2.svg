@@ -1,0 +1,49 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="626" viewBox="0 0 1200 626">
+  <desc>学生双端操作、PC 端扩展和小程序的端侧操作。模块所含 FR 编号与表 5.1 对应。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" markerWidth="6" markerHeight="6" orient="auto" refX="9" refY="5">
+      <path d="M 0 1 L 9 5 L 0 9 Z" fill="#34434a"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1200" height="626" fill="#fff"/>
+  <rect x="110" y="26" width="355" height="68" rx="3" stroke="#42535b" stroke-width="1.7" fill="#edf1f2"/>
+  <text x="287.5" y="68.0" text-anchor="middle" font-family="SimSun, Noto Serif CJK SC, serif" fill="#1b252b" font-size="26" font-weight="600">PC 端</text>
+  <rect x="735" y="26" width="355" height="68" rx="3" stroke="#42535b" stroke-width="1.7" fill="#edf1f2"/>
+  <text x="912.5" y="68.0" text-anchor="middle" font-family="SimSun, Noto Serif CJK SC, serif" fill="#1b252b" font-size="26" font-weight="600">小程序端</text>
+  <polyline points="286,94 286,126 198,126 198,162" fill="none" stroke="#34434a" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <polyline points="365,94 365,134 534,134 534,162" fill="none" stroke="#34434a" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <polyline points="835,94 835,134 666,134 666,162" fill="none" stroke="#34434a" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <polyline points="912,94 912,126 1000,126 1000,162" fill="none" stroke="#34434a" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <rect x="24" y="162" width="348" height="434" rx="3" stroke="#42535b" stroke-width="1.7" fill="#f8faf9"/>
+  <text x="198.0" y="201" text-anchor="middle" font-family="SimSun, Noto Serif CJK SC, serif" fill="#1b252b" font-size="26" font-weight="600">PC 端操作</text>
+  <line x1="42" x2="354" y1="216" y2="216" stroke="#97a2a5" stroke-width="1"/>
+  <rect x="390" y="162" width="420" height="434" rx="3" stroke="#42535b" stroke-width="1.7" fill="#f8faf9"/>
+  <text x="600.0" y="201" text-anchor="middle" font-family="SimSun, Noto Serif CJK SC, serif" fill="#1b252b" font-size="26" font-weight="600">学生两端共用</text>
+  <line x1="408" x2="792" y1="216" y2="216" stroke="#97a2a5" stroke-width="1"/>
+  <rect x="828" y="162" width="348" height="434" rx="3" stroke="#42535b" stroke-width="1.7" fill="#f8faf9"/>
+  <text x="1002.0" y="201" text-anchor="middle" font-family="SimSun, Noto Serif CJK SC, serif" fill="#1b252b" font-size="26" font-weight="600">小程序端操作</text>
+  <line x1="846" x2="1158" y1="216" y2="216" stroke="#97a2a5" stroke-width="1"/>
+  <text x="44" y="247" text-anchor="start" font-family="SimSun, Noto Serif CJK SC, serif" fill="#1b252b" font-size="22" font-weight="600">学生</text>
+  <text x="44" y="284" text-anchor="start" font-family="SimSun, Noto Serif CJK SC, serif" fill="#1b252b" font-size="22">知识点筛选、编辑与导出</text>
+  <text x="44" y="321" text-anchor="start" font-family="SimSun, Noto Serif CJK SC, serif" fill="#1b252b" font-size="22">参考题、相似题、练习历史</text>
+  <text x="44" y="358" text-anchor="start" font-family="SimSun, Noto Serif CJK SC, serif" fill="#1b252b" font-size="22">主动重做、单独确认复习</text>
+  <text x="44" y="395" text-anchor="start" font-family="SimSun, Noto Serif CJK SC, serif" fill="#1b252b" font-size="22" font-weight="600">教师</text>
+  <text x="44" y="432" text-anchor="start" font-family="SimSun, Noto Serif CJK SC, serif" fill="#1b252b" font-size="22">系统聚合学情与周报</text>
+  <text x="44" y="469" text-anchor="start" font-family="SimSun, Noto Serif CJK SC, serif" fill="#1b252b" font-size="22" font-weight="600">管理员</text>
+  <text x="44" y="506" text-anchor="start" font-family="SimSun, Noto Serif CJK SC, serif" fill="#1b252b" font-size="22">账号、分类及公告维护</text>
+  <text x="44" y="543" text-anchor="start" font-family="SimSun, Noto Serif CJK SC, serif" fill="#1b252b" font-size="22">三类角色查本人消息及公告</text>
+  <text x="411" y="247" text-anchor="start" font-family="SimSun, Noto Serif CJK SC, serif" fill="#1b252b" font-size="22">登录、本人资料与退出　FR01</text>
+  <text x="411" y="284" text-anchor="start" font-family="SimSun, Noto Serif CJK SC, serif" fill="#1b252b" font-size="22">查科目　FR02</text>
+  <text x="411" y="321" text-anchor="start" font-family="SimSun, Noto Serif CJK SC, serif" fill="#1b252b" font-size="22">录入、列表及详情　FR04</text>
+  <text x="411" y="358" text-anchor="start" font-family="SimSun, Noto Serif CJK SC, serif" fill="#1b252b" font-size="22">发起及查看解析　FR05</text>
+  <text x="411" y="395" text-anchor="start" font-family="SimSun, Noto Serif CJK SC, serif" fill="#1b252b" font-size="22">知识学习、继续练习　FR06／08</text>
+  <text x="411" y="432" text-anchor="start" font-family="SimSun, Noto Serif CJK SC, serif" fill="#1b252b" font-size="22">复习计划与作答自评　FR09／10</text>
+  <text x="411" y="469" text-anchor="start" font-family="SimSun, Noto Serif CJK SC, serif" fill="#1b252b" font-size="22">查看个人学情概览　FR11</text>
+  <text x="848" y="247" text-anchor="start" font-family="SimSun, Noto Serif CJK SC, serif" fill="#1b252b" font-size="22" font-weight="600">学生</text>
+  <text x="848" y="284" text-anchor="start" font-family="SimSun, Noto Serif CJK SC, serif" fill="#1b252b" font-size="22">从相册选择题图</text>
+  <text x="848" y="321" text-anchor="start" font-family="SimSun, Noto Serif CJK SC, serif" fill="#1b252b" font-size="22">详情内查看或发起解析</text>
+  <text x="848" y="358" text-anchor="start" font-family="SimSun, Noto Serif CJK SC, serif" fill="#1b252b" font-size="22">从待办进入原题复习</text>
+  <text x="848" y="395" text-anchor="start" font-family="SimSun, Noto Serif CJK SC, serif" fill="#1b252b" font-size="22">作答保存后回写任务</text>
+  <text x="848" y="432" text-anchor="start" font-family="SimSun, Noto Serif CJK SC, serif" fill="#1b252b" font-size="22">首页查看个人学情概览</text>
+</svg>
