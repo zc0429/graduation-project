@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1230" viewBox="0 0 1600 1230"><title>系统总体 E-R 图</title><rect width="100%" height="100%" fill="white"/><g font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#142937">
+<g transform="translate(20 24)">
+<rect x="581" y="551" width="270" height="106" rx="3" fill="#e8f2f4" stroke="#142937" stroke-width="3"/>
+<text x="716" y="597" text-anchor="middle" font-size="29" font-weight="700" fill="#142937">错题</text>
+<text x="716" y="634" text-anchor="middle" font-size="24" font-weight="400" fill="#405463">question</text>
+<rect x="63" y="551" width="270" height="106" rx="3" fill="white" stroke="#142937" stroke-width="3"/>
+<text x="198" y="597" text-anchor="middle" font-size="29" font-weight="700" fill="#142937">知识点</text>
+<text x="198" y="634" text-anchor="middle" font-size="24" font-weight="400" fill="#405463">knowledge_point</text>
+<rect x="314" y="311" width="270" height="106" rx="3" fill="white" stroke="#142937" stroke-width="3"/>
+<text x="449" y="357" text-anchor="middle" font-size="29" font-weight="700" fill="#142937">科目</text>
+<text x="449" y="394" text-anchor="middle" font-size="24" font-weight="400" fill="#405463">subject</text>
+<rect x="314" y="874" width="270" height="106" rx="3" fill="white" stroke="#142937" stroke-width="3"/>
+<text x="449" y="920" text-anchor="middle" font-size="29" font-weight="700" fill="#142937">AI 解析记录</text>
+<text x="449" y="957" text-anchor="middle" font-size="24" font-weight="400" fill="#405463">ai_analysis</text>
+<rect x="436" y="50" width="270" height="106" rx="3" fill="white" stroke="#142937" stroke-width="3"/>
+<text x="571" y="96" text-anchor="middle" font-size="29" font-weight="700" fill="#142937">知识内容</text>
+<text x="571" y="133" text-anchor="middle" font-size="24" font-weight="400" fill="#405463">learning_content</text>
+<rect x="955" y="311" width="270" height="106" rx="3" fill="#e8f2f4" stroke="#142937" stroke-width="3"/>
+<text x="1090" y="357" text-anchor="middle" font-size="29" font-weight="700" fill="#142937">用户</text>
+<text x="1090" y="394" text-anchor="middle" font-size="24" font-weight="400" fill="#405463">user</text>
+<rect x="885" y="50" width="270" height="106" rx="3" fill="white" stroke="#142937" stroke-width="3"/>
+<text x="1020" y="96" text-anchor="middle" font-size="29" font-weight="700" fill="#142937">消息通知</text>
+<text x="1020" y="133" text-anchor="middle" font-size="24" font-weight="400" fill="#405463">message</text>
+<rect x="1250" y="50" width="270" height="106" rx="3" fill="white" stroke="#142937" stroke-width="3"/>
+<text x="1385" y="96" text-anchor="middle" font-size="29" font-weight="700" fill="#142937">公告</text>
+<text x="1385" y="133" text-anchor="middle" font-size="24" font-weight="400" fill="#405463">announcement</text>
+<rect x="955" y="551" width="270" height="106" rx="3" fill="white" stroke="#142937" stroke-width="3"/>
+<text x="1090" y="597" text-anchor="middle" font-size="29" font-weight="700" fill="#142937">复习计划</text>
+<text x="1090" y="634" text-anchor="middle" font-size="24" font-weight="400" fill="#405463">review_plan</text>
+<rect x="1240" y="874" width="270" height="106" rx="3" fill="white" stroke="#142937" stroke-width="3"/>
+<text x="1375" y="920" text-anchor="middle" font-size="29" font-weight="700" fill="#142937">练习记录</text>
+<text x="1375" y="957" text-anchor="middle" font-size="24" font-weight="400" fill="#405463">practice_record</text>
+<rect x="785" y="1002" width="270" height="106" rx="3" fill="white" stroke="#142937" stroke-width="3"/>
+<text x="920" y="1048" text-anchor="middle" font-size="29" font-weight="700" fill="#142937">变式题</text>
+<text x="920" y="1085" text-anchor="middle" font-size="24" font-weight="400" fill="#405463">variant_question</text>
+<polyline points="314,364 198,364 198,551" fill="none" stroke="#142937" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="198,551 190.66031184492775,534.5643990743785 205.33968815507225,534.5643990743785" fill="#142937"/>
+<rect x="156.0" y="432" width="84" height="68" rx="0" fill="white" stroke="none" stroke-width="2"/>
+<text x="198" y="461" text-anchor="middle" font-size="25" font-weight="400" fill="#142937">设置</text>
+<text x="198" y="491" text-anchor="middle" font-size="24" font-weight="700" fill="#145666">1∶N</text>
+<polyline points="584,364 672,364 672,551" fill="none" stroke="#142937" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="672,551 664.6603118449277,534.5643990743785 679.3396881550723,534.5643990743785" fill="#142937"/>
+<rect x="612.0" y="429" width="120" height="68" rx="0" fill="white" stroke="none" stroke-width="2"/>
+<text x="672" y="458" text-anchor="middle" font-size="25" font-weight="400" fill="#142937">归属科目</text>
+<text x="672" y="488" text-anchor="middle" font-size="24" font-weight="700" fill="#145666">1∶N</text>
+<polyline points="333,604 581,604" fill="none" stroke="#142937" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="581,604 564.5643990743785,611.3396881550723 564.5643990743785,596.6603118449277" fill="#142937"/>
+<rect x="407.0" y="570" width="98" height="68" rx="0" fill="white" stroke="none" stroke-width="2"/>
+<text x="456" y="599" text-anchor="middle" font-size="25" font-weight="400" fill="#142937">归类</text>
+<text x="456" y="629" text-anchor="middle" font-size="24" font-weight="700" fill="#145666">0..1∶N</text>
+<polyline points="63,604 22,604 22,752 145,752 145,657" fill="none" stroke="#142937" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="145,657 152.33968815507225,673.4356009256215 137.66031184492775,673.4356009256215" fill="#142937"/>
+<rect x="30.0" y="718" width="98" height="68" rx="0" fill="white" stroke="none" stroke-width="2"/>
+<text x="79" y="747" text-anchor="middle" font-size="25" font-weight="400" fill="#142937">父子</text>
+<text x="79" y="777" text-anchor="middle" font-size="24" font-weight="700" fill="#145666">0..1∶N</text>
+<polyline points="198,657 198,927 314,927" fill="none" stroke="#142937" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="314,927 297.56439907437846,934.3396881550723 297.56439907437846,919.6603118449277" fill="#142937"/>
+<rect x="138.0" y="795" width="120" height="68" rx="0" fill="white" stroke="none" stroke-width="2"/>
+<text x="198" y="824" text-anchor="middle" font-size="25" font-weight="400" fill="#142937">解析归类</text>
+<text x="198" y="854" text-anchor="middle" font-size="24" font-weight="700" fill="#145666">0..1∶N</text>
+<polyline points="670,657 670,927 584,927" fill="none" stroke="#142937" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="584,927 600.4356009256215,919.6603118449277 600.4356009256215,934.3396881550723" fill="#142937"/>
+<rect x="621.0" y="776" width="98" height="68" rx="0" fill="white" stroke="none" stroke-width="2"/>
+<text x="670" y="805" text-anchor="middle" font-size="25" font-weight="400" fill="#142937">对应</text>
+<text x="670" y="835" text-anchor="middle" font-size="24" font-weight="700" fill="#145666">1∶0..1</text>
+<polyline points="122,551 122,103 436,103" fill="none" stroke="#142937" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="436,103 419.56439907437846,110.33968815507227 419.56439907437846,95.66031184492773" fill="#142937"/>
+<rect x="222.0" y="69" width="120" height="68" rx="0" fill="white" stroke="none" stroke-width="2"/>
+<text x="282" y="98" text-anchor="middle" font-size="25" font-weight="400" fill="#142937">讲解归类</text>
+<text x="282" y="128" text-anchor="middle" font-size="24" font-weight="700" fill="#145666">0..1∶N</text>
+<polyline points="763,551 763,103 706,103" fill="none" stroke="#142937" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="706,103 722.4356009256215,95.66031184492773 722.4356009256215,110.33968815507225" fill="#142937"/>
+<rect x="714.0" y="193" width="98" height="68" rx="0" fill="white" stroke="none" stroke-width="2"/>
+<text x="763" y="222" text-anchor="middle" font-size="25" font-weight="400" fill="#142937">缓存</text>
+<text x="763" y="252" text-anchor="middle" font-size="24" font-weight="700" fill="#145666">1∶0..1</text>
+<polyline points="955,340 873,340 873,13 572,13 572,50" fill="none" stroke="#142937" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="572,50 564.6603118449277,33.56439907437845 579.3396881550723,33.56439907437845" fill="#142937"/>
+<rect x="831.0" y="176" width="84" height="68" rx="0" fill="white" stroke="none" stroke-width="2"/>
+<text x="873" y="205" text-anchor="middle" font-size="25" font-weight="400" fill="#142937">持有</text>
+<text x="873" y="235" text-anchor="middle" font-size="24" font-weight="700" fill="#145666">1∶N</text>
+<polyline points="1020,311 1020,156" fill="none" stroke="#142937" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="1020,156 1027.3396881550723,172.43560092562154 1012.6603118449277,172.43560092562154" fill="#142937"/>
+<rect x="978.0" y="196" width="84" height="68" rx="0" fill="white" stroke="none" stroke-width="2"/>
+<text x="1020" y="225" text-anchor="middle" font-size="25" font-weight="400" fill="#142937">接收</text>
+<text x="1020" y="255" text-anchor="middle" font-size="24" font-weight="700" fill="#145666">1∶N</text>
+<polyline points="1176,311 1176,234 1385,234 1385,156" fill="none" stroke="#142937" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="1385,156 1392.3396881550723,172.43560092562154 1377.6603118449277,172.43560092562154" fill="#142937"/>
+<rect x="1231.0" y="200" width="98" height="68" rx="0" fill="white" stroke="none" stroke-width="2"/>
+<text x="1280" y="229" text-anchor="middle" font-size="25" font-weight="400" fill="#142937">发布</text>
+<text x="1280" y="259" text-anchor="middle" font-size="24" font-weight="700" fill="#145666">0..1∶N</text>
+<polyline points="955,390 898,390 898,532 818,532 818,551" fill="none" stroke="#142937" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="818,551 810.6603118449277,534.5643990743785 825.3396881550723,534.5643990743785" fill="#142937"/>
+<rect x="856.0" y="425" width="84" height="68" rx="0" fill="white" stroke="none" stroke-width="2"/>
+<text x="898" y="454" text-anchor="middle" font-size="25" font-weight="400" fill="#142937">录入</text>
+<text x="898" y="484" text-anchor="middle" font-size="24" font-weight="700" fill="#145666">1∶N</text>
+<polyline points="1090,417 1090,551" fill="none" stroke="#142937" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="1090,551 1082.6603118449277,534.5643990743785 1097.3396881550723,534.5643990743785" fill="#142937"/>
+<rect x="1048.0" y="448" width="84" height="68" rx="0" fill="white" stroke="none" stroke-width="2"/>
+<text x="1090" y="477" text-anchor="middle" font-size="25" font-weight="400" fill="#142937">安排</text>
+<text x="1090" y="507" text-anchor="middle" font-size="24" font-weight="700" fill="#145666">1∶N</text>
+<polyline points="851,604 955,604" fill="none" stroke="#142937" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="955,604 938.5643990743785,611.3396881550723 938.5643990743785,596.6603118449277" fill="#142937"/>
+<rect x="861.0" y="570" width="84" height="68" rx="0" fill="white" stroke="none" stroke-width="2"/>
+<text x="903" y="599" text-anchor="middle" font-size="25" font-weight="400" fill="#142937">分期</text>
+<text x="903" y="629" text-anchor="middle" font-size="24" font-weight="700" fill="#145666">1∶N</text>
+<polyline points="1225,364 1450,364 1450,874" fill="none" stroke="#142937" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="1450,874 1442.6603118449277,857.5643990743785 1457.3396881550723,857.5643990743785" fill="#142937"/>
+<rect x="1408.0" y="575" width="84" height="68" rx="0" fill="white" stroke="none" stroke-width="2"/>
+<text x="1450" y="604" text-anchor="middle" font-size="25" font-weight="400" fill="#142937">作答</text>
+<text x="1450" y="634" text-anchor="middle" font-size="24" font-weight="700" fill="#145666">1∶N</text>
+<polyline points="808,657 808,771 1326,771 1326,874" fill="none" stroke="#142937" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="1326,874 1318.6603118449277,857.5643990743785 1333.3396881550723,857.5643990743785" fill="#142937"/>
+<rect x="1020.0" y="737" width="120" height="68" rx="0" fill="white" stroke="none" stroke-width="2"/>
+<text x="1080" y="766" text-anchor="middle" font-size="25" font-weight="400" fill="#142937">原题作答</text>
+<text x="1080" y="796" text-anchor="middle" font-size="24" font-weight="700" fill="#145666">0..1∶N</text>
+<polyline points="736,657 736,1055 785,1055" fill="none" stroke="#142937" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="785,1055 768.5643990743785,1062.3396881550723 768.5643990743785,1047.6603118449277" fill="#142937"/>
+<rect x="694.0" y="925" width="84" height="68" rx="0" fill="white" stroke="none" stroke-width="2"/>
+<text x="736" y="954" text-anchor="middle" font-size="25" font-weight="400" fill="#142937">派生</text>
+<text x="736" y="984" text-anchor="middle" font-size="24" font-weight="700" fill="#145666">1∶N</text>
+<polyline points="1055,1055 1375,1055 1375,980" fill="none" stroke="#142937" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="1375,980 1382.3396881550723,996.4356009256215 1367.6603118449277,996.4356009256215" fill="#142937"/>
+<rect x="1130.0" y="1021" width="120" height="68" rx="0" fill="white" stroke="none" stroke-width="2"/>
+<text x="1190" y="1050" text-anchor="middle" font-size="25" font-weight="400" fill="#142937">变式作答</text>
+<text x="1190" y="1080" text-anchor="middle" font-size="24" font-weight="700" fill="#145666">0..1∶N</text>
+<text x="780" y="1160" text-anchor="middle" font-size="26" font-weight="400" fill="#405463">箭头由被引用表指向引用表，基数按箭头方向读取。两条作答目标关联只能选一条。</text>
+</g>
+</g></svg>

@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1050" viewBox="0 0 1200 1050"><title>PC 端学生错题筛选与详情设计</title><rect width="100%" height="100%" fill="white"/><g font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#142937">
+<rect x="28" y="24" width="1144" height="480" rx="6" fill="white" stroke="#142937" stroke-width="3"/>
+<rect x="30" y="26" width="1140" height="62" rx="0" fill="#f2f5f7" stroke="none" stroke-width="2"/>
+<text x="55" y="67" text-anchor="start" font-size="27" font-weight="700" fill="#142937">错题本    /    学生</text>
+<text x="1138" y="65" text-anchor="end" font-size="23" font-weight="400" fill="#405463">消息中心      系统公告      个人中心</text>
+<polyline points="28,88 1172,88" fill="none" stroke="#596b77" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="226,88 226,504" fill="none" stroke="#596b77" stroke-width="2.6" stroke-linejoin="round"/>
+<text x="65" y="146" text-anchor="start" font-size="25" font-weight="400" fill="#142937">错题录入</text>
+<rect x="42" y="170" width="168" height="51" rx="4" fill="#e8f2f4" stroke="none" stroke-width="2"/>
+<text x="65" y="204" text-anchor="start" font-size="25" font-weight="700" fill="#145666">错题本</text>
+<text x="65" y="262" text-anchor="start" font-size="25" font-weight="400" fill="#142937">练习历史</text>
+<text x="65" y="320" text-anchor="start" font-size="25" font-weight="400" fill="#142937">复习计划</text>
+<text x="65" y="378" text-anchor="start" font-size="25" font-weight="400" fill="#142937">学情报告</text>
+<text x="259" y="151" text-anchor="start" font-size="30" font-weight="700" fill="#142937">我的错题</text>
+<rect x="819" y="112" width="146" height="50" rx="5" fill="white" stroke="#145666" stroke-width="2"/>
+<text x="892.0" y="146" text-anchor="middle" font-size="24" font-weight="700" fill="#145666">导出 XLSX</text>
+<rect x="981" y="112" width="160" height="50" rx="5" fill="#145666" stroke="#145666" stroke-width="2"/>
+<text x="1061.0" y="146" text-anchor="middle" font-size="24" font-weight="700" fill="white">录入错题</text>
+<rect x="259" y="190" width="213" height="282" rx="0" fill="#f2f5f7" stroke="none" stroke-width="2"/>
+<text x="273" y="232" text-anchor="start" font-size="23" font-weight="700" fill="#142937">科目与知识点</text>
+<text x="273" y="284" text-anchor="start" font-size="23" font-weight="400" fill="#142937">−  数学</text>
+<text x="273" y="336" text-anchor="start" font-size="23" font-weight="700" fill="#145666">    一元二次方程</text>
+<text x="273" y="388" text-anchor="start" font-size="23" font-weight="400" fill="#142937">    二次函数</text>
+<text x="273" y="440" text-anchor="start" font-size="23" font-weight="400" fill="#142937">+  物理</text>
+<rect x="494" y="190" width="646" height="131" rx="5" fill="white" stroke="#596b77" stroke-width="2"/>
+<text x="514" y="232" text-anchor="start" font-size="27" font-weight="700" fill="#142937">解方程  x² − 5x + 6 = 0</text>
+<text x="1010" y="232" text-anchor="start" font-size="24" font-weight="700" fill="#145666">查看详情</text>
+<text x="514" y="267" text-anchor="start" font-size="22" font-weight="400" fill="#405463">数学   /   一元二次方程      作业      难度  2</text>
+<text x="514" y="302" text-anchor="start" font-size="21" font-weight="400" fill="#142937">掌握度  30</text>
+<rect x="644" y="288" width="457" height="12" rx="0" fill="#f2f5f7" stroke="none" stroke-width="2"/>
+<rect x="644" y="288" width="137.1" height="12" rx="0" fill="#145666" stroke="none" stroke-width="2"/>
+<rect x="494" y="341" width="646" height="131" rx="5" fill="white" stroke="#596b77" stroke-width="2"/>
+<text x="514" y="383" text-anchor="start" font-size="27" font-weight="700" fill="#142937">解方程  x² − 9 = 0</text>
+<text x="1010" y="383" text-anchor="start" font-size="24" font-weight="700" fill="#145666">查看详情</text>
+<text x="514" y="418" text-anchor="start" font-size="22" font-weight="400" fill="#405463">数学   /   一元二次方程      试卷      难度  2</text>
+<text x="514" y="453" text-anchor="start" font-size="21" font-weight="400" fill="#142937">掌握度  60</text>
+<rect x="644" y="439" width="457" height="12" rx="0" fill="#f2f5f7" stroke="none" stroke-width="2"/>
+<rect x="644" y="439" width="274.2" height="12" rx="0" fill="#145666" stroke="none" stroke-width="2"/>
+<rect x="28" y="545" width="1144" height="480" rx="6" fill="white" stroke="#142937" stroke-width="3"/>
+<rect x="30" y="547" width="1140" height="62" rx="0" fill="#f2f5f7" stroke="none" stroke-width="2"/>
+<text x="55" y="588" text-anchor="start" font-size="27" font-weight="700" fill="#142937">错题本    /    学生</text>
+<text x="1138" y="586" text-anchor="end" font-size="23" font-weight="400" fill="#405463">消息中心      系统公告      个人中心</text>
+<polyline points="28,609 1172,609" fill="none" stroke="#596b77" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="226,609 226,1025" fill="none" stroke="#596b77" stroke-width="2.6" stroke-linejoin="round"/>
+<text x="65" y="667" text-anchor="start" font-size="25" font-weight="400" fill="#142937">错题录入</text>
+<rect x="42" y="691" width="168" height="51" rx="4" fill="#e8f2f4" stroke="none" stroke-width="2"/>
+<text x="65" y="725" text-anchor="start" font-size="25" font-weight="700" fill="#145666">错题本</text>
+<text x="65" y="783" text-anchor="start" font-size="25" font-weight="400" fill="#142937">练习历史</text>
+<text x="65" y="841" text-anchor="start" font-size="25" font-weight="400" fill="#142937">复习计划</text>
+<text x="65" y="899" text-anchor="start" font-size="25" font-weight="400" fill="#142937">学情报告</text>
+<text x="259" y="672" text-anchor="start" font-size="30" font-weight="700" fill="#142937">错题详情   /   数学</text>
+<rect x="872" y="630" width="120" height="50" rx="5" fill="white" stroke="#145666" stroke-width="2"/>
+<text x="932.0" y="664" text-anchor="middle" font-size="24" font-weight="700" fill="#145666">编辑</text>
+<rect x="1009" y="630" width="129" height="50" rx="5" fill="white" stroke="#145666" stroke-width="2"/>
+<text x="1073.5" y="664" text-anchor="middle" font-size="24" font-weight="700" fill="#145666">删除</text>
+<text x="260" y="734" text-anchor="start" font-size="28" font-weight="700" fill="#142937">解方程  x² − 5x + 6 = 0</text>
+<text x="715" y="734" text-anchor="start" font-size="26" font-weight="400" fill="#142937">答案     x = 2  或  x = 3</text>
+<polyline points="260,763 1138,763" fill="none" stroke="#596b77" stroke-width="2.6" stroke-linejoin="round"/>
+<text x="260" y="808" text-anchor="start" font-size="26" font-weight="700" fill="#145666">AI 解析</text>
+<text x="413" y="808" text-anchor="start" font-size="25" font-weight="400" fill="#142937">分解得 (x − 2)(x − 3) = 0，两个因式分别求解。</text>
+<text x="260" y="858" text-anchor="start" font-size="26" font-weight="700" fill="#142937">参考题</text>
+<text x="413" y="858" text-anchor="start" font-size="25" font-weight="400" fill="#142937">题号  12、18</text>
+<text x="260" y="910" text-anchor="start" font-size="26" font-weight="700" fill="#142937">练习资源</text>
+<text x="413" y="910" text-anchor="start" font-size="24" font-weight="400" fill="#142937">相似题     /     已有变式     /     练习进度</text>
+<rect x="260" y="942" width="192" height="50" rx="5" fill="white" stroke="#145666" stroke-width="2"/>
+<text x="356.0" y="976" text-anchor="middle" font-size="24" font-weight="700" fill="#145666">知识学习</text>
+<rect x="472" y="942" width="192" height="50" rx="5" fill="white" stroke="#145666" stroke-width="2"/>
+<text x="568.0" y="976" text-anchor="middle" font-size="24" font-weight="700" fill="#145666">变式练习</text>
+<rect x="685" y="942" width="192" height="50" rx="5" fill="white" stroke="#145666" stroke-width="2"/>
+<text x="781.0" y="976" text-anchor="middle" font-size="24" font-weight="700" fill="#145666">重做原题</text>
+<rect x="897" y="942" width="240" height="50" rx="5" fill="#145666" stroke="#145666" stroke-width="2"/>
+<text x="1017.0" y="976" text-anchor="middle" font-size="24" font-weight="700" fill="white">继续练习</text>
+</g></svg>

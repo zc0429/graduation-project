@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1050" viewBox="0 0 1200 1050"><title>PC 端教师学情与管理员维护设计</title><rect width="100%" height="100%" fill="white"/><g font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#142937">
+<rect x="28" y="24" width="1144" height="480" rx="6" fill="white" stroke="#142937" stroke-width="3"/>
+<rect x="30" y="26" width="1140" height="62" rx="0" fill="#f2f5f7" stroke="none" stroke-width="2"/>
+<text x="55" y="67" text-anchor="start" font-size="27" font-weight="700" fill="#142937">错题本    /    教师</text>
+<text x="1138" y="65" text-anchor="end" font-size="23" font-weight="400" fill="#405463">个人中心      退出登录</text>
+<polyline points="28,88 1172,88" fill="none" stroke="#596b77" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="226,88 226,504" fill="none" stroke="#596b77" stroke-width="2.6" stroke-linejoin="round"/>
+<rect x="42" y="112" width="168" height="51" rx="4" fill="#e8f2f4" stroke="none" stroke-width="2"/>
+<text x="65" y="146" text-anchor="start" font-size="25" font-weight="700" fill="#145666">学情报告</text>
+<text x="65" y="204" text-anchor="start" font-size="25" font-weight="400" fill="#142937">消息中心</text>
+<text x="65" y="262" text-anchor="start" font-size="25" font-weight="400" fill="#142937">系统公告</text>
+<text x="259" y="151" text-anchor="start" font-size="30" font-weight="700" fill="#142937">学情报告   /   系统汇总</text>
+<rect x="952" y="112" width="185" height="50" rx="5" fill="#145666" stroke="#145666" stroke-width="2"/>
+<text x="1044.5" y="146" text-anchor="middle" font-size="24" font-weight="700" fill="white">汇总周报</text>
+<rect x="260" y="192" width="204" height="98" rx="4" fill="#f2f5f7" stroke="none" stroke-width="2"/>
+<text x="362" y="230" text-anchor="middle" font-size="22" font-weight="400" fill="#142937">错题总量</text>
+<text x="362" y="273" text-anchor="middle" font-size="31" font-weight="700" fill="#145666">128</text>
+<rect x="484" y="192" width="204" height="98" rx="4" fill="#f2f5f7" stroke="none" stroke-width="2"/>
+<text x="586" y="230" text-anchor="middle" font-size="22" font-weight="400" fill="#142937">本周新增</text>
+<text x="586" y="273" text-anchor="middle" font-size="31" font-weight="700" fill="#145666">24</text>
+<rect x="708" y="192" width="204" height="98" rx="4" fill="#f2f5f7" stroke="none" stroke-width="2"/>
+<text x="810" y="230" text-anchor="middle" font-size="22" font-weight="400" fill="#142937">平均掌握度</text>
+<text x="810" y="273" text-anchor="middle" font-size="31" font-weight="700" fill="#145666">65</text>
+<rect x="932" y="192" width="204" height="98" rx="4" fill="#f2f5f7" stroke="none" stroke-width="2"/>
+<text x="1034" y="230" text-anchor="middle" font-size="22" font-weight="400" fill="#142937">复习完成</text>
+<text x="1034" y="273" text-anchor="middle" font-size="31" font-weight="700" fill="#145666">32 / 46</text>
+<text x="261" y="340" text-anchor="start" font-size="23" font-weight="700" fill="#142937">每日新增错题</text>
+<polyline points="261,365 261,465 671,465" fill="none" stroke="#596b77" stroke-width="2.6" stroke-linejoin="round"/>
+<rect x="274" y="392" width="31" height="72" rx="0" fill="#145666" stroke="none" stroke-width="2"/>
+<rect x="332" y="410" width="31" height="54" rx="0" fill="#145666" stroke="none" stroke-width="2"/>
+<rect x="390" y="374" width="31" height="90" rx="0" fill="#145666" stroke="none" stroke-width="2"/>
+<rect x="448" y="428" width="31" height="36" rx="0" fill="#145666" stroke="none" stroke-width="2"/>
+<rect x="506" y="392" width="31" height="72" rx="0" fill="#145666" stroke="none" stroke-width="2"/>
+<rect x="564" y="446" width="31" height="18" rx="0" fill="#145666" stroke="none" stroke-width="2"/>
+<rect x="622" y="374" width="31" height="90" rx="0" fill="#145666" stroke="none" stroke-width="2"/>
+<text x="713" y="340" text-anchor="start" font-size="23" font-weight="700" fill="#142937">每日练习次数</text>
+<polyline points="713,365 713,465 1123,465" fill="none" stroke="#596b77" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="741,413 799,442 857,405 915,421 973,399 1031,368 1089,393" fill="none" stroke="#145666" stroke-width="5" stroke-linejoin="round"/>
+<rect x="28" y="545" width="1144" height="480" rx="6" fill="white" stroke="#142937" stroke-width="3"/>
+<rect x="30" y="547" width="1140" height="62" rx="0" fill="#f2f5f7" stroke="none" stroke-width="2"/>
+<text x="55" y="588" text-anchor="start" font-size="27" font-weight="700" fill="#142937">错题本    /    管理员</text>
+<text x="1138" y="586" text-anchor="end" font-size="23" font-weight="400" fill="#405463">个人中心      退出登录</text>
+<polyline points="28,609 1172,609" fill="none" stroke="#596b77" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="226,609 226,1025" fill="none" stroke="#596b77" stroke-width="2.6" stroke-linejoin="round"/>
+<rect x="42" y="633" width="168" height="51" rx="4" fill="#e8f2f4" stroke="none" stroke-width="2"/>
+<text x="65" y="667" text-anchor="start" font-size="25" font-weight="700" fill="#145666">用户管理</text>
+<text x="65" y="725" text-anchor="start" font-size="25" font-weight="400" fill="#142937">科目管理</text>
+<text x="65" y="783" text-anchor="start" font-size="25" font-weight="400" fill="#142937">知识点管理</text>
+<text x="65" y="841" text-anchor="start" font-size="25" font-weight="400" fill="#142937">系统公告</text>
+<text x="65" y="899" text-anchor="start" font-size="25" font-weight="400" fill="#142937">消息中心</text>
+<text x="259" y="672" text-anchor="start" font-size="30" font-weight="700" fill="#142937">用户管理</text>
+<rect x="260" y="713" width="877" height="65" rx="0" fill="#f2f5f7" stroke="none" stroke-width="2"/>
+<text x="281" y="756" text-anchor="start" font-size="25" font-weight="700" fill="#142937">账号</text>
+<text x="540" y="756" text-anchor="start" font-size="25" font-weight="700" fill="#142937">角色</text>
+<text x="730" y="756" text-anchor="start" font-size="25" font-weight="700" fill="#142937">状态</text>
+<text x="984" y="756" text-anchor="start" font-size="25" font-weight="700" fill="#142937">操作</text>
+<polyline points="260,778 1137,778" fill="none" stroke="#99a7b1" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="281" y="824" text-anchor="start" font-size="25" font-weight="400" fill="#142937">student01</text>
+<text x="540" y="824" text-anchor="start" font-size="25" font-weight="400" fill="#142937">学生</text>
+<text x="730" y="824" text-anchor="start" font-size="25" font-weight="400" fill="#142937">正常</text>
+<text x="984" y="824" text-anchor="start" font-size="25" font-weight="400" fill="#145666">停用</text>
+<polyline points="260,846 1137,846" fill="none" stroke="#99a7b1" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="281" y="892" text-anchor="start" font-size="25" font-weight="400" fill="#142937">teacher01</text>
+<text x="540" y="892" text-anchor="start" font-size="25" font-weight="400" fill="#142937">教师</text>
+<text x="730" y="892" text-anchor="start" font-size="25" font-weight="400" fill="#142937">正常</text>
+<text x="984" y="892" text-anchor="start" font-size="25" font-weight="400" fill="#145666">停用</text>
+<polyline points="260,914 1137,914" fill="none" stroke="#99a7b1" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="281" y="960" text-anchor="start" font-size="25" font-weight="400" fill="#142937">student02</text>
+<text x="540" y="960" text-anchor="start" font-size="25" font-weight="400" fill="#142937">学生</text>
+<text x="730" y="960" text-anchor="start" font-size="25" font-weight="400" fill="#142937">停用</text>
+<text x="984" y="960" text-anchor="start" font-size="25" font-weight="400" fill="#142937">—</text>
+<polyline points="260,982 1137,982" fill="none" stroke="#99a7b1" stroke-width="1.5" stroke-linejoin="round"/>
+</g></svg>

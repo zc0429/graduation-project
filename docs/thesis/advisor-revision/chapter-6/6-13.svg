@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1188" height="790" viewBox="0 0 1188 790"><title>错题录入、错题本与原题详情</title><rect width="100%" height="100%" fill="white"/><g font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#142937">
+<rect x="27" y="29" width="356" height="676" rx="19" fill="white" stroke="#142937" stroke-width="3"/>
+<text x="205" y="84" text-anchor="middle" font-size="28" font-weight="700" fill="#142937">录入错题</text>
+<polyline points="27,110 383,110" fill="none" stroke="#596b77" stroke-width="2" stroke-linejoin="round"/>
+<text x="205" y="752" text-anchor="middle" font-size="25" font-weight="700" fill="#405463">create</text>
+<polyline points="70,62 57,75 70,88" fill="none" stroke="#142937" stroke-width="3" stroke-linejoin="round"/>
+<rect x="51" y="137" width="308" height="50" rx="5" fill="white" stroke="#145666" stroke-width="2"/>
+<text x="205.0" y="171" text-anchor="middle" font-size="24" font-weight="700" fill="#145666">从相册选图</text>
+<text x="51" y="234" text-anchor="start" font-size="24" font-weight="700" fill="#142937">科目</text>
+<rect x="51" y="248" width="308" height="54" rx="4" fill="#f2f5f7" stroke="#596b77" stroke-width="1.4"/>
+<text x="64" y="284" text-anchor="start" font-size="23" font-weight="400" fill="#405463">数学</text>
+<text x="318" y="284" text-anchor="start" font-size="25" font-weight="400" fill="#142937">▾</text>
+<text x="51" y="348" text-anchor="start" font-size="24" font-weight="700" fill="#142937">题干</text>
+<rect x="51" y="363" width="308" height="54" rx="4" fill="#f2f5f7" stroke="#596b77" stroke-width="1.4"/>
+<text x="64" y="399" text-anchor="start" font-size="23" font-weight="400" fill="#405463">解方程 x² − 5x + 6 = 0</text>
+<text x="51" y="463" text-anchor="start" font-size="24" font-weight="700" fill="#142937">答案或原作答</text>
+<rect x="51" y="476" width="308" height="54" rx="4" fill="#f2f5f7" stroke="#596b77" stroke-width="1.4"/>
+<text x="64" y="512" text-anchor="start" font-size="23" font-weight="400" fill="#405463">x = 2  或  x = 3</text>
+<rect x="51" y="550" width="308" height="54" rx="4" fill="#f2f5f7" stroke="#596b77" stroke-width="1.4"/>
+<text x="64" y="586" text-anchor="start" font-size="23" font-weight="400" fill="#405463">来源    作业</text>
+<rect x="51" y="628" width="308" height="50" rx="5" fill="#145666" stroke="#145666" stroke-width="2"/>
+<text x="205.0" y="662" text-anchor="middle" font-size="24" font-weight="700" fill="white">确认保存</text>
+<rect x="416" y="29" width="356" height="676" rx="19" fill="white" stroke="#142937" stroke-width="3"/>
+<text x="594" y="84" text-anchor="middle" font-size="28" font-weight="700" fill="#142937">错题本</text>
+<polyline points="416,110 772,110" fill="none" stroke="#596b77" stroke-width="2" stroke-linejoin="round"/>
+<text x="594" y="752" text-anchor="middle" font-size="25" font-weight="700" fill="#405463">questions</text>
+<polyline points="416,628 772,628" fill="none" stroke="#596b77" stroke-width="2.6" stroke-linejoin="round"/>
+<text x="460" y="677" text-anchor="middle" font-size="23" font-weight="400" fill="#405463">首页</text>
+<text x="549" y="677" text-anchor="middle" font-size="23" font-weight="700" fill="#145666">错题</text>
+<rect x="523" y="628" width="53" height="6" rx="0" fill="#145666" stroke="none" stroke-width="2"/>
+<text x="638" y="677" text-anchor="middle" font-size="23" font-weight="400" fill="#405463">复习</text>
+<text x="727" y="677" text-anchor="middle" font-size="23" font-weight="400" fill="#405463">我的</text>
+<rect x="440" y="139" width="308" height="54" rx="4" fill="#f2f5f7" stroke="#596b77" stroke-width="1.4"/>
+<text x="453" y="175" text-anchor="start" font-size="23" font-weight="400" fill="#405463">科目    数学</text>
+<text x="707" y="175" text-anchor="start" font-size="25" font-weight="400" fill="#142937">▾</text>
+<rect x="440" y="212" width="308" height="50" rx="5" fill="#145666" stroke="#145666" stroke-width="2"/>
+<text x="594.0" y="246" text-anchor="middle" font-size="24" font-weight="700" fill="white">录入错题</text>
+<text x="440" y="319" text-anchor="start" font-size="22" font-weight="700" fill="#145666">数学</text>
+<text x="440" y="361" text-anchor="start" font-size="24" font-weight="400" fill="#142937">解方程 x² − 5x + 6 = 0</text>
+<polyline points="440,385 748,385" fill="none" stroke="#9cabb4" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="440" y="432" text-anchor="start" font-size="22" font-weight="700" fill="#145666">数学</text>
+<text x="440" y="474" text-anchor="start" font-size="24" font-weight="400" fill="#142937">解方程 x² − 9 = 0</text>
+<polyline points="440,498 748,498" fill="none" stroke="#9cabb4" stroke-width="1.6" stroke-linejoin="round"/>
+<rect x="440" y="547" width="308" height="50" rx="5" fill="white" stroke="#145666" stroke-width="2"/>
+<text x="594.0" y="581" text-anchor="middle" font-size="24" font-weight="700" fill="#145666">加载更多</text>
+<rect x="805" y="29" width="356" height="676" rx="19" fill="white" stroke="#142937" stroke-width="3"/>
+<text x="983" y="84" text-anchor="middle" font-size="28" font-weight="700" fill="#142937">错题详情</text>
+<polyline points="805,110 1161,110" fill="none" stroke="#596b77" stroke-width="2" stroke-linejoin="round"/>
+<text x="983" y="752" text-anchor="middle" font-size="25" font-weight="700" fill="#405463">detail</text>
+<polyline points="848,62 835,75 848,88" fill="none" stroke="#142937" stroke-width="3" stroke-linejoin="round"/>
+<text x="829" y="168" text-anchor="start" font-size="26" font-weight="700" fill="#142937">原题</text>
+<text x="829" y="220" text-anchor="start" font-size="24" font-weight="400" fill="#142937">解方程 x² − 5x + 6 = 0</text>
+<text x="829" y="279" text-anchor="start" font-size="22" font-weight="400" fill="#405463">已录入的答案</text>
+<text x="829" y="322" text-anchor="start" font-size="24" font-weight="400" fill="#142937">x = 2  或  x = 3</text>
+<rect x="829" y="365" width="308" height="50" rx="5" fill="#145666" stroke="#145666" stroke-width="2"/>
+<text x="983.0" y="399" text-anchor="middle" font-size="24" font-weight="700" fill="white">开始练习</text>
+<rect x="829" y="436" width="308" height="50" rx="5" fill="white" stroke="#145666" stroke-width="2"/>
+<text x="983.0" y="470" text-anchor="middle" font-size="24" font-weight="700" fill="#145666">学习相关知识</text>
+<polyline points="829,519 1137,519" fill="none" stroke="#9cabb4" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="829" y="571" text-anchor="start" font-size="26" font-weight="700" fill="#142937">原题 AI 解析</text>
+<rect x="829" y="610" width="308" height="50" rx="5" fill="white" stroke="#145666" stroke-width="2"/>
+<text x="983.0" y="644" text-anchor="middle" font-size="24" font-weight="700" fill="#145666">获取 AI 解析</text>
+</g></svg>

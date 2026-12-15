@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1188" height="790" viewBox="0 0 1188 790"><title>学生登录、学情概览与本人资料</title><rect width="100%" height="100%" fill="white"/><g font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#142937">
+<rect x="27" y="29" width="356" height="676" rx="19" fill="white" stroke="#142937" stroke-width="3"/>
+<text x="205" y="84" text-anchor="middle" font-size="28" font-weight="700" fill="#142937">学生登录</text>
+<polyline points="27,110 383,110" fill="none" stroke="#596b77" stroke-width="2" stroke-linejoin="round"/>
+<text x="205" y="752" text-anchor="middle" font-size="25" font-weight="700" fill="#405463">login</text>
+<text x="51" y="189" text-anchor="start" font-size="34" font-weight="700" fill="#142937">AI 错题本</text>
+<text x="51" y="254" text-anchor="start" font-size="24" font-weight="400" fill="#142937">账号</text>
+<rect x="51" y="274" width="308" height="54" rx="4" fill="#f2f5f7" stroke="#596b77" stroke-width="1.4"/>
+<text x="64" y="310" text-anchor="start" font-size="23" font-weight="400" fill="#405463">请输入账号</text>
+<text x="51" y="388" text-anchor="start" font-size="24" font-weight="400" fill="#142937">密码</text>
+<rect x="51" y="408" width="308" height="54" rx="4" fill="#f2f5f7" stroke="#596b77" stroke-width="1.4"/>
+<text x="64" y="444" text-anchor="start" font-size="23" font-weight="400" fill="#405463">请输入密码</text>
+<rect x="51" y="532" width="308" height="50" rx="5" fill="#145666" stroke="#145666" stroke-width="2"/>
+<text x="205.0" y="566" text-anchor="middle" font-size="24" font-weight="700" fill="white">登录</text>
+<rect x="416" y="29" width="356" height="676" rx="19" fill="white" stroke="#142937" stroke-width="3"/>
+<text x="594" y="84" text-anchor="middle" font-size="28" font-weight="700" fill="#142937">学情概览</text>
+<polyline points="416,110 772,110" fill="none" stroke="#596b77" stroke-width="2" stroke-linejoin="round"/>
+<text x="594" y="752" text-anchor="middle" font-size="25" font-weight="700" fill="#405463">home</text>
+<polyline points="416,628 772,628" fill="none" stroke="#596b77" stroke-width="2.6" stroke-linejoin="round"/>
+<text x="460" y="677" text-anchor="middle" font-size="23" font-weight="700" fill="#145666">首页</text>
+<rect x="434" y="628" width="53" height="6" rx="0" fill="#145666" stroke="none" stroke-width="2"/>
+<text x="549" y="677" text-anchor="middle" font-size="23" font-weight="400" fill="#405463">错题</text>
+<text x="638" y="677" text-anchor="middle" font-size="23" font-weight="400" fill="#405463">复习</text>
+<text x="727" y="677" text-anchor="middle" font-size="23" font-weight="400" fill="#405463">我的</text>
+<rect x="440" y="138" width="308" height="56" rx="3" fill="#f2f5f7" stroke="none" stroke-width="2"/>
+<text x="455" y="175" text-anchor="start" font-size="23" font-weight="400" fill="#142937">错题总数</text>
+<text x="722" y="176" text-anchor="end" font-size="26" font-weight="700" fill="#145666">18</text>
+<rect x="440" y="203" width="308" height="56" rx="3" fill="#f2f5f7" stroke="none" stroke-width="2"/>
+<text x="455" y="240" text-anchor="start" font-size="23" font-weight="400" fill="#142937">待复习</text>
+<text x="722" y="241" text-anchor="end" font-size="26" font-weight="700" fill="#145666">3</text>
+<rect x="440" y="268" width="308" height="56" rx="3" fill="#f2f5f7" stroke="none" stroke-width="2"/>
+<text x="455" y="305" text-anchor="start" font-size="23" font-weight="400" fill="#142937">今日练习</text>
+<text x="722" y="306" text-anchor="end" font-size="26" font-weight="700" fill="#145666">6</text>
+<rect x="440" y="362" width="308" height="50" rx="5" fill="#145666" stroke="#145666" stroke-width="2"/>
+<text x="594.0" y="396" text-anchor="middle" font-size="24" font-weight="700" fill="white">录入错题</text>
+<rect x="440" y="440" width="308" height="50" rx="5" fill="white" stroke="#145666" stroke-width="2"/>
+<text x="594.0" y="474" text-anchor="middle" font-size="24" font-weight="700" fill="#145666">查看错题本</text>
+<rect x="440" y="518" width="308" height="50" rx="5" fill="white" stroke="#145666" stroke-width="2"/>
+<text x="594.0" y="552" text-anchor="middle" font-size="24" font-weight="700" fill="#145666">开始复习</text>
+<rect x="805" y="29" width="356" height="676" rx="19" fill="white" stroke="#142937" stroke-width="3"/>
+<text x="983" y="84" text-anchor="middle" font-size="28" font-weight="700" fill="#142937">我的</text>
+<polyline points="805,110 1161,110" fill="none" stroke="#596b77" stroke-width="2" stroke-linejoin="round"/>
+<text x="983" y="752" text-anchor="middle" font-size="25" font-weight="700" fill="#405463">profile</text>
+<polyline points="805,628 1161,628" fill="none" stroke="#596b77" stroke-width="2.6" stroke-linejoin="round"/>
+<text x="849" y="677" text-anchor="middle" font-size="23" font-weight="400" fill="#405463">首页</text>
+<text x="938" y="677" text-anchor="middle" font-size="23" font-weight="400" fill="#405463">错题</text>
+<text x="1027" y="677" text-anchor="middle" font-size="23" font-weight="400" fill="#405463">复习</text>
+<text x="1116" y="677" text-anchor="middle" font-size="23" font-weight="700" fill="#145666">我的</text>
+<rect x="1090" y="628" width="53" height="6" rx="0" fill="#145666" stroke="none" stroke-width="2"/>
+<text x="829" y="189" text-anchor="start" font-size="31" font-weight="700" fill="#142937">学生甲</text>
+<polyline points="829,223 1137,223" fill="none" stroke="#9cabb4" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="829" y="286" text-anchor="start" font-size="24" font-weight="400" fill="#142937">账号     student01</text>
+<text x="829" y="355" text-anchor="start" font-size="24" font-weight="400" fill="#142937">角色     学生</text>
+<rect x="829" y="521" width="308" height="50" rx="5" fill="white" stroke="#145666" stroke-width="2"/>
+<text x="983.0" y="555" text-anchor="middle" font-size="24" font-weight="700" fill="#145666">退出登录</text>
+</g></svg>

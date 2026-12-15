@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1188" height="790" viewBox="0 0 1188 790"><title>知识讲解、练习自评与复习任务</title><rect width="100%" height="100%" fill="white"/><g font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#142937">
+<rect x="27" y="29" width="356" height="676" rx="19" fill="white" stroke="#142937" stroke-width="3"/>
+<text x="205" y="84" text-anchor="middle" font-size="28" font-weight="700" fill="#142937">知识学习</text>
+<polyline points="27,110 383,110" fill="none" stroke="#596b77" stroke-width="2" stroke-linejoin="round"/>
+<text x="205" y="752" text-anchor="middle" font-size="25" font-weight="700" fill="#405463">knowledge</text>
+<polyline points="70,62 57,75 70,88" fill="none" stroke="#142937" stroke-width="3" stroke-linejoin="round"/>
+<text x="51" y="177" text-anchor="start" font-size="27" font-weight="700" fill="#142937">相关知识讲解</text>
+<polyline points="51,202 359,202" fill="none" stroke="#9cabb4" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="51" y="261" text-anchor="start" font-size="23" font-weight="700" fill="#145666">因式分解法</text>
+<text x="51" y="308" text-anchor="start" font-size="23" font-weight="400" fill="#142937">先找两个数，使它们的</text>
+<text x="51" y="355" text-anchor="start" font-size="23" font-weight="400" fill="#142937">和为 −5，积为 6。</text>
+<text x="51" y="402" text-anchor="start" font-size="23" font-weight="400" fill="#142937">取 −2 和 −3，左边可写成</text>
+<text x="51" y="449" text-anchor="start" font-size="23" font-weight="400" fill="#142937">(x − 2)(x − 3)。</text>
+<text x="51" y="496" text-anchor="start" font-size="23" font-weight="400" fill="#142937">两个因式的积等于零，</text>
+<text x="51" y="543" text-anchor="start" font-size="23" font-weight="400" fill="#142937">至少有一个因式为零。</text>
+<text x="51" y="590" text-anchor="start" font-size="23" font-weight="400" fill="#142937">分别令每个因式为零，</text>
+<text x="51" y="637" text-anchor="start" font-size="23" font-weight="400" fill="#142937">再求出对应的根。</text>
+<rect x="416" y="29" width="356" height="676" rx="19" fill="white" stroke="#142937" stroke-width="3"/>
+<text x="594" y="84" text-anchor="middle" font-size="28" font-weight="700" fill="#142937">练习作答</text>
+<polyline points="416,110 772,110" fill="none" stroke="#596b77" stroke-width="2" stroke-linejoin="round"/>
+<text x="594" y="752" text-anchor="middle" font-size="25" font-weight="700" fill="#405463">practice</text>
+<polyline points="459,62 446,75 459,88" fill="none" stroke="#142937" stroke-width="3" stroke-linejoin="round"/>
+<text x="440" y="165" text-anchor="start" font-size="24" font-weight="700" fill="#142937">原题</text>
+<text x="440" y="209" text-anchor="start" font-size="24" font-weight="400" fill="#142937">解方程 x² − 5x + 6 = 0</text>
+<text x="440" y="259" text-anchor="start" font-size="24" font-weight="700" fill="#142937">我的作答</text>
+<rect x="440" y="274" width="308" height="54" rx="4" fill="#f2f5f7" stroke="#596b77" stroke-width="1.4"/>
+<text x="453" y="310" text-anchor="start" font-size="23" font-weight="400" fill="#405463">x = 2  或  x = 3</text>
+<text x="440" y="378" text-anchor="start" font-size="24" font-weight="700" fill="#142937">原题录入答案</text>
+<text x="440" y="420" text-anchor="start" font-size="24" font-weight="400" fill="#142937">x = 2  或  x = 3</text>
+<text x="440" y="471" text-anchor="start" font-size="24" font-weight="700" fill="#142937">作答自评</text>
+<text x="440" y="515" text-anchor="start" font-size="23" font-weight="400" fill="#142937">● 答对了       ○ 仍然答错</text>
+<rect x="440" y="550" width="308" height="50" rx="5" fill="#145666" stroke="#145666" stroke-width="2"/>
+<text x="594.0" y="584" text-anchor="middle" font-size="24" font-weight="700" fill="white">提交作答</text>
+<polyline points="440,628 748,628" fill="none" stroke="#9cabb4" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="440" y="672" text-anchor="start" font-size="24" font-weight="700" fill="#142937">原题 AI 解析</text>
+<rect x="805" y="29" width="356" height="676" rx="19" fill="white" stroke="#142937" stroke-width="3"/>
+<text x="983" y="84" text-anchor="middle" font-size="28" font-weight="700" fill="#142937">复习计划</text>
+<polyline points="805,110 1161,110" fill="none" stroke="#596b77" stroke-width="2" stroke-linejoin="round"/>
+<text x="983" y="752" text-anchor="middle" font-size="25" font-weight="700" fill="#405463">review</text>
+<polyline points="805,628 1161,628" fill="none" stroke="#596b77" stroke-width="2.6" stroke-linejoin="round"/>
+<text x="849" y="677" text-anchor="middle" font-size="23" font-weight="400" fill="#405463">首页</text>
+<text x="938" y="677" text-anchor="middle" font-size="23" font-weight="400" fill="#405463">错题</text>
+<text x="1027" y="677" text-anchor="middle" font-size="23" font-weight="700" fill="#145666">复习</text>
+<rect x="1001" y="628" width="53" height="6" rx="0" fill="#145666" stroke="none" stroke-width="2"/>
+<text x="1116" y="677" text-anchor="middle" font-size="23" font-weight="400" fill="#405463">我的</text>
+<text x="829" y="174" text-anchor="start" font-size="23" font-weight="700" fill="#145666">已逾期    数学    第 2 轮</text>
+<text x="829" y="231" text-anchor="start" font-size="24" font-weight="400" fill="#142937">解方程 x² − 9 = 0</text>
+<rect x="829" y="268" width="308" height="50" rx="5" fill="white" stroke="#145666" stroke-width="2"/>
+<text x="983.0" y="302" text-anchor="middle" font-size="24" font-weight="700" fill="#145666">去复习</text>
+<text x="829" y="402" text-anchor="start" font-size="23" font-weight="700" fill="#145666">今日到期  数学    第 1 轮</text>
+<text x="829" y="459" text-anchor="start" font-size="24" font-weight="400" fill="#142937">解方程 x² − 5x + 6 = 0</text>
+<rect x="829" y="496" width="308" height="50" rx="5" fill="white" stroke="#145666" stroke-width="2"/>
+<text x="983.0" y="530" text-anchor="middle" font-size="24" font-weight="700" fill="#145666">去复习</text>
+<polyline points="829,360 1137,360" fill="none" stroke="#9cabb4" stroke-width="1.6" stroke-linejoin="round"/>
+</g></svg>
