@@ -24,13 +24,13 @@
 <text x="727" y="677" text-anchor="middle" font-size="23" font-weight="400" fill="#405463">我的</text>
 <rect x="440" y="138" width="308" height="56" rx="3" fill="#f2f5f7" stroke="none" stroke-width="2"/>
 <text x="455" y="175" text-anchor="start" font-size="23" font-weight="400" fill="#142937">错题总数</text>
-<text x="722" y="176" text-anchor="end" font-size="26" font-weight="700" fill="#145666">18</text>
+<text x="722" y="176" text-anchor="end" font-size="26" font-weight="700" fill="#145666">23</text>
 <rect x="440" y="203" width="308" height="56" rx="3" fill="#f2f5f7" stroke="none" stroke-width="2"/>
 <text x="455" y="240" text-anchor="start" font-size="23" font-weight="400" fill="#142937">待复习</text>
-<text x="722" y="241" text-anchor="end" font-size="26" font-weight="700" fill="#145666">3</text>
+<text x="722" y="241" text-anchor="end" font-size="26" font-weight="700" fill="#145666">6</text>
 <rect x="440" y="268" width="308" height="56" rx="3" fill="#f2f5f7" stroke="none" stroke-width="2"/>
 <text x="455" y="305" text-anchor="start" font-size="23" font-weight="400" fill="#142937">今日练习</text>
-<text x="722" y="306" text-anchor="end" font-size="26" font-weight="700" fill="#145666">6</text>
+<text x="722" y="306" text-anchor="end" font-size="26" font-weight="700" fill="#145666">9</text>
 <rect x="440" y="362" width="308" height="50" rx="5" fill="#145666" stroke="#145666" stroke-width="2"/>
 <text x="594.0" y="396" text-anchor="middle" font-size="24" font-weight="700" fill="white">录入错题</text>
 <rect x="440" y="440" width="308" height="50" rx="5" fill="white" stroke="#145666" stroke-width="2"/>
@@ -47,9 +47,9 @@
 <text x="1027" y="677" text-anchor="middle" font-size="23" font-weight="400" fill="#405463">复习</text>
 <text x="1116" y="677" text-anchor="middle" font-size="23" font-weight="700" fill="#145666">我的</text>
 <rect x="1090" y="628" width="53" height="6" rx="0" fill="#145666" stroke="none" stroke-width="2"/>
-<text x="829" y="189" text-anchor="start" font-size="31" font-weight="700" fill="#142937">学生甲</text>
+<text x="829" y="189" text-anchor="start" font-size="31" font-weight="700" fill="#142937">赵灿</text>
 <polyline points="829,223 1137,223" fill="none" stroke="#9cabb4" stroke-width="1.6" stroke-linejoin="round"/>
-<text x="829" y="286" text-anchor="start" font-size="24" font-weight="400" fill="#142937">账号     student01</text>
+<text x="829" y="286" text-anchor="start" font-size="24" font-weight="400" fill="#142937">账号编号     4</text>
 <text x="829" y="355" text-anchor="start" font-size="24" font-weight="400" fill="#142937">角色     学生</text>
 <rect x="829" y="521" width="308" height="50" rx="5" fill="white" stroke="#145666" stroke-width="2"/>
 <text x="983.0" y="555" text-anchor="middle" font-size="24" font-weight="700" fill="#145666">退出登录</text>
