@@ -7,7 +7,9 @@ import com.example.wrongbook.dto.QuestionRequest;
 import com.example.wrongbook.entity.Question;
 import com.example.wrongbook.service.QuestionService;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.validation.constraints.Min;
 import lombok.RequiredArgsConstructor;
+import org.hibernate.validator.constraints.Range;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -33,8 +35,8 @@ public class QuestionController {
     }
 
     @GetMapping("/page")
-    public RestResponse<Page<Question>> page(@RequestParam(defaultValue = "1") Integer pageNum,
-                                             @RequestParam(defaultValue = "10") Integer pageSize,
+    public RestResponse<Page<Question>> page(@RequestParam(defaultValue = "1") @Min(value = 1, message = "页码至少为 1") Integer pageNum,
+                                             @RequestParam(defaultValue = "10") @Range(min = 1, max = 100, message = "每页条数须为 1-100") Integer pageSize,
                                              @RequestParam(required = false) Long subjectId,
                                              @RequestParam(required = false) Long knowledgePointId) {
         return RestResponse.ok(questionService.page(pageNum, pageSize, subjectId, knowledgePointId));

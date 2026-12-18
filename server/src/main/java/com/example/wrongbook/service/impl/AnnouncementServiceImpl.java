@@ -21,7 +21,7 @@ public class AnnouncementServiceImpl implements AnnouncementService {
     public List<Announcement> list() {
         return announcementMapper.selectList(new LambdaQueryWrapper<Announcement>()
                 .eq(Announcement::getStatus, 1)
-                .orderByDesc(Announcement::getCreateTime));
+                .orderByDesc(Announcement::getCreateTime, Announcement::getId));
     }
 
     @Override

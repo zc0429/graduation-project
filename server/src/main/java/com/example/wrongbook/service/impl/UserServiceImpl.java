@@ -30,6 +30,9 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public void updateProfile(ProfileUpdateRequest request) {
+        if (request.getNickname() == null && request.getEmail() == null && request.getClassName() == null) {
+            throw new BizException("请至少提供一项要修改的资料");
+        }
         User user = new User();
         user.setId(UserContext.getUserId());
         user.setNickname(request.getNickname());

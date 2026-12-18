@@ -6,7 +6,9 @@ import com.example.wrongbook.common.RestResponse;
 import com.example.wrongbook.dto.ProfileUpdateRequest;
 import com.example.wrongbook.entity.User;
 import com.example.wrongbook.service.UserService;
+import jakarta.validation.constraints.Min;
 import lombok.RequiredArgsConstructor;
+import org.hibernate.validator.constraints.Range;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -37,8 +39,8 @@ public class UserController {
 
     @GetMapping("/page")
     @RequireRole("admin")
-    public RestResponse<Page<User>> page(@RequestParam(defaultValue = "1") Integer pageNum,
-                                         @RequestParam(defaultValue = "10") Integer pageSize,
+    public RestResponse<Page<User>> page(@RequestParam(defaultValue = "1") @Min(value = 1, message = "页码至少为 1") Integer pageNum,
+                                         @RequestParam(defaultValue = "10") @Range(min = 1, max = 100, message = "每页条数须为 1-100") Integer pageSize,
                                          @RequestParam(required = false) String role,
                                          @RequestParam(required = false) String keyword) {
         return RestResponse.ok(userService.page(pageNum, pageSize, role, keyword));

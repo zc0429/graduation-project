@@ -32,6 +32,14 @@ const rules: FormRules = {
   password: [
     { required: true, message: '请输入密码', trigger: 'blur' },
     { min: 6, max: 32, message: '密码长度须为 6–32 位', trigger: 'blur' },
+    {
+      validator: (_rule, value: string, callback) => {
+        if (mode.value === 'register' && new TextEncoder().encode(value).length > 72) {
+          callback(new Error('密码的 UTF-8 编码不能超过 72 字节'))
+        } else callback()
+      },
+      trigger: 'blur',
+    },
   ],
   confirmPassword: [{
     validator: (_rule, value: string, callback) => {

@@ -11,5 +11,6 @@ public class AnnouncementRequest {
     @Size(max = 128, message = "公告标题最长 128 位")
     private String title;
 
+    @Size(max = 2000, message = "公告内容最长 2000 字")
     private String content;
 }

@@ -59,6 +59,8 @@ async function save() {
     }
     dialogVisible.value = false
     await load()
+  } catch (error) {
+    formError.value = toApiError(error, '科目保存失败').message
   } finally {
     saving.value = false
   }

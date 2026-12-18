@@ -88,7 +88,7 @@ public class QuestionServiceImpl implements QuestionService {
         wrapper.eq(Question::getUserId, UserContext.getUserId())
                 .eq(subjectId != null, Question::getSubjectId, subjectId)
                 .eq(knowledgePointId != null, Question::getKnowledgePointId, knowledgePointId)
-                .orderByDesc(Question::getCreateTime);
+                .orderByDesc(Question::getCreateTime, Question::getId);
         return questionMapper.selectPage(new Page<>(pageNum, pageSize), wrapper);
     }
 

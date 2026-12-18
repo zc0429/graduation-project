@@ -3,6 +3,7 @@ package com.example.wrongbook.config;
 import com.example.wrongbook.common.LoginUser;
 import com.example.wrongbook.common.RequireRole;
 import com.example.wrongbook.common.ResultCode;
+import com.example.wrongbook.common.RestResponse;
 import com.example.wrongbook.common.UserContext;
 import com.example.wrongbook.entity.User;
 import com.example.wrongbook.mapper.UserMapper;
@@ -19,7 +20,6 @@ import org.springframework.web.servlet.HandlerInterceptor;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
-import java.util.Map;
 
 /**
  * 鉴权拦截器：解析 JWT 写入 UserContext，并按 @RequireRole 校验角色
@@ -74,7 +74,6 @@ public class AuthInterceptor implements HandlerInterceptor {
         response.setStatus(resultCode.getCode());
         response.setContentType(MediaType.APPLICATION_JSON_VALUE);
         response.setCharacterEncoding(StandardCharsets.UTF_8.name());
-        response.getWriter().write(objectMapper.writeValueAsString(
-                Map.of("code", resultCode.getCode(), "message", resultCode.getMessage())));
+        response.getWriter().write(objectMapper.writeValueAsString(RestResponse.error(resultCode)));
     }
 }

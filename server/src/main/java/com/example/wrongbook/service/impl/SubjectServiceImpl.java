@@ -8,6 +8,7 @@ import com.example.wrongbook.entity.Subject;
 import com.example.wrongbook.mapper.SubjectMapper;
 import com.example.wrongbook.service.SubjectService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.dao.DuplicateKeyException;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -25,16 +26,15 @@ public class SubjectServiceImpl implements SubjectService {
 
     @Override
     public Long add(SubjectRequest request) {
-        Long count = subjectMapper.selectCount(
-                new LambdaQueryWrapper<Subject>().eq(Subject::getName, request.getName()));
-        if (count > 0) {
-            throw new BizException("科目名称已存在");
-        }
         Subject subject = new Subject();
         subject.setName(request.getName());
         subject.setCode(request.getCode());
         subject.setSort(request.getSort() == null ? 0 : request.getSort());
-        subjectMapper.insert(subject);
+        try {
+            subjectMapper.insert(subject);
+        } catch (DuplicateKeyException e) {
+            throw new BizException("科目名称已存在");
+        }
         return subject.getId();
     }
 
@@ -49,6 +49,10 @@ public class SubjectServiceImpl implements SubjectService {
         subject.setName(request.getName());
         subject.setCode(request.getCode());
         subject.setSort(request.getSort());
-        subjectMapper.updateById(subject);
+        try {
+            subjectMapper.updateById(subject);
+        } catch (DuplicateKeyException e) {
+            throw new BizException("科目名称已存在");
+        }
     }
 }

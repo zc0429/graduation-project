@@ -46,9 +46,9 @@ async function submit(event) {
       <text class="title">AI 错题本</text>
       <form @submit="submit">
         <text class="label">账号</text>
-        <input class="field" name="username" :value="username" placeholder="输入学生账号" maxlength="50" />
+        <input class="field" name="username" :value="username" placeholder="输入学生账号" maxlength="32" />
         <text class="label">密码</text>
-        <input class="field" name="password" :value="password" password placeholder="输入密码" maxlength="72" />
+        <input class="field" name="password" :value="password" password placeholder="输入密码" maxlength="32" />
         <text v-if="error" class="copy error">{{ error }}</text>
         <button class="action primary" form-type="submit" :loading="saving" :disabled="saving">
           {{ error ? '重新登录' : '登录' }}

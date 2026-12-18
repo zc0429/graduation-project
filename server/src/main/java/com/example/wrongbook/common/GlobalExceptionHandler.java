@@ -6,9 +6,13 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.validation.BindException;
 import org.springframework.validation.FieldError;
+import org.springframework.web.ErrorResponse;
+import org.springframework.web.HttpMediaTypeNotSupportedException;
+import org.springframework.web.HttpRequestMethodNotSupportedException;
 import org.springframework.web.bind.MissingServletRequestParameterException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.method.annotation.HandlerMethodValidationException;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 import org.springframework.web.servlet.resource.NoResourceFoundException;
 
@@ -35,8 +39,20 @@ public class GlobalExceptionHandler {
     @ExceptionHandler({MissingServletRequestParameterException.class,
             MethodArgumentTypeMismatchException.class, HttpMessageNotReadableException.class})
     public ResponseEntity<RestResponse<Void>> handleBadRequest(Exception e) {
-        log.warn("请求参数异常：{}", e.getMessage());
+        log.warn("请求参数异常：{}", e.getClass().getSimpleName());
         return response(ResultCode.BAD_REQUEST);
+    }
+
+    @ExceptionHandler(HandlerMethodValidationException.class)
+    public ResponseEntity<RestResponse<Void>> handleParameterValidation(HandlerMethodValidationException e) {
+        return response(400, e.getAllErrors().getFirst().getDefaultMessage());
+    }
+
+    @ExceptionHandler({HttpRequestMethodNotSupportedException.class, HttpMediaTypeNotSupportedException.class})
+    public ResponseEntity<RestResponse<Void>> handleProtocolError(ErrorResponse e) {
+        int code = e.getStatusCode().value();
+        String message = code == 405 ? "请求方法不支持" : "请求内容类型不支持";
+        return ResponseEntity.status(code).headers(e.getHeaders()).body(RestResponse.error(code, message));
     }
 
     @ExceptionHandler(NoResourceFoundException.class)

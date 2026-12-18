@@ -11,6 +11,7 @@ public class ProfileUpdateRequest {
     private String nickname;
 
     @Email(message = "邮箱格式不正确")
+    @Size(max = 64, message = "邮箱最长 64 位")
     private String email;
 
     @Size(max = 64, message = "班级名称最长 64 位")

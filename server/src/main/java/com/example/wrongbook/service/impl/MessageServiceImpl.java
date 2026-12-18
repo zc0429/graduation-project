@@ -33,7 +33,7 @@ public class MessageServiceImpl implements MessageService {
                 new LambdaQueryWrapper<Message>()
                         .eq(Message::getUserId, UserContext.getUserId())
                         .eq(isRead != null, Message::getIsRead, isRead)
-                        .orderByDesc(Message::getCreateTime));
+                        .orderByDesc(Message::getCreateTime, Message::getId));
     }
 
     @Override

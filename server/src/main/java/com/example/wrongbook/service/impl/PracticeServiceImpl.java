@@ -65,7 +65,7 @@ public class PracticeServiceImpl implements PracticeService {
         return practiceRecordMapper.selectPage(new Page<>(pageNum, pageSize),
                 new LambdaQueryWrapper<PracticeRecord>()
                         .eq(PracticeRecord::getUserId, UserContext.getUserId())
-                        .orderByDesc(PracticeRecord::getCreateTime));
+                        .orderByDesc(PracticeRecord::getCreateTime, PracticeRecord::getId));
     }
 
     /** 解析作答对象对应的错题并校验归属（变式题回溯原题） */
