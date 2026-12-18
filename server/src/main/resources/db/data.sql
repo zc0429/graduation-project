@@ -4,10 +4,18 @@
 -- ============================================================
 
 -- 不能只依赖 INSERT IGNORE。管理员删除的初始考点，在重启后应继续保持删除。
+-- 部分恢复时可能仅保留业务记录，避免演示账号沿用这些记录的用户编号。
 SET @seed_wrongbook_demo = NOT EXISTS (SELECT id FROM `user`)
     AND NOT EXISTS (SELECT id FROM `subject`)
     AND NOT EXISTS (SELECT id FROM `knowledge_point`)
-    AND NOT EXISTS (SELECT id FROM `announcement`);
+    AND NOT EXISTS (SELECT id FROM `announcement`)
+    AND NOT EXISTS (SELECT id FROM `question`)
+    AND NOT EXISTS (SELECT id FROM `ai_analysis`)
+    AND NOT EXISTS (SELECT id FROM `variant_question`)
+    AND NOT EXISTS (SELECT id FROM `review_plan`)
+    AND NOT EXISTS (SELECT id FROM `practice_record`)
+    AND NOT EXISTS (SELECT id FROM `message`)
+    AND NOT EXISTS (SELECT id FROM `learning_content`);
 
 -- 用户：1 管理员、1 教师、1 学生（演示用）
 INSERT IGNORE INTO `user` (id, username, password, nickname, role, class_name)
