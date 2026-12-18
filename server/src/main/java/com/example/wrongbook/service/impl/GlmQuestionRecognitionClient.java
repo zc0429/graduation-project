@@ -32,7 +32,7 @@ public class GlmQuestionRecognitionClient implements QuestionRecognitionClient {
             "subjectName", "stem", "studentAnswer", "source");
     private static final int MAX_STEM_LENGTH = 2000;
     private static final int MAX_ANSWER_LENGTH = 2000;
-    private static final int MAX_SOURCE_LENGTH = 100;
+    private static final int MAX_SOURCE_LENGTH = 128;
 
     private final RestClient restClient;
     private final boolean credentialConfigured;

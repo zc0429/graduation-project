@@ -155,7 +155,7 @@ async function submit() {
         <text class="label">答案或原作答</text>
         <textarea v-model="answer" class="field" maxlength="2000" :disabled="saving || !!savedId" placeholder="输入答案（选填）" />
         <text class="label">来源</text>
-        <input v-model="source" class="field" maxlength="100" :disabled="saving || !!savedId" placeholder="输入试卷或教材名称（选填）" />
+        <input v-model="source" class="field" maxlength="128" :disabled="saving || !!savedId" placeholder="输入试卷或教材名称（选填）" />
         <text v-if="saveError" class="copy error">{{ saveError }}</text>
         <button class="action primary" :loading="saving" :disabled="saving || recognizing || !!candidate" @tap="submit">
           {{ savedId ? '打开已保存的错题' : saveError ? '重新提交' : '确认保存' }}

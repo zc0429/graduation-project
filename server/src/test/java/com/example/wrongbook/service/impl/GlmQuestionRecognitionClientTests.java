@@ -75,6 +75,32 @@ class GlmQuestionRecognitionClientTests {
     }
 
     @Test
+    void sourceLimitMatchesTheQuestionFormAndDatabase() {
+        RestClient.Builder builder = RestClient.builder();
+        MockRestServiceServer server = MockRestServiceServer.bindTo(builder).build();
+        GlmQuestionRecognitionClient client = client(builder);
+        String source = "题".repeat(128);
+        String content = """
+                {"subjectName":"数学","stem":"一道题","studentAnswer":"","source":"%s"}
+                """;
+        server.expect(requestTo("https://open.bigmodel.cn/api/paas/v4/chat/completions"))
+                .andRespond(withSuccess(response(content.formatted(source)), MediaType.APPLICATION_JSON));
+        assertThat(client.recognize(IMAGE_DATA_URL, List.of("数学")).source()).isEqualTo(source);
+        server.verify();
+        assertMalformed(content.formatted(source + "题"));
+    }
+
+    @Test
+    void rejectsDuplicateAndTrailingFieldsInImageCandidates() {
+        assertMalformed("""
+                {"subjectName":"数学","stem":"一道题","studentAnswer":"","source":"","source":"重复"}
+                """);
+        assertMalformed("""
+                {"subjectName":"数学","stem":"一道题","studentAnswer":"","source":""} {}
+                """);
+    }
+
+    @Test
     void rejectsMissingResponseField() {
         assertMalformed("""
                 {"subjectName":"数学","stem":"一道题","studentAnswer":""}

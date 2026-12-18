@@ -307,7 +307,7 @@ onMounted(() => void loadSubjects())
               </el-select>
             </el-form-item>
             <el-form-item label="来源（选填）">
-              <el-input v-model="form.source" maxlength="100" show-word-limit placeholder="如：期中试卷 · 第 18 题" />
+              <el-input v-model="form.source" maxlength="128" show-word-limit placeholder="如：期中试卷 · 第 18 题" />
             </el-form-item>
           </div>
 
