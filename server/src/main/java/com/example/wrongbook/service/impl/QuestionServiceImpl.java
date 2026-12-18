@@ -31,6 +31,8 @@ import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.transaction.support.TransactionSynchronization;
+import org.springframework.transaction.support.TransactionSynchronizationManager;
 import org.springframework.util.StringUtils;
 
 import java.io.IOException;
@@ -66,20 +68,13 @@ public class QuestionServiceImpl implements QuestionService {
         question.setStem(QuestionContent.validatedStem(request.getStem()));
         question.setAnswer(request.getAnswer());
         question.setSource(request.getSource());
-        String savedImageUrl = null;
-        try {
-            if (StringUtils.hasText(request.getImageBase64())) {
-                savedImageUrl = fileStorageUtil.saveBase64Image(request.getImageBase64());
-                question.setImageUrl(savedImageUrl);
-            }
-            questionMapper.insert(question);
-            // 录入成功建立固定第 1/2/4/7/15 天复习计划，不动态估计遗忘曲线。
-            reviewPlanService.createPlans(question);
-            return question.getId();
-        } catch (RuntimeException e) {
-            fileStorageUtil.deleteIfExists(savedImageUrl);
-            throw e;
+        if (StringUtils.hasText(request.getImageBase64())) {
+            question.setImageUrl(fileStorageUtil.saveBase64Image(request.getImageBase64()));
+            scheduleImageCleanup(null, question.getImageUrl());
         }
+        questionMapper.insert(question);
+        reviewPlanService.createPlans(question);
+        return question.getId();
     }
 
     @Override
@@ -116,9 +111,9 @@ public class QuestionServiceImpl implements QuestionService {
                 .set(Question::getStem, stem)
                 .set(Question::getAnswer, request.getAnswer())
                 .set(Question::getSource, request.getSource());
-        String replacementImageUrl = null;
         if (StringUtils.hasText(request.getImageBase64())) {
-            replacementImageUrl = fileStorageUtil.saveBase64Image(request.getImageBase64());
+            String replacementImageUrl = fileStorageUtil.saveBase64Image(request.getImageBase64());
+            scheduleImageCleanup(question.getImageUrl(), replacementImageUrl);
             update.set(Question::getImageUrl, replacementImageUrl);
         }
         if (aiInputChanged) {
@@ -126,38 +121,38 @@ public class QuestionServiceImpl implements QuestionService {
                     .set(Question::getKnowledgePointId, null)
                     .set(Question::getDifficulty, null);
         }
-        try {
-            questionMapper.update(null, update);
-            if (aiInputChanged) {
-                learningContentMapper.delete(new LambdaQueryWrapper<LearningContent>().eq(LearningContent::getQuestionId, question.getId()));
-                aiAnalysisMapper.delete(new LambdaQueryWrapper<AiAnalysis>()
-                        .eq(AiAnalysis::getQuestionId, id));
-                variantQuestionMapper.delete(new LambdaQueryWrapper<VariantQuestion>()
-                        .eq(VariantQuestion::getQuestionId, id));
+        questionMapper.update(null, update);
+        if (aiInputChanged) clearDerivedData(id);
+    }
+
+    private void clearDerivedData(Long id) {
+        learningContentMapper.delete(new LambdaQueryWrapper<LearningContent>()
+                .eq(LearningContent::getQuestionId, id));
+        aiAnalysisMapper.delete(new LambdaQueryWrapper<AiAnalysis>().eq(AiAnalysis::getQuestionId, id));
+        variantQuestionMapper.delete(new LambdaQueryWrapper<VariantQuestion>().eq(VariantQuestion::getQuestionId, id));
+    }
+
+    /** 文件系统不参与数据库事务，等待最外层事务结束后才能确定保留哪个文件。 */
+    private void scheduleImageCleanup(String previous, String replacement) {
+        if (Objects.equals(previous, replacement)) return;
+        TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
+            @Override
+            public void afterCompletion(int status) {
+                if (status == STATUS_COMMITTED) fileStorageUtil.deleteIfExists(previous);
+                if (status == STATUS_ROLLED_BACK) fileStorageUtil.deleteIfExists(replacement);
             }
-        } catch (RuntimeException e) {
-            fileStorageUtil.deleteIfExists(replacementImageUrl);
-            throw e;
-        }
-        if (replacementImageUrl != null && !replacementImageUrl.equals(question.getImageUrl())) {
-            fileStorageUtil.deleteIfExists(question.getImageUrl());
-        }
+        });
     }
 
     @Override
     @Transactional(rollbackFor = Exception.class)
     public void remove(Long id) {
         Question question = requireOwnQuestion(questionMapper.selectByIdForUpdate(id));
-        // 级联清理解析、变式题与复习计划（论文 5.4 事务一致性）
-        learningContentMapper.delete(new LambdaQueryWrapper<LearningContent>().eq(LearningContent::getQuestionId, question.getId()));
-        aiAnalysisMapper.delete(new LambdaQueryWrapper<AiAnalysis>()
-                .eq(AiAnalysis::getQuestionId, id));
-        variantQuestionMapper.delete(new LambdaQueryWrapper<VariantQuestion>()
-                .eq(VariantQuestion::getQuestionId, id));
+        clearDerivedData(id);
         reviewPlanMapper.delete(new LambdaQueryWrapper<ReviewPlan>()
                 .eq(ReviewPlan::getQuestionId, id));
         questionMapper.deleteById(question.getId());
-        fileStorageUtil.deleteIfExists(question.getImageUrl());
+        scheduleImageCleanup(question.getImageUrl(), null);
     }
 
     private Long requireSubject(Long subjectId) {

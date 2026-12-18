@@ -22,8 +22,6 @@ import java.util.UUID;
 @Slf4j
 public class FileStorageUtil {
 
-    private static final long MAX_SIZE = 10 * 1024 * 1024L;
-
     @Value("${app.upload-dir}")
     private String uploadDir;
 
@@ -33,38 +31,15 @@ public class FileStorageUtil {
      * @param base64 支持 "data:image/png;base64,..." 或纯 Base64 串
      */
     public String saveBase64Image(String base64) {
-        String ext = ".png";
-        String data = base64;
-        if (base64.startsWith("data:")) {
-            int comma = base64.indexOf(',');
-            if (comma < 0) {
-                throw new BizException("图片数据格式不正确");
-            }
-            String mime = base64.substring(5, base64.indexOf(';'));
-            ext = switch (mime) {
-                case "image/jpeg" -> ".jpg";
-                case "image/gif" -> ".gif";
-                case "image/webp" -> ".webp";
-                default -> ".png";
-            };
-            data = base64.substring(comma + 1);
-        }
-        byte[] bytes;
-        try {
-            bytes = Base64.getDecoder().decode(data);
-        } catch (IllegalArgumentException e) {
-            throw new BizException("图片 Base64 解码失败");
-        }
-        if (bytes.length > MAX_SIZE) {
-            throw new BizException("图片大小不能超过 10MB");
-        }
+        QuestionImage image = QuestionImage.attachment(base64);
         String dateDir = LocalDate.now().format(DateTimeFormatter.ISO_LOCAL_DATE);
-        String fileName = UUID.randomUUID().toString().replace("-", "") + ext;
+        String fileName = UUID.randomUUID().toString().replace("-", "") + image.extension();
         Path dir = Paths.get(uploadDir).toAbsolutePath().resolve(dateDir);
         try {
             Files.createDirectories(dir);
-            Files.write(dir.resolve(fileName), bytes);
+            Files.write(dir.resolve(fileName), image.bytes());
         } catch (IOException e) {
+            deleteIfExists("/uploads/" + dateDir + "/" + fileName);
             throw new BizException("图片保存失败");
         }
         return "/uploads/" + dateDir + "/" + fileName;
