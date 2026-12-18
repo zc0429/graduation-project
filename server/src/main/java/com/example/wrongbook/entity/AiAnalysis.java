@@ -9,7 +9,7 @@ import lombok.Data;
 import java.time.LocalDateTime;
 
 /**
- * AI 解析记录表（表 5.5），与错题一对一
+ * AI 解析记录表（表 6.3），与错题一对一
  */
 @Data
 @TableName("ai_analysis")

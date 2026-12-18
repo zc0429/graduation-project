@@ -10,7 +10,7 @@ import lombok.Data;
 import java.time.LocalDateTime;
 
 /**
- * 错题表（表 5.4）
+ * 错题表（表 6.2）
  */
 @Data
 @TableName("question")

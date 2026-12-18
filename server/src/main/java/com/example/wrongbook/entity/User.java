@@ -10,7 +10,7 @@ import lombok.Data;
 import java.time.LocalDateTime;
 
 /**
- * 用户表（表 5.1）
+ * 用户表（表 B.1）
  */
 @Data
 @TableName("user")

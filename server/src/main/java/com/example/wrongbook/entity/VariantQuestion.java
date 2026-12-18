@@ -9,7 +9,7 @@ import lombok.Data;
 import java.time.LocalDateTime;
 
 /**
- * 变式题表（表 5.6）
+ * 变式题表（表 B.4）
  */
 @Data
 @TableName("variant_question")

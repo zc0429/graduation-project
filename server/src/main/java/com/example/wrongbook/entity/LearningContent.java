@@ -6,6 +6,7 @@ import com.baomidou.mybatisplus.annotation.TableName;
 import lombok.Data;
 import java.time.LocalDateTime;
 
+/** 个人知识内容缓存（表 B.7） */
 @Data
 @TableName("learning_content")
 public class LearningContent {

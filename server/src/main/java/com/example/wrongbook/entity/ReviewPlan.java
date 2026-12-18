@@ -9,7 +9,7 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 /**
- * 复习计划表（表 5.7）
+ * 复习计划表（表 6.4）
  */
 @Data
 @TableName("review_plan")

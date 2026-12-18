@@ -10,7 +10,7 @@ import lombok.Data;
 import java.time.LocalDateTime;
 
 /**
- * 科目表（表 5.2）
+ * 科目表（表 B.2）
  */
 @Data
 @TableName("subject")

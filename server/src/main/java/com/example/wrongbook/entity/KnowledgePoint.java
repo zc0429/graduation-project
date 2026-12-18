@@ -8,7 +8,7 @@ import lombok.Data;
 import java.time.LocalDateTime;
 
 /**
- * 知识点表（表 5.3），parent_id=0 表示一级章节
+ * 知识点表（表 B.3），parent_id=0 表示一级章节
  */
 @Data
 @TableName("knowledge_point")

@@ -8,7 +8,7 @@ import lombok.Data;
 import java.time.LocalDateTime;
 
 /**
- * 公告表（补充表，对应接口表 5.9 公告管理）
+ * 公告表（表 B.6）
  */
 @Data
 @TableName("announcement")

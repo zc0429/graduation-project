@@ -9,7 +9,7 @@ import lombok.Data;
 import java.time.LocalDateTime;
 
 /**
- * 练习记录表（表 5.8）
+ * 练习记录表（表 6.5）
  */
 @Data
 @TableName("practice_record")

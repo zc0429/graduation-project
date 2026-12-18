@@ -14,7 +14,9 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.core.io.ClassPathResource;
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.jdbc.datasource.init.ResourceDatabasePopulator;
 import org.springframework.transaction.annotation.Transactional;
 
 import static org.assertj.core.api.Assertions.*;
@@ -40,6 +42,12 @@ class CatalogIntegrityIntegrationTests {
         QuestionRequest request = new QuestionRequest();
         request.setSubjectId(subject); request.setStem("修改后的题干"); request.setAnswer("修改后的答案");
         return request;
+    }
+
+    @Test void replayingDevelopmentSeedsDoesNotResurrectRemovedKnowledgePoints() {
+        jdbc.update("DELETE FROM knowledge_point WHERE id=14");
+        new ResourceDatabasePopulator(new ClassPathResource("db/data.sql")).execute(jdbc.getDataSource());
+        assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM knowledge_point WHERE id=14", Long.class)).isZero();
     }
 
     @Test void unknownSubjectCannotCreateQuestionOrPlans() {
