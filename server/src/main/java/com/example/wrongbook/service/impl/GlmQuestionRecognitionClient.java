@@ -115,7 +115,7 @@ public class GlmQuestionRecognitionClient implements QuestionRecognitionClient {
 
         JsonNode result;
         try {
-            result = objectMapper.readTree(content.asText());
+            result = ModelJson.parse(objectMapper, content.asText());
         } catch (JsonProcessingException e) {
             throw malformed("响应不是合法 JSON");
         }

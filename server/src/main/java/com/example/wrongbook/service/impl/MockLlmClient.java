@@ -11,11 +11,12 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.regex.Pattern;
 
 /**
  * Mock 大模型网关：不调用真实 API，按提示词中的任务标记返回固定结构的 JSON，
  * 供无 API Key 环境下开发与演示。知识点归类采用"题干关键词命中候选知识点"模拟。
- * 接入真实大模型时新增 OpenAiLlmClient / DashScopeClient 并修改 app.llm.provider。
+ * 真实调用由 OpenAiCompatibleLlmClient 负责。
  */
 @Component
 @ConditionalOnProperty(name = "app.llm.provider", havingValue = "mock")
@@ -25,7 +26,7 @@ public class MockLlmClient implements LlmClient {
     public static final String TASK_ANALYZE = "任务：错题解析";
     public static final String TASK_VARIANT = "任务：变式题生成";
     public static final String TASK_KNOWLEDGE = "任务：知识内容学习";
-    private final java.util.concurrent.atomic.AtomicLong variantBatch = new java.util.concurrent.atomic.AtomicLong();
+    private static final Pattern BATCH = Pattern.compile("(?m)^（Mock批次([0-9]{1,15})）");
 
     private static final int EMBED_DIM = 8;
 
@@ -33,16 +34,16 @@ public class MockLlmClient implements LlmClient {
 
     @Override
     public String chat(String prompt) {
-        if (prompt.contains(TASK_KNOWLEDGE)) {
+        if (prompt.startsWith(TASK_KNOWLEDGE)) {
             ObjectNode json = objectMapper.createObjectNode();
             json.put("content", "（Mock知识讲解）围绕「" + section(prompt, "知识点：", "\n")
                     + "」梳理定义、条件与易错点。先检查已知条件，再联系原题验证，最后独立练习。此内容仅用于工程测试。");
             return json.toString();
         }
-        if (prompt.contains(TASK_ANALYZE)) {
+        if (prompt.startsWith(TASK_ANALYZE)) {
             return mockAnalyze(prompt);
         }
-        if (prompt.contains(TASK_VARIANT)) {
+        if (prompt.startsWith(TASK_VARIANT)) {
             return mockVariant(prompt);
         }
         return "{\"text\":\"Mock 响应：未识别的任务类型\"}";
@@ -115,7 +116,9 @@ public class MockLlmClient implements LlmClient {
         String kpName = section(prompt, "知识点：", "\n");
         ObjectNode json = objectMapper.createObjectNode();
         ArrayNode variants = json.putArray("variants");
-        long batch = variantBatch.incrementAndGet();
+        // 按本题历史续接批次，演示服务重启后也能继续补题。
+        long batch = 1 + BATCH.matcher(section(prompt, "已生成题目", "原题题干：")).results()
+                .mapToLong(match -> Long.parseLong(match.group(1))).max().orElse(0);
         String[] templates = {
                 "（Mock 变式·基础）将原题中的数值条件调小后重新求解：" + abbreviate(stem),
                 "（Mock 变式·巩固）交换原题的条件与所问，考查逆向运用：" + abbreviate(stem),

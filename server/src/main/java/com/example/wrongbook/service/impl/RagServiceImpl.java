@@ -4,13 +4,14 @@ import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.example.wrongbook.entity.Question;
 import com.example.wrongbook.mapper.QuestionMapper;
 import com.example.wrongbook.service.RagService;
-import com.fasterxml.jackson.core.type.TypeReference;
+import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
@@ -26,7 +27,7 @@ public class RagServiceImpl implements RagService {
     @Override
     public List<Question> retrieveSimilar(Question question, int topN) {
         List<Double> target = parseVector(question.getEmbedding());
-        if (target == null) {
+        if (target == null || topN <= 0 || question.getUserId() == null || question.getSubjectId() == null) {
             return List.of();
         }
         Long ownerId = question.getUserId();
@@ -35,9 +36,9 @@ public class RagServiceImpl implements RagService {
                 .eq(Question::getSubjectId, question.getSubjectId())
                 .ne(Question::getId, question.getId())
                 .isNotNull(Question::getEmbedding));
-        // 应用内内存余弦相似度计算（论文 4.1 数据层约定），万级题库规模下可满足性能
         return pool.stream()
-                .filter(q -> ownerId.equals(q.getUserId()))
+                .filter(q -> ownerId.equals(q.getUserId()) && question.getSubjectId().equals(q.getSubjectId())
+                        && !q.getId().equals(question.getId()))
                 .map(q -> Map.entry(q, cosine(target, parseVector(q.getEmbedding()))))
                 .filter(e -> e.getValue() > 0)
                 .sorted(Map.Entry.<Question, Double>comparingByValue().reversed())
@@ -51,10 +52,16 @@ public class RagServiceImpl implements RagService {
             return null;
         }
         try {
-            return objectMapper.readValue(embedding, new TypeReference<>() {
-            });
+            JsonNode values = ModelJson.parse(objectMapper, embedding);
+            if (!values.isArray() || values.isEmpty()) return null;
+            List<Double> vector = new ArrayList<>(values.size());
+            for (JsonNode value : values) {
+                if (!value.isNumber() || !Double.isFinite(value.doubleValue())) return null;
+                vector.add(value.doubleValue());
+            }
+            return vector;
         } catch (Exception e) {
-            log.warn("向量解析失败：{}", e.getMessage());
+            log.warn("忽略无效向量，errorType={}", e.getClass().getSimpleName());
             return null;
         }
     }

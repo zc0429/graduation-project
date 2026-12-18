@@ -19,6 +19,7 @@ import com.example.wrongbook.vo.KnowledgePointNode;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -60,13 +61,14 @@ public class KnowledgePointServiceImpl implements KnowledgePointService {
     }
 
     @Override
+    @Transactional
     public Long add(KnowledgePointRequest request) {
         Subject subject = subjectMapper.selectById(request.getSubjectId());
         if (subject == null) {
             throw new BizException("所属科目不存在");
         }
         if (request.getParentId() != 0) {
-            KnowledgePoint parent = knowledgePointMapper.selectById(request.getParentId());
+            KnowledgePoint parent = knowledgePointMapper.selectByIdForUpdate(request.getParentId());
             if (parent == null || !parent.getSubjectId().equals(request.getSubjectId())) {
                 throw new BizException("父级知识点不存在或不属于该科目");
             }
@@ -84,8 +86,9 @@ public class KnowledgePointServiceImpl implements KnowledgePointService {
     }
 
     @Override
+    @Transactional
     public void remove(Long id) {
-        KnowledgePoint kp = knowledgePointMapper.selectById(id);
+        KnowledgePoint kp = knowledgePointMapper.selectByIdForUpdate(id);
         if (kp == null) {
             throw new BizException(ResultCode.NOT_FOUND.getCode(), "知识点不存在");
         }

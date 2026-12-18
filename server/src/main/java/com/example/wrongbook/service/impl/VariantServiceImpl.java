@@ -80,7 +80,7 @@ public class VariantServiceImpl implements VariantService {
                 + "{\"stem\":\"题干3\",\"answer\":\"答案3\",\"difficulty\":3}]}";
         try {
             String content = llmClient.chat(prompt);
-            List<VariantQuestion> variants = parseVariants(questionId, content);
+            List<VariantQuestion> variants = parseVariants(question, content);
             AtomicReference<List<VariantQuestion>> chosen = new AtomicReference<>(variants);
             transactionTemplate.executeWithoutResult(status -> {
                 Question currentQuestion = questionMapper.selectByIdForUpdate(questionId);
@@ -123,8 +123,8 @@ public class VariantServiceImpl implements VariantService {
         return QuestionContent.plainText(text).replaceAll("\\s+", "");
     }
 
-    private List<VariantQuestion> parseVariants(Long questionId, String content) throws Exception {
-        JsonNode json = objectMapper.readTree(stripMarkdownFence(content));
+    private List<VariantQuestion> parseVariants(Question question, String content) throws Exception {
+        JsonNode json = ModelJson.parse(objectMapper, stripMarkdownFence(content));
         if (!json.isObject()) {
             throw new IllegalArgumentException("变式题响应根节点必须是 JSON 对象");
         }
@@ -137,6 +137,8 @@ public class VariantServiceImpl implements VariantService {
         }
 
         List<VariantQuestion> variants = new ArrayList<>(3);
+        Set<String> stems = new HashSet<>();
+        stems.add(normalizedStem(question.getStem()));
         for (JsonNode node : nodes) {
             if (!node.isObject()) {
                 throw new IllegalArgumentException("变式题条目必须是 JSON 对象");
@@ -163,10 +165,13 @@ public class VariantServiceImpl implements VariantService {
             }
 
             VariantQuestion variant = new VariantQuestion();
-            variant.setQuestionId(questionId);
+            variant.setQuestionId(question.getId());
             String plainStem = QuestionContent.plainText(stem.asText()).trim();
             if (plainStem.isBlank() || plainStem.length() > 2000 || answer.asText().length() > 8000) {
                 throw new IllegalArgumentException("变式题内容长度不合格");
+            }
+            if (!stems.add(normalizedStem(plainStem))) {
+                throw new IllegalArgumentException("变式题与原题或同批题目重复");
             }
             variant.setStem(plainStem);
             variant.setAnswer(answer.asText().trim());

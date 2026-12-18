@@ -16,7 +16,6 @@ import com.example.wrongbook.util.QuestionContent;
 import com.example.wrongbook.vo.LearningContentVO;
 import com.example.wrongbook.vo.PracticeResourceVO;
 import com.example.wrongbook.vo.PracticeProgressVO;
-import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.RequiredArgsConstructor;
@@ -59,8 +58,7 @@ public class LearningServiceImpl implements LearningService {
                 + "知识点：" + knowledgeName(question) + "\n"
                 + "只返回JSON对象，必须且仅含一个字符串字段content，内容为非空纯文本，不超过16000字符。";
         try {
-            JsonNode json = objectMapper.reader().with(DeserializationFeature.FAIL_ON_TRAILING_TOKENS)
-                    .readTree(llmClient.chat(prompt));
+            JsonNode json = ModelJson.parse(objectMapper, llmClient.chat(prompt));
             if (json == null || !json.isObject() || json.size() != 1 || !json.has("content")
                     || !json.get("content").isTextual()) throw new IllegalArgumentException("知识内容结构不合格");
             String content = QuestionContent.plainText(json.get("content").asText()).trim();

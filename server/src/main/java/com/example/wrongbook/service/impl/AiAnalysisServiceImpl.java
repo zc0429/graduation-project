@@ -27,9 +27,12 @@ import org.springframework.transaction.support.TransactionTemplate;
 import org.springframework.util.StringUtils;
 import org.springframework.web.client.RestClientResponseException;
 
+import java.time.Clock;
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Set;
 import java.util.concurrent.Executor;
+import java.util.concurrent.RejectedExecutionException;
 import java.util.stream.Collectors;
 
 @Slf4j
@@ -46,52 +49,48 @@ public class AiAnalysisServiceImpl implements AiAnalysisService {
     private final ObjectMapper objectMapper;
     private final MessageService messageService;
     private final TransactionTemplate transactionTemplate;
+    private final Clock clock;
     @Qualifier("aiTaskExecutor")
     private final Executor aiTaskExecutor;
 
     @Override
     public void trigger(Long questionId) {
-        Question question = checkOwnQuestion(questionId);
-        llmClient.verifyReady();
-        AiAnalysis exist = findByQuestionId(questionId);
-        if (exist != null && exist.getStatus() == 0) {
-            return;
-        }
-        if (exist == null) {
+        AiAnalysis attempt = transactionTemplate.execute(status -> {
+            // 同一道题只排队一次。重新解析使用新记录编号，旧任务不得接管新请求。
+            requireOwnQuestion(questionMapper.selectByIdForUpdate(questionId));
+            AiAnalysis previous = findByQuestionId(questionId);
+            if (previous != null && previous.getStatus() == 0) {
+                return null;
+            }
+            llmClient.verifyReady();
+            if (previous != null) {
+                aiAnalysisMapper.deleteById(previous.getId());
+            }
             AiAnalysis record = new AiAnalysis();
-            record.setQuestionId(question.getId());
+            record.setQuestionId(questionId);
             record.setStatus(0);
             aiAnalysisMapper.insert(record);
-        } else {
-            exist.setStatus(0);
-            exist.setKnowledgePointId(null);
-            exist.setErrorCause(null);
-            exist.setAnalysis(null);
-            exist.setReferenceIds(null);
-            aiAnalysisMapper.updateById(exist);
+            return record;
+        });
+        if (attempt == null) return;
+
+        try {
+            aiTaskExecutor.execute(() -> doAnalyze(attempt));
+        } catch (RejectedExecutionException e) {
+            markFailed(attempt);
+            throw new BizException(503, "解析任务繁忙，请稍后重试");
         }
-        aiTaskExecutor.execute(() -> doAnalyze(questionId));
     }
 
     @Override
     public AiAnalysis getByQuestion(Long questionId) {
-        checkOwnQuestion(questionId);
+        requireOwnQuestion(questionMapper.selectById(questionId));
         return findByQuestionId(questionId);
     }
 
-    /**
-     * 异步执行解析（论文 4.1 异步化约定）：立即返回，后台回写状态；
-     * 失败置 status=2 不影响错题基本数据（论文 3.5 可靠性约定）。
-     * 通过显式线程池提交，避免同类内自调用导致 @Async 代理失效。
-     */
-    private void doAnalyze(Long questionId) {
-        AiAnalysis record = findByQuestionId(questionId);
-        if (record == null) {
-            log.info("AI 解析任务已失效，忽略执行，questionId={}", questionId);
-            return;
-        }
+    private void doAnalyze(AiAnalysis record) {
+        Long questionId = record.getQuestionId();
         try {
-            Thread.sleep(1500);
             Question question = questionMapper.selectById(questionId);
             if (question == null || !isActiveRecord(record)) {
                 log.info("AI 解析任务已失效，忽略执行，questionId={}", questionId);
@@ -119,12 +118,13 @@ public class AiAnalysisServiceImpl implements AiAnalysisService {
             String referenceIds = objectMapper.writeValueAsString(
                     references.stream().map(Question::getId).collect(Collectors.toList()));
             String llmModel = llmClient.model();
-            String kpName = candidates.stream()
-                    .filter(candidate -> knowledgePointId.equals(candidate.getId()))
-                    .map(KnowledgePoint::getName)
-                    .findFirst().orElse(null);
-            String finalKpName = kpName;
             boolean completed = Boolean.TRUE.equals(transactionTemplate.execute(status -> {
+                // 模型调用期间管理员可能删除候选考点。与删除事务互斥，避免悬空引用。
+                KnowledgePoint point = knowledgePointMapper.selectByIdForUpdate(knowledgePointId);
+                if (point == null || !question.getSubjectId().equals(point.getSubjectId())
+                        || point.getParentId() == 0) {
+                    throw new IllegalStateException("所选考点已经失效");
+                }
                 int questionRows = questionMapper.update(null, matchingInput(question)
                         .set(Question::getEmbedding, embedding)
                         .set(Question::getKnowledgePointId, knowledgePointId)
@@ -148,9 +148,8 @@ public class AiAnalysisServiceImpl implements AiAnalysisService {
                     return false;
                 }
                 messageService.send(question.getUserId(), "system", "错题解析完成",
-                        "你录入的错题已完成 AI 解析"
-                                + (finalKpName == null ? "。" : "，归类知识点为「" + finalKpName + "」，难度 "
-                                + (difficulty == null ? "未知" : difficulty) + "，前往错题详情页查看。"));
+                        "你录入的错题已完成 AI 解析，归类知识点为「" + point.getName()
+                                + "」，难度 " + difficulty + "，前往错题详情页查看。");
                 return true;
             }));
             if (!completed) {
@@ -158,13 +157,16 @@ public class AiAnalysisServiceImpl implements AiAnalysisService {
             }
         } catch (Exception e) {
             logAiFailure(questionId, e);
-            aiAnalysisMapper.update(null, new LambdaUpdateWrapper<AiAnalysis>()
-                    .eq(AiAnalysis::getId, record.getId())
-                    .eq(AiAnalysis::getQuestionId, questionId)
-                    .eq(AiAnalysis::getStatus, 0)
-                    .set(AiAnalysis::getStatus, 2)
-                    .set(AiAnalysis::getLlmModel, llmClient.model()));
+            markFailed(record);
         }
+    }
+
+    private int markFailed(AiAnalysis record) {
+        return aiAnalysisMapper.update(null, new LambdaUpdateWrapper<AiAnalysis>()
+                .eq(AiAnalysis::getId, record.getId())
+                .eq(AiAnalysis::getQuestionId, record.getQuestionId())
+                .eq(AiAnalysis::getStatus, 0)
+                .set(AiAnalysis::getStatus, 2));
     }
 
     private boolean isActiveRecord(AiAnalysis record) {
@@ -177,11 +179,12 @@ public class AiAnalysisServiceImpl implements AiAnalysisService {
         LambdaUpdateWrapper<Question> wrapper = new LambdaUpdateWrapper<Question>()
                 .eq(Question::getId, question.getId())
                 .eq(Question::getSubjectId, question.getSubjectId())
-                .eq(Question::getStem, question.getStem());
+                .eq(Question::getUserId, question.getUserId())
+                .apply("BINARY stem = BINARY {0}", question.getStem());
         if (question.getAnswer() == null) {
             wrapper.isNull(Question::getAnswer);
         } else {
-            wrapper.eq(Question::getAnswer, question.getAnswer());
+            wrapper.apply("BINARY answer = BINARY {0}", question.getAnswer());
         }
         return wrapper;
     }
@@ -215,7 +218,7 @@ public class AiAnalysisServiceImpl implements AiAnalysisService {
 
     private StructuredAnalysis parseStructuredAnalysis(
             String content, List<KnowledgePoint> candidates) throws Exception {
-        JsonNode json = objectMapper.readTree(stripMarkdownFence(content));
+        JsonNode json = ModelJson.parse(objectMapper, stripMarkdownFence(content));
         if (!json.isObject()) {
             throw new IllegalArgumentException("AI 解析响应根节点必须是 JSON 对象");
         }
@@ -290,18 +293,23 @@ public class AiAnalysisServiceImpl implements AiAnalysisService {
     }
 
     private AiAnalysis findByQuestionId(Long questionId) {
-        return aiAnalysisMapper.selectOne(
-                new LambdaQueryWrapper<AiAnalysis>().eq(AiAnalysis::getQuestionId, questionId));
+        var query = new LambdaQueryWrapper<AiAnalysis>().eq(AiAnalysis::getQuestionId, questionId);
+        AiAnalysis current = aiAnalysisMapper.selectOne(query);
+        // 进程异常退出会丢失内存队列。超过一小时的未完成任务在下次访问时允许重试。
+        if (current != null && current.getStatus() == 0
+                && current.getCreateTime().isBefore(LocalDateTime.now(clock).minusHours(1))) {
+            if (markFailed(current) == 0) return aiAnalysisMapper.selectOne(query);
+            current.setStatus(2);
+        }
+        return current;
     }
 
-    private Question checkOwnQuestion(Long questionId) {
-        Question question = questionMapper.selectById(questionId);
+    private void requireOwnQuestion(Question question) {
         if (question == null) {
             throw new BizException(ResultCode.NOT_FOUND.getCode(), "错题不存在");
         }
         if (!"admin".equals(UserContext.getRole()) && !question.getUserId().equals(UserContext.getUserId())) {
             throw new BizException(ResultCode.FORBIDDEN.getCode(), "无权访问该错题");
         }
-        return question;
     }
 }

@@ -60,6 +60,22 @@ class RagServiceImplDataIsolationTests {
     }
 
     @Test
+    void ignoresMalformedAndOutOfScopeEmbeddingsWithoutDiscardingValidMatches() {
+        Question source = question(SOURCE_ID, OWNER_A, "[1.0,0.0]");
+        Question anotherSubject = question(202L, OWNER_A, "[1.0,0.0]");
+        anotherSubject.setSubjectId(999L);
+        when(questionMapper.selectList(any())).thenReturn(List.of(source, anotherSubject,
+                question(103L, OWNER_A, "[1.0,null]"),
+                question(104L, OWNER_A, "[1.0]"),
+                question(105L, OWNER_A, "[1.0,0.0] {}"),
+                question(106L, OWNER_A, "[1.0,\"0\"]"),
+                question(107L, OWNER_A, "[1e400,0.0]"),
+                question(108L, OWNER_A, "[0.8,0.2]")));
+
+        assertThat(ragService.retrieveSimilar(source, 5)).extracting(Question::getId).containsExactly(108L);
+    }
+
+    @Test
     void returnsEmptyWhenOnlyAnotherUsersCandidateExists() {
         Question source = question(SOURCE_ID, OWNER_A, "[1.0,0.0]");
         Question otherUsersCandidate = question(201L, OWNER_B, "[1.0,0.0]");

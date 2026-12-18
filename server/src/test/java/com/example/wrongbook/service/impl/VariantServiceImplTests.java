@@ -174,6 +174,10 @@ class VariantServiceImplTests {
     private static Stream<String> invalidResponses() {
         return Stream.of(
                 "[]",
+                VALID_RESPONSE + "{}",
+                VALID_RESPONSE.replace("变式题一", " 原题 "),
+                VALID_RESPONSE.replace("变式题二", "变 式题一"),
+                VALID_RESPONSE.replace("\"difficulty\":3", "\"difficulty\":1,\"difficulty\":3"),
                 """
                         {"variants":[
                           {"stem":"题一","answer":"答一","difficulty":2},

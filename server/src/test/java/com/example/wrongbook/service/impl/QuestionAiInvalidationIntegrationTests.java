@@ -1,5 +1,6 @@
 package com.example.wrongbook.service.impl;
 
+import com.example.wrongbook.common.BizException;
 import com.example.wrongbook.common.LoginUser;
 import com.example.wrongbook.common.UserContext;
 import com.example.wrongbook.dto.QuestionRequest;
@@ -32,7 +33,9 @@ import java.util.Objects;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.Executor;
+import java.util.concurrent.RejectedExecutionException;
 import java.util.concurrent.TimeUnit;
+import java.util.stream.IntStream;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -174,6 +177,64 @@ class QuestionAiInvalidationIntegrationTests {
     }
 
     @Test
+    void concurrentTriggersSubmitOneTaskWithNoLeftoverResults() throws Exception {
+        var triggers = IntStream.range(0, 5).mapToObj(i -> CompletableFuture.runAsync(() -> {
+            UserContext.set(new LoginUser(USER_ID, "student"));
+            try {
+                aiAnalysisService.trigger(questionId);
+            } finally {
+                UserContext.clear();
+            }
+        })).toList();
+        CompletableFuture.allOf(triggers.toArray(CompletableFuture[]::new)).get(10, TimeUnit.SECONDS);
+
+        captureSubmittedTask(); // exactly once
+        var pending = aiAnalysisService.getByQuestion(questionId);
+        assertThat(pending.getStatus()).isZero();
+        assertThat(pending.getAnalysis()).isNull();
+        assertThat(pending.getKnowledgePointId()).isNull();
+        assertThat(pending.getErrorCause()).isNull();
+        assertThat(pending.getReferenceIds()).isNull();
+        assertThat(pending.getLlmModel()).isNull();
+    }
+
+    @Test
+    void rejectedTaskCanBeRetriedWithoutLeavingStaleResults() {
+        doThrow(new RejectedExecutionException()).doNothing().when(aiTaskExecutor).execute(any());
+        assertThatThrownBy(() -> aiAnalysisService.trigger(questionId))
+                .isInstanceOf(BizException.class).hasMessageContaining("稍后重试");
+        assertThat(loadAnalysis()).isEqualTo(new AnalysisState(null, null, null, 2));
+        aiAnalysisService.trigger(questionId);
+        assertThat(loadAnalysis().status()).isZero();
+    }
+
+    @Test
+    void interruptedTaskDoesNotBlockAllFutureRetries() {
+        jdbcTemplate.update("""
+                UPDATE ai_analysis SET status=0, create_time=DATE_SUB(NOW(), INTERVAL 2 HOUR)
+                WHERE question_id=?
+                """, questionId);
+        assertThat(aiAnalysisService.getByQuestion(questionId).getStatus()).isEqualTo(2);
+        aiAnalysisService.trigger(questionId);
+        captureSubmittedTask();
+        assertThat(loadAnalysis().status()).isZero();
+    }
+
+    @Test
+    void queuedTaskCannotTakeOverNewAttemptAfterQuestionEdit() {
+        aiAnalysisService.trigger(questionId);
+        Runnable previous = captureSubmittedTask();
+        questionService.update(questionId, request(SUBJECT_A, STEM_B, ANSWER_A, SOURCE_A));
+        aiAnalysisService.trigger(questionId);
+
+        previous.run();
+
+        verify(embeddingService, never()).embed(anyString());
+        verify(llmClient, never()).chat(anyString());
+        assertThat(loadAnalysis().status()).isZero();
+    }
+
+    @Test
     void staleAsyncTaskCannotWriteOldResultsAfterQuestionEdit() throws Exception {
         CountDownLatch embeddingStarted = new CountDownLatch(1);
         CountDownLatch releaseEmbedding = new CountDownLatch(1);
@@ -227,6 +288,8 @@ class QuestionAiInvalidationIntegrationTests {
     @ParameterizedTest
     @ValueSource(strings = {
             "{\"text\":\"wrong schema\"}",
+            "{\"knowledgePointId\":93001,\"errorCause\":\"错因\",\"analysis\":\"解析\",\"difficulty\":3} {}",
+            "{\"knowledgePointId\":93001,\"errorCause\":\"错因\",\"analysis\":\"解析\",\"difficulty\":1,\"difficulty\":3}",
             "{\"knowledgePointId\":93001,\"errorCause\":\"测试错因\",\"analysis\":\"测试解析\",\"difficulty\":3,\"extra\":\"not allowed\"}"
     })
     void invalidStructuredResponseCannotBePersistedAsSuccess(String response) {
@@ -244,11 +307,27 @@ class QuestionAiInvalidationIntegrationTests {
         assertThat(state.embedding()).isEqualTo(EMBEDDING_A);
         assertThat(state.knowledgePointId()).isEqualTo(KNOWLEDGE_POINT_A);
         assertThat(state.difficulty()).isEqualTo(4);
-        assertThat(analysis.status()).isEqualTo(2);
+        assertThat(analysis).isEqualTo(new AnalysisState(null, null, null, 2));
+        verify(messageService, never()).send(any(), anyString(), anyString(), anyString());
+    }
+
+    @Test
+    void knowledgePointDeletedWhileModelIsRunningCannotBeReferenced() {
+        when(embeddingService.embed(STEM_A)).thenReturn(List.of(1.0, 0.0));
+        stubSuccessfulAiResponse();
+        when(knowledgePointMapper.selectByIdForUpdate(KNOWLEDGE_POINT_B)).thenReturn(null);
+
+        aiAnalysisService.trigger(questionId);
+        captureSubmittedTask().run();
+
+        assertThat(loadAnalysis().status()).isEqualTo(2);
+        assertThat(loadQuestion().knowledgePointId()).isEqualTo(KNOWLEDGE_POINT_A);
         verify(messageService, never()).send(any(), anyString(), anyString(), anyString());
     }
 
     private void stubSuccessfulAiResponse() {
+        when(knowledgePointMapper.selectByIdForUpdate(KNOWLEDGE_POINT_B))
+                .thenReturn(knowledgePoint(KNOWLEDGE_POINT_B, "测试知识点 B"));
         when(ragService.retrieveSimilar(any(Question.class), eq(3))).thenReturn(List.of());
         stubKnowledgePointCandidates();
         when(llmClient.chat(anyString())).thenReturn("""

@@ -94,7 +94,7 @@ public class QuestionServiceImpl implements QuestionService {
 
     @Override
     public Question detail(Long id) {
-        Question question = getOwnQuestion(id);
+        Question question = requireOwnQuestion(questionMapper.selectById(id));
         if (fileStorageUtil.isUploadPath(question.getImageUrl())) {
             question.setImageUrl(fileStorageUtil.readAsDataUrl(question.getImageUrl()));
         }
@@ -104,7 +104,7 @@ public class QuestionServiceImpl implements QuestionService {
     @Override
     @Transactional(rollbackFor = Exception.class)
     public void update(Long id, QuestionRequest request) {
-        Question question = getOwnQuestion(id);
+        Question question = requireOwnQuestion(questionMapper.selectByIdForUpdate(id));
         requireSubject(request.getSubjectId());
         String stem = QuestionContent.validatedStem(request.getStem());
         boolean aiInputChanged = !Objects.equals(question.getSubjectId(), request.getSubjectId())
@@ -147,7 +147,7 @@ public class QuestionServiceImpl implements QuestionService {
     @Override
     @Transactional(rollbackFor = Exception.class)
     public void remove(Long id) {
-        Question question = getOwnQuestion(id);
+        Question question = requireOwnQuestion(questionMapper.selectByIdForUpdate(id));
         // 级联清理解析、变式题与复习计划（论文 5.4 事务一致性）
         learningContentMapper.delete(new LambdaQueryWrapper<LearningContent>().eq(LearningContent::getQuestionId, question.getId()));
         aiAnalysisMapper.delete(new LambdaQueryWrapper<AiAnalysis>()
@@ -168,8 +168,7 @@ public class QuestionServiceImpl implements QuestionService {
     }
 
     /** 查询本人错题；管理员内部调用可处理学生数据，HTTP 学生接口另有角色限制。 */
-    private Question getOwnQuestion(Long id) {
-        Question question = questionMapper.selectById(id);
+    private Question requireOwnQuestion(Question question) {
         if (question == null) {
             throw new BizException(ResultCode.NOT_FOUND.getCode(), "错题不存在");
         }
