@@ -1,6 +1,7 @@
 package com.example.wrongbook.entity;
 
 import com.baomidou.mybatisplus.annotation.IdType;
+import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
 import lombok.Data;
@@ -35,4 +36,8 @@ public class PracticeRecord {
     private Integer duration;
 
     private LocalDateTime createTime;
+
+    /** 历史回访链接。原题删除或变式失效后为 null，保留当时的作答目标编号。 */
+    @TableField(exist = false)
+    private Long currentQuestionId;
 }

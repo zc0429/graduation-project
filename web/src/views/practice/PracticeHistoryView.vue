@@ -29,7 +29,7 @@ async function load() {
 }
 
 function formatDuration(seconds?: number) {
-  if (!seconds) return '未记录'
+  if (seconds == null) return '未记录'
   if (seconds < 60) return `${seconds} 秒`
   return `${Math.floor(seconds / 60)} 分 ${seconds % 60} 秒`
 }
@@ -39,7 +39,7 @@ onMounted(load)
 
 <template>
   <div class="practice-history-page">
-    <PageHeader eyebrow="练习反馈" title="练习历史" description="这里汇总你提交过的本题与变式题自评记录；后端暂不返回对应题干，因此不会伪装为逐题完整报告。">
+    <PageHeader eyebrow="练习反馈" title="练习历史" description="查看原题和变式题的作答与自评。题目删除或变式失效后，历史记录仍会保留。">
       <template #actions><el-button :icon="Refresh" :loading="loading" @click="load">刷新</el-button></template>
     </PageHeader>
 
@@ -60,7 +60,8 @@ onMounted(load)
             <p>{{ record.userAnswer || '未填写作答内容' }}</p>
             <small>{{ record.createTime }} · 用时 {{ formatDuration(record.duration) }}</small>
           </div>
-          <el-button v-if="record.questionId" text @click="router.push(`/question/${record.questionId}`)">查看错题<el-icon><ArrowRight /></el-icon></el-button>
+          <el-button v-if="record.currentQuestionId" text @click="router.push(`/question/${record.currentQuestionId}`)">查看错题<el-icon><ArrowRight /></el-icon></el-button>
+          <small v-else>{{ record.questionId ? '原题已不可用' : '变式题已失效' }}</small>
         </article>
       </div>
 

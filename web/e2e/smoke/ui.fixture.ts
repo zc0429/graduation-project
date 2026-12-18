@@ -616,7 +616,10 @@ async function handleApiRoute(route: Route, state: MockApiState) {
 
   if (pathname === '/api/practice/page' && method === 'GET') {
     await json(route, pageData(
-      state.practices,
+      state.practices.map(record => {
+        const id = record.questionId ?? state.variants.find(v => v.id === record.variantId)?.questionId
+        return { ...record, currentQuestionId: state.questions.find(q => q.id === id)?.id ?? null }
+      }),
       numberValue(url.searchParams.get('pageNum'), 1),
       numberValue(url.searchParams.get('pageSize'), 10),
     ))

@@ -1,6 +1,5 @@
 package com.example.wrongbook.service.impl;
 
-import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.example.wrongbook.common.BizException;
@@ -62,10 +61,7 @@ public class PracticeServiceImpl implements PracticeService {
 
     @Override
     public Page<PracticeRecord> page(Integer pageNum, Integer pageSize) {
-        return practiceRecordMapper.selectPage(new Page<>(pageNum, pageSize),
-                new LambdaQueryWrapper<PracticeRecord>()
-                        .eq(PracticeRecord::getUserId, UserContext.getUserId())
-                        .orderByDesc(PracticeRecord::getCreateTime, PracticeRecord::getId));
+        return practiceRecordMapper.selectHistory(new Page<>(pageNum, pageSize), UserContext.getUserId());
     }
 
     /** 解析作答对象对应的错题并校验归属（变式题回溯原题） */
@@ -81,12 +77,19 @@ public class PracticeServiceImpl implements PracticeService {
         if (questionId == null) {
             throw new BizException("作答对象不能为空");
         }
-        Question question = questionMapper.selectById(questionId);
+        Question question = questionMapper.selectByIdForUpdate(questionId);
         if (question == null) {
             throw new BizException(ResultCode.NOT_FOUND.getCode(), "错题不存在");
         }
         if (!question.getUserId().equals(UserContext.getUserId())) {
             throw new BizException(ResultCode.FORBIDDEN.getCode(), "无权作答该题目");
+        }
+        // 先锁原题，再按当前读核对变式，和编辑、删除时的加锁顺序一致。
+        if (request.getVariantId() != null) {
+            VariantQuestion current = variantQuestionMapper.selectByIdForUpdate(request.getVariantId());
+            if (current == null || !questionId.equals(current.getQuestionId())) {
+                throw new BizException(ResultCode.NOT_FOUND.getCode(), "变式题已失效，请重新取题");
+            }
         }
         return question;
     }

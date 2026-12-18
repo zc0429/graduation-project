@@ -79,6 +79,7 @@ export interface ReviewPlanItem {
 
 export interface PracticeRecord {
   id: number
+  currentQuestionId?: number | null
   questionId?: number
   variantId?: number
   userAnswer?: string

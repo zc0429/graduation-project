@@ -87,6 +87,37 @@ class RichQuestionIntegrationTests {
         assertThat(questions.detail(id).getStem()).isEqualTo(legacy.getStem());
     }
 
+    @Test
+    void practiceHistoryRetainsAnswersAndOnlyLinksToCurrentOwnedQuestions() {
+        long id = questions.create(request("练习历史"));
+        jdbc.update("INSERT INTO variant_question(question_id,stem) VALUES (?, '关联变式')", id);
+        Long variant = jdbc.queryForObject("SELECT id FROM variant_question WHERE question_id=?", Long.class, id);
+        var practice = new PracticeRequest();
+        practice.setQuestionId(id);
+        practice.setDuration(0);
+        practice.setIsCorrect(1);
+        practices.submit(practice);
+        practice.setQuestionId(null);
+        practice.setVariantId(variant);
+        practices.submit(practice);
+
+        var page = practices.page(1, 1);
+        assertThat(page.getTotal()).isEqualTo(2);
+        assertThat(page.getRecords().getFirst().getVariantId()).isEqualTo(variant);
+        assertThat(page.getRecords().getFirst().getCurrentQuestionId()).isEqualTo(id);
+        assertThat(practices.page(2, 1).getRecords().getFirst().getDuration()).isZero();
+
+        questions.update(id, request("修订后，原变式已失效"));
+        var edited = practices.page(1, 10).getRecords();
+        assertThat(edited.getFirst().getVariantId()).isEqualTo(variant);
+        assertThat(edited.getFirst().getCurrentQuestionId()).isNull();
+        assertThat(edited.getLast().getCurrentQuestionId()).isEqualTo(id);
+
+        questions.remove(id);
+        assertThat(practices.page(1, 10).getRecords()).hasSize(2)
+                .allSatisfy(row -> assertThat(row.getCurrentQuestionId()).isNull());
+    }
+
     private QuestionRequest request(String stem) {
         QuestionRequest value = new QuestionRequest();
         value.setSubjectId(1L);
