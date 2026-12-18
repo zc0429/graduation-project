@@ -1,4 +1,4 @@
-import { effectScope, nextTick, type EffectScope } from 'vue'
+import { effectScope, nextTick, ref, type EffectScope } from 'vue'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { AiAnalysis } from '@/types/api'
 import { ApiError } from '@/utils/api-error'
@@ -75,6 +75,44 @@ describe('useAiAnalysisPolling', () => {
     expect(polling.analysis.value).toEqual(success)
     expect(onSuccess).toHaveBeenCalledWith(success)
     expect(aiMocks.analysis).toHaveBeenCalledTimes(2)
+  })
+
+  it('ignores stale failures and completed queries after switching questions', async () => {
+    scope = effectScope()
+    const id = ref(201)
+    const polling = scope.run(() => useAiAnalysisPolling(id))!
+    const other = { ...success, id: 2, questionId: 202, analysis: '另一题的解析' }
+    let finish!: (value: AiAnalysis) => void
+    let fail!: (reason: Error) => void
+    aiMocks.analysis.mockImplementationOnce(() => new Promise(resolve => { finish = resolve }))
+      .mockImplementationOnce(() => new Promise((_, reject) => { fail = reject }))
+      .mockResolvedValueOnce(other)
+    const first = polling.sync()
+    const second = polling.sync()
+    id.value = 202
+    await polling.sync()
+    finish(success)
+    fail(new Error('旧请求失败'))
+    await Promise.all([first, second])
+    expect(polling.analysis.value).toEqual(other)
+    expect(polling.error.value).toBeNull()
+    expect(polling.state.value).toBe('success')
+    id.value = 203
+    expect(polling.analysis.value).toBeNull()
+    expect(polling.state.value).toBe('idle')
+  })
+
+  it('does not restart a pending trigger when its component has been disposed', async () => {
+    let finish!: () => void
+    aiMocks.analyze.mockImplementation(() => new Promise<void>(resolve => { finish = resolve }))
+    const polling = createPolling()
+    const request = polling.trigger()
+    scope!.stop()
+    finish()
+    await request
+    expect(aiMocks.analysis).not.toHaveBeenCalled()
+    expect(polling.state.value).toBe('idle')
+    expect(vi.getTimerCount()).toBe(0)
   })
 
   it('stops after the configured consecutive retry limit', async () => {

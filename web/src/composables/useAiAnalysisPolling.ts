@@ -4,6 +4,7 @@ import {
   ref,
   shallowRef,
   toValue,
+  watch,
   type MaybeRefOrGetter,
 } from 'vue'
 import { aiApi } from '@/api/ai'
@@ -142,13 +143,16 @@ export function useAiAnalysisPolling(
 
   async function trigger() {
     stop()
+    const version = runVersion
     state.value = 'triggering'
     error.value = null
     try {
       await aiApi.analyze(resolveQuestionId())
+      if (version !== runVersion) return
       analysis.value = null
       start()
     } catch (cause) {
+      if (version !== runVersion) return
       const normalized = toApiError(cause, 'AI 解析触发失败')
       error.value = normalized
       state.value = 'error'
@@ -158,15 +162,18 @@ export function useAiAnalysisPolling(
 
   async function sync() {
     stop()
+    const version = runVersion
     error.value = null
     try {
       const result = await aiApi.analysis(resolveQuestionId(), { silent: true })
+      if (version !== runVersion) return
       analysis.value = result
       if (result?.status === 0) start()
       else if (result?.status === 1) state.value = 'success'
       else if (result?.status === 2) state.value = 'failed'
       return result
     } catch (cause) {
+      if (version !== runVersion) return
       const normalized = toApiError(cause, 'AI 解析状态查询失败')
       error.value = normalized
       state.value = 'error'
@@ -174,6 +181,11 @@ export function useAiAnalysisPolling(
     }
   }
 
+  watch(() => toValue(questionId), () => {
+    stop()
+    error.value = null
+    analysis.value = null
+  }, { flush: 'sync' })
   onScopeDispose(stop)
 
   return {

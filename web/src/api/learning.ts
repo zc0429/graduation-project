@@ -32,8 +32,12 @@ export interface PracticeResource {
   difficulty?: number
   source: 'original' | 'existing' | 'generated'
 }
+export interface PracticeProgress {
+  originalPracticed: boolean
+  practicedVariantIds: number[]
+}
 export const learningApi = {
   knowledge: (questionId: number) => request.post<unknown, KnowledgeResource>(`/learning/knowledge/${questionId}`, undefined, { timeout: 180_000, silent: true }),
   next: (questionId: number) => request.post<unknown, PracticeResource>(`/learning/practice/next/${questionId}`, undefined, { timeout: 180_000, silent: true }),
-  progress: (questionId: number) => request.get<unknown, { originalPracticed: boolean; practicedVariantIds: number[] }>(`/learning/practice/progress/${questionId}`),
+  progress: (questionId: number) => request.get<unknown, PracticeProgress>(`/learning/practice/progress/${questionId}`, { silent: true }),
 }

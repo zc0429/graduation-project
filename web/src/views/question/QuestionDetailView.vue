@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, reactive, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ElMessage, ElMessageBox, type UploadFile } from 'element-plus'
 import { Delete, EditPen, MagicStick, Picture, Refresh, Timer, View } from '@element-plus/icons-vue'
@@ -61,10 +61,13 @@ const editImageSize = ref(0)
 const editImageReading = ref(false)
 const editImageError = ref('')
 const analysisStale = ref(false)
+let pageVersion = 0
+let questionVersion = 0
 let editImageReadVersion = 0
 let variantRequestVersion = 0
 let similarRequestVersion = 0
 
+const practiceRevision = ref(0)
 const practiceVisible = ref(false)
 const practiceSaving = ref(false)
 const practiceError = ref('')
@@ -127,7 +130,9 @@ function difficultyText(value?: number) {
 }
 
 async function loadQuestion() {
-  question.value = await questionApi.detail(questionId.value)
+  const version = ++questionVersion
+  const result = await questionApi.detail(questionId.value)
+  if (version === questionVersion) question.value = result
 }
 
 async function loadVariants() {
@@ -165,6 +170,11 @@ async function loadSimilar() {
 }
 
 async function loadPage() {
+  const version = ++pageVersion
+  questionVersion += 1
+  variantRequestVersion += 1
+  polling.stop()
+  question.value = undefined
   if (!Number.isSafeInteger(questionId.value) || questionId.value <= 0) {
     pageLoading.value = false
     pageError.value = '错题编号无效。'
@@ -180,20 +190,23 @@ async function loadPage() {
   similarLoaded.value = false
   similarError.value = ''
   analysisStale.value = false
-  polling.stop()
   try {
     if (!subjects.value.length) {
       const [subjectData, knowledgeData] = await Promise.all([subjectApi.list(), kpApi.tree()])
+      if (version !== pageVersion) return
       subjects.value = subjectData
       knowledgeTree.value = knowledgeData
     }
     await loadQuestion()
+    if (version !== pageVersion) return
     await Promise.allSettled([polling.sync(), loadVariants()])
+    if (version !== pageVersion) return
     if (activeTab.value === 'similar' && !analysisStale.value) await loadSimilar()
   } catch (error) {
+    if (version !== pageVersion) return
     pageError.value = error instanceof Error ? error.message : '错题详情暂时无法加载。'
   } finally {
-    pageLoading.value = false
+    if (version === pageVersion) pageLoading.value = false
   }
 }
 
@@ -303,20 +316,24 @@ async function saveEdit() {
     editError.value = '图片仍在读取，请稍候再保存。'
     return
   }
+  if (!question.value || editSaving.value) return
   editSaving.value = true
   editError.value = ''
+  // 仅修改来源或题图时，保留旧纯文本题干和未填写的答案。
+  const stem = questionHtml(editForm.stem)
+  const stemChanged = stem !== questionHtml(question.value.stem)
+  const answerChanged = editForm.answer !== (question.value.answer || '')
   const payload: QuestionPayload = {
     subjectId: editForm.subjectId,
-    stem: questionHtml(editForm.stem),
-    answer: editForm.answer.trim(),
+    stem: stemChanged ? stem : question.value.stem,
+    answer: answerChanged ? editForm.answer.trim() || undefined : question.value.answer,
     source: editForm.source.trim(),
     imageBase64: editImageBase64.value || undefined,
   }
   try {
     await questionApi.update(questionId.value, payload)
-    const coreChanged = payload.subjectId !== question.value?.subjectId
-      || payload.stem !== questionHtml(question.value?.stem || '')
-      || payload.answer !== (question.value?.answer || '') || Boolean(payload.imageBase64)
+    const coreChanged = payload.subjectId !== question.value.subjectId || stemChanged
+      || payload.answer !== question.value.answer
     if (coreChanged) {
       variantRequestVersion += 1
       variantLoading.value = false
@@ -334,7 +351,7 @@ async function saveEdit() {
     editVisible.value = false
     try {
       await loadQuestion()
-      ElMessage.success(coreChanged ? '错题内容已更新，可重新获取解析与学习资源' : '错题来源已更新')
+      ElMessage.success(coreChanged ? '错题内容已更新，可重新获取解析与学习资源' : '错题资料已更新')
     } catch {
       ElMessage.warning('错题已保存，但最新内容暂未重新加载，请刷新页面')
     }
@@ -374,7 +391,7 @@ function openPractice(target: PracticeTarget, title: string) {
 }
 
 async function submitPractice() {
-  if (!practiceForm.target) return
+  if (!practiceForm.target || practiceSaving.value) return
   const isCorrect = practiceForm.isCorrect
   if (isCorrect === undefined) {
     practiceError.value = '请根据本次实际作答选择“答对了”或“仍然答错”。'
@@ -390,7 +407,8 @@ async function submitPractice() {
       duration: practiceForm.duration,
     })
     practiceVisible.value = false
-    await Promise.all([loadQuestion(), loadVariants()])
+    practiceRevision.value += 1
+    await loadPageAfterPractice()
     ElMessage.success('练习结果已记录，掌握度已更新')
   } catch (error) {
     practiceError.value = error instanceof Error ? error.message : '练习记录提交失败。'
@@ -404,6 +422,13 @@ watch(activeTab, (tab) => {
   if (tab === 'similar' && !analysisStale.value && !similarLoaded.value && !similarLoading.value) void loadSimilar()
 })
 onMounted(loadPage)
+onBeforeUnmount(() => {
+  pageVersion += 1
+  questionVersion += 1
+  variantRequestVersion += 1
+  similarRequestVersion += 1
+  editImageReadVersion += 1
+})
 </script>
 
 <template>
@@ -496,9 +521,17 @@ onMounted(loadPage)
           </el-tab-pane>
 
           <el-tab-pane label="学习与练习" name="learning" lazy>
-              <div class="tab-content"><LearningResources :question-id="questionId" :revision="JSON.stringify([question.subjectId,question.stem,question.answer,question.knowledgePointId])" @practiced="loadPageAfterPractice" /></div>
-            </el-tab-pane>
-            <el-tab-pane :label="`AI 变式题 · ${variants.length}`" name="variants">
+            <div class="tab-content">
+              <LearningResources
+                :question-id="questionId"
+                :revision="JSON.stringify([question.subjectId, question.stem, question.answer, question.knowledgePointId])"
+                :practice-revision="practiceRevision"
+                @generated="loadVariants"
+                @practiced="loadPageAfterPractice"
+              />
+            </div>
+          </el-tab-pane>
+          <el-tab-pane :label="`AI 变式题 · ${variants.length}`" name="variants">
             <div class="tab-content">
               <div class="variant-head"><p>优先复用已有未练变式题；耗尽后才生成并保存新题。</p><el-button type="primary" :icon="MagicStick" :loading="generating" @click="generateVariants">获取未练变式题</el-button></div>
               <AsyncState v-if="variantLoading" status="loading" compact title="正在读取变式题" />

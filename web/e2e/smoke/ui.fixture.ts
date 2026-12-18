@@ -569,6 +569,17 @@ async function handleApiRoute(route: Route, state: MockApiState) {
     return
   }
 
+  const progressMatch = pathname.match(/^\/api\/learning\/practice\/progress\/(\d+)$/)
+  if (progressMatch && method === 'GET') {
+    const id = Number(progressMatch[1])
+    const variants = state.variants.filter(item => item.questionId === id)
+    await json(route, {
+      originalPracticed: state.practices.some(item => item.questionId === id),
+      practicedVariantIds: variants.filter(v => state.practices.some(p => p.variantId === v.id)).map(v => v.id),
+    })
+    return
+  }
+
   if (pathname === '/api/variant/list' && method === 'GET') {
     const id = numberValue(url.searchParams.get('questionId'))
     await json(route, state.variants.filter((item) => numberValue(item.questionId) === id).map(item => ({ ...item, practiced: state.practices.some(p => p.variantId === item.id) })))
