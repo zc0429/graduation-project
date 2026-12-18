@@ -1,6 +1,4 @@
 import { expect, installMockSession, test } from './ui.fixture'
-import { mkdir } from 'node:fs/promises'
-import { resolve } from 'node:path'
 
 test.beforeEach(async ({ page }) => { await installMockSession(page, 'student') })
 
@@ -50,7 +48,7 @@ test('富文本录入、展示、编辑与练习回显保持格式并过滤旧�
   await expect(page.locator('.stem img, .stem script')).toHaveCount(0)
 })
 
-test('图片识别候选可继续富文本修改，确认前无错题写入并生成本轮界面证据', async ({ page, mockApi }) => {
+test('图片识别候选可继续富文本修改，确认前无错题写入并生成本轮界面证据', async ({ page, mockApi }, testInfo) => {
   await page.goto('/question/create')
   const sample = await page.evaluate(() => {
     const canvas = document.createElement('canvas'); canvas.width = 1000; canvas.height = 330
@@ -74,22 +72,20 @@ test('图片识别候选可继续富文本修改，确认前无错题写入并�
   await editor.press('ControlOrMeta+a')
   await editor.press('ControlOrMeta+b')
   await expect(editor.locator('strong')).toContainText('已知函数')
-  const dir = resolve('../docs/thesis/screenshots/advisor-20261026')
-  await mkdir(dir, { recursive: true })
   await page.evaluate(() => {
     const mark = document.createElement('div')
-    mark.textContent = '2026-10-26 · Mock 接口界面验证 · 非真实 GLM 识别证据'
+    mark.textContent = 'Mock 接口界面验证 · 非真实 GLM 识别证据'
     mark.style.cssText = 'position:fixed;top:0;left:0;right:0;background:#fff4ce;color:#493100;z-index:99999;text-align:center;padding:6px;font:14px sans-serif'
     mark.id = 'evidence-mark'
     document.body.append(mark)
   })
   await page.getByLabel('正确答案或订正（选填）').click()
-  await page.screenshot({ path: resolve(dir, '01-rich-input-recognition-mock.png'), fullPage: true })
+  await page.screenshot({ path: testInfo.outputPath('01-rich-input-recognition-mock.png'), fullPage: true })
   await page.getByRole('button', { name: '保存并启动解析' }).scrollIntoViewIfNeeded()
-  await page.screenshot({ path: resolve(dir, '03-image-confirmation-mock.png'), fullPage: true })
+  await page.screenshot({ path: testInfo.outputPath('03-image-confirmation-mock.png'), fullPage: true })
   await page.getByRole('button', { name: '保存并启动解析' }).click()
   await expect(page).toHaveURL(/\/question\/203$/)
   await expect(page.locator('.stem strong')).toContainText('已知函数')
   await expect(page.locator('.el-message')).toHaveCount(0, { timeout: 10_000 })
-  await page.screenshot({ path: resolve(dir, '02-rich-detail-mock.png'), fullPage: true })
+  await page.screenshot({ path: testInfo.outputPath('02-rich-detail-mock.png'), fullPage: true })
 })

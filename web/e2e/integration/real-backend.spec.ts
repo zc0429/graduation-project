@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test'
 
 const seedPassword = '123456'
-const apiBase = 'http://127.0.0.1:8080'
+const apiBase = process.env.VITE_BACKEND_PROXY_TARGET || 'http://127.0.0.1:8080'
 
 async function login(page: Page, username: 'student' | 'teacher' | 'admin') {
   await page.goto('/login')
