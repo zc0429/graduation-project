@@ -5,6 +5,7 @@ an independently checked page-map.json; never round-trips the DOCX through LO.
 """
 from pathlib import Path
 from copy import deepcopy
+from functools import cache
 from io import BytesIO
 from zipfile import ZipFile, ZIP_DEFLATED
 import re,json,hashlib,os
@@ -16,11 +17,11 @@ from docx.enum.table import WD_TABLE_ALIGNMENT,WD_CELL_VERTICAL_ALIGNMENT
 from docx.enum.style import WD_STYLE_TYPE
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
-from PIL import Image,ImageOps
+from PIL import Image
 from validate_thesis_references import CITATION_PATTERN, validate
 
 ROOT=Path(__file__).resolve().parents[2]
-DELIVERY=os.environ.get('THESIS_DELIVERY_ID','thesis-align-reference1-20261113')
+DELIVERY=os.environ.get('THESIS_DELIVERY_ID','graduation-audit-20261218')
 RUN=ROOT/'docs/validation'/DELIVERY
 OUT=ROOT/'output/thesis'/DELIVERY/'毕业论文.docx'
 TPL=next((ROOT/'docs/materials/27届毕业设计学校通知和模板').rglob('*正文模板.docx'))
@@ -83,7 +84,7 @@ def bookmark_end(p,n):p._p.append(el('bookmarkEnd',id=n))
 def plain(s):return re.sub(rf'(?!{CITATION_PATTERN})\[([^]]+)\]\([^)]+\)',r'\1',s).replace('**','').replace('`','')
 def inline(p,s,size=12,refs=True):
     s=plain(s)
-    pattern=rf'({CITATION_PATTERN}|[图表]\s*\d+\.\d+)'
+    pattern=rf'({CITATION_PATTERN}|[图表]\s*[A-B0-9]+\.\d+)'
     for part in re.split(pattern,s):
         if refs and re.fullmatch(CITATION_PATTERN,part):
             numbers=part[1:-1].split(',')
@@ -95,8 +96,8 @@ def inline(p,s,size=12,refs=True):
                 r.font.superscript=True
                 link.append(r._r)
                 p._p.append(link)
-        elif re.fullmatch(r'[图表]\s*\d+\.\d+',part):
-            kind=part[0];n=re.search(r'\d+\.\d+',part)[0];key=('fig' if kind=='图' else 'tab')+n.replace('.','_')
+        elif re.fullmatch(r'[图表]\s*[A-B0-9]+\.\d+',part):
+            kind=part[0];n=re.search(r'[A-B0-9]+\.\d+',part)[0];key=('fig' if kind=='图' else 'tab')+n.replace('.','_')
             field(p,f'REF {key} \\h',f'{kind} {n}',size)
         elif part:font(p.add_run(part),size)
 def fmt(p,size=12,indent=24,align=WD_ALIGN_PARAGRAPH.JUSTIFY,line=20,before=0,after=0,keep=False):
@@ -120,54 +121,72 @@ def section_end(doc,base,header=None,footer=None,number=None):
     return s
 def append_sect(doc,s):
     p=doc.add_paragraph();fmt(p,indent=0,line=1);p._p.get_or_add_pPr().append(s)
+@cache
+def template_heading(level):
+    return Document(TPL).paragraphs[{1:101, 2:86, 3:87}[level]]._p.pPr
+
+
 def heading(doc,text,level=1,key=None,pagebreak=False):
     # Ctrl+Enter semantics: a real w:br w:type="page", not blank paragraphs.
     if pagebreak:
-        doc.paragraphs[-1].add_run().add_break(WD_BREAK.PAGE)
-    p=doc.add_paragraph(style=f'Heading {min(level,3)}')
-    template=Document(TPL).paragraphs[101 if level==1 else 86 if level==2 else 87]
-    current=p._p.get_or_add_pPr();p._p.remove(current);p._p.insert(0,deepcopy(template._p.pPr))
-    p.style=f'Heading {min(level,3)}'
-    p.paragraph_format.page_break_before=False
-    p.paragraph_format.keep_with_next=True
+        last=doc._element.body[-1]
+        if last.tag==qn('w:p'):
+            doc.paragraphs[-1].add_run().add_break(WD_BREAK.PAGE)
+        else:
+            # A paragraph before a table is not the end of that chapter.
+            fmt(doc.add_paragraph(),indent=0,line=1).add_run().add_break(WD_BREAK.PAGE)
+    p=doc.add_paragraph()
+    p._p.insert(0,deepcopy(template_heading(level)))
+    p.style=f'Heading {level}'
+    props=p._p.get_or_add_pPr()
+    for field_name in ['numPr','ind','spacing']:
+        for old in props.findall(qn('w:'+field_name)):props.remove(old)
+    f=p.paragraph_format
+    f.page_break_before=False
+    f.keep_with_next=True
+    f.first_line_indent=Pt(0)
+    f.left_indent=Pt({1:0,2:12,3:18}[level])
+    f.space_before=Pt(12 if level==3 else 24)
+    f.space_after=Pt(18 if level==1 else 6)
+    f.line_spacing=1 if level==1 else Pt(20)
+    p.alignment=WD_ALIGN_PARAGRAPH.CENTER if level==1 and not text.startswith('附录') else WD_ALIGN_PARAGRAPH.LEFT
     if key:k=bookmark_start(p,key)
     font(p.add_run(text),14 if level==1 else 12,'黑体')
     paragraph_font(p,14 if level==1 else 12,'黑体')
-    if text=='参考文献':
-        p.paragraph_format.space_before=Pt(6);p.paragraph_format.space_after=Pt(0)
-    if text.startswith('附录'):
-        p.alignment=WD_ALIGN_PARAGRAPH.CENTER
-        for r in p.runs:font(r,16,'黑体')
     if key:bookmark_end(p,k)
     return p
 def caption(doc,text,continued=False):
     m=re.match(r'([图表])\s*([A-Z0-9]+)\.(\d+)\s*(.*)',text);kind,ch,n,title=m.groups()
     p=doc.add_paragraph(style='Caption');fmt(p,size=10.5,indent=0,align=WD_ALIGN_PARAGRAPH.CENTER,line=13,
-        before=8 if kind=='表' else 3,after=4 if kind=='表' else 6,keep=kind=='表')
+        before=12 if kind=='表' else 6,after=6 if kind=='表' else 12,keep=kind=='表')
+    p.paragraph_format.line_spacing=1
+    p.paragraph_format.keep_together=True
     name=('fig' if kind=='图' else 'tab')+ch+'_'+n
     if not continued:k=bookmark_start(p,name)
     font(p.add_run(('续' if continued else '')+kind+' '+ch+'.'),10.5)
     if continued:font(p.add_run(n),10.5)
     else:field(p,f'SEQ {"Figure" if kind=="图" else "Table"}{ch} \\* ARABIC'+(' \\r 1' if n=='1' else ''),n,10.5)
     if not continued:bookmark_end(p,k)
-    font(p.add_run('　'+title),10.5,bold=kind=='表')
-    if not continued:
-        tc=el('fldSimple');tc.set(qn('w:instr'),f'TC "{kind} {ch}.{n}　{title}" \\f {"F" if kind=="图" else "T"} \\l 2');p._p.append(tc)
-    if kind=='表':
-        for r in p.runs:font(r,10.5,bold=True)
+    font(p.add_run('　'+title),10.5)
     return p
 TABLE_CHUNKS=[]
 def column_widths(rows,cap):
-    n=len(rows[0])
-    if '系统接口一览' in cap:return [1.9,2.2,7.0,4.65]
-    if cap.startswith('表 6.4'):return [3.0,3.0,5.6,4.15]
-    if cap.startswith('表 3.1'):return [1.5,3.0,8.0,3.25]
-    if re.match(r'表 8\.[234] ',cap):return [4.0,4.0,7.75]
-    if cap.startswith('表 8.7'):return [2.7,2.2,8.1,2.75]
-    if cap.startswith('表 A.1'):return [3.0,6.0,6.75]
-    if rows[0]==['所在节','内容','文件','原始行范围']:return [1.55,3.9,7.9,2.4]
-    if rows[0]==['代码','文件','原始行范围']:return [1.35,11.8,2.6]
-    return [3.0,3.0,4.75,5.0] if n==4 and '字段' in rows[0][0] else [3,4,5,3.75] if n==4 else [3.7,6,6.05] if n==3 else [15.75/n]*n
+    # 21 cm A4 less 2.75 cm left and 2.5 cm right.
+    sizes={
+        '3.1':[1.5,2.6,7.7,3.95], '3.2':[2.6,3.5,5.5,4.15],
+        '3.3':[1.45,2.55,5.5,6.25], '3.4':[2.6,3.1,5.2,4.85],
+        '5.1':[2.9,3.35,4.85,4.65], '5.2':[2.1,2.9,6.1,4.65],
+        '6.1':[3.3,4.0,3.8,4.65], '6.6':[2.65,6.55,6.55],
+        '6.7':[2.5,1.9,6.65,4.7], '7.1':[3.95,5.2,6.6],
+        '8.1':[3.55,6.25,5.95], '8.2':[6.4,3.3,6.05],
+        '8.3':[6.25,3.45,6.05], '8.4':[6.2,3.35,6.2],
+        '8.5':[5.65,3.6,6.5], '8.6':[2.65,6.45,6.65],
+        '8.7':[2.8,2.6,6.95,3.4], 'A.1':[3.0,6.25,6.5], 'A.2':[1.6,4.0,7.9,2.25],
+    }
+    widths=sizes.get(cap.split()[1], [3.55,2.85,5.2,4.15])
+    if len(widths)!=len(rows[0]) or abs(sum(widths)-15.75)>.001:raise ValueError(cap)
+    return widths
+
 
 def row_height(data,widths):
     # Conservative character widths; physical chunks are indivisible and the
@@ -190,7 +209,8 @@ def table(doc,rows,cap):
     for c,w in zip(t.columns,widths):c.width=Cm(w)
     pr=t._tbl.tblPr
     for old in list(pr):
-        if old.tag in [qn('w:tblBorders'),qn('w:tblStyle')]:pr.remove(old)
+        if old.tag in [qn('w:tblBorders'),qn('w:tblStyle'),qn('w:tblW')]:pr.remove(old)
+    pr.append(el('tblW',w=5000,type='pct'))
     borders=el('tblBorders')
     for side in ['top','bottom','left','right','insideH','insideV']:
         borders.append(el(side,val='single' if side in ['top','bottom'] else 'nil',sz=12 if side in ['top','bottom'] else 0,color='000000'))
@@ -207,7 +227,10 @@ def table(doc,rows,cap):
             cp.append(margins)
             if ri==0:
                 cb=el('tcBorders');cb.append(el('bottom',val='single',sz=8,color='000000'));cp.append(cb)
-            p=c.paragraphs[0];fmt(p,size=10.5,indent=0,align=WD_ALIGN_PARAGRAPH.CENTER if ri==0 else WD_ALIGN_PARAGRAPH.LEFT,line=13,before=3,after=3,keep=ri<len(rows)-1)
+            p=c.paragraphs[0]
+            align=WD_ALIGN_PARAGRAPH.CENTER if ri==0 or len(value)<=9 else (WD_ALIGN_PARAGRAPH.LEFT if '/' in value or '_' in value else WD_ALIGN_PARAGRAPH.JUSTIFY)
+            fmt(p,size=10.5,indent=0,align=align,before=3,after=3,keep=ri<len(rows)-1)
+            p.paragraph_format.line_spacing=1
             p._p.get_or_add_pPr().append(el('wordWrap',val=0))
             if cap.startswith('表 8.7') and ci==2:
                 # Explicit CJK punctuation runs keep the ideographic comma
@@ -218,20 +241,21 @@ def table(doc,rows,cap):
                         font(p.add_run('\u00a0'),10.5)
                     inline(p,item,10.5,refs=False)
                 continue
-            # Narrow class names at 9pt, with breaks only at camel-case
-            # boundaries; no final isolated plural 's'. Source wording is intact.
-            for part in re.split(r'([A-Za-z][A-Za-z0-9_]{23,})',plain(value)):
-                if re.fullmatch(r'[A-Za-z][A-Za-z0-9_]{23,}',part):
-                    part=re.sub(r'(?<=[a-z])(?=[A-Z])','\u200b',part)
-                    font(p.add_run(part),9)
-                elif part:inline(p,part,10.5,refs=False)
+            inline(p,value,10.5,refs=False)
     return t
 
 def paginated_table(doc,rows,cap):
-    widths=column_widths(rows,cap);budget=660 if cap.startswith('表 8.7') else 520;chunks=[];chunk=[];height=row_height(rows[0],widths)
-    for row in rows[1:]:
+    widths=column_widths(rows,cap)
+    # Break at row boundaries verified in the PDF. Keep related cases together
+    # and avoid a lone final row under a repeated header.
+    breaks={
+        '3.1':(7,), '3.4':(9,), '5.1':(7,), '6.1':(6,), '6.7':(16,32),
+        '8.2':(7,), '8.3':(5,), '8.4':(5,), '8.5':(6,), '8.6':(5,), '8.7':(7,), 'A.2':(13,),
+    }.get(cap.split()[1])
+    chunks=[];chunk=[];height=row_height(rows[0],widths)
+    for index,row in enumerate(rows[1:]):
         rh=row_height(row,widths)
-        if chunk and height+rh>budget:
+        if chunk and (index in breaks if breaks else height+rh>520):
             chunks.append(chunk);chunk=[];height=row_height(rows[0],widths)
         chunk.append(row);height+=rh
     if chunk:chunks.append(chunk)
@@ -262,26 +286,32 @@ def main():
     for x in list(body.iter()):
         if x.tag in {qn('w:commentRangeStart'),qn('w:commentRangeEnd'),qn('w:commentReference'),qn('w:bookmarkStart'),qn('w:bookmarkEnd')}:
             x.getparent().remove(x)
-    p=d.paragraphs[6];p.clear();fmt(p,indent=0,align=WD_ALIGN_PARAGRAPH.CENTER,line=24)
-    font(p.add_run(md.splitlines()[0][2:].replace('与学习推荐','\n与学习推荐')),16,'黑体',True)
-    paragraph_font(p,16,'黑体',True)
-    p=d.paragraphs[7];p.clear();fmt(p,size=16,indent=0,align=WD_ALIGN_PARAGRAPH.CENTER,line=19,after=20)
-    font(p.add_run(re.search(r'> \*\*英文题目\*\*：(.*)',md)[1].strip()),16,'宋体',True)
-    for text in ['人工智能学院　软件工程','2023级【本科】软件工程1班','赵灿　23612801026　指导教师：胡韬']:
-        p=d.add_paragraph();fmt(p,indent=0,align=WD_ALIGN_PARAGRAPH.CENTER,line=20);inline(p,text)
+    # The template's reviewer specifies the software design type and two titles.
+    p=d.paragraphs[3];p.clear()
+    font(p.add_run('本科毕业设计'),24,'宋体',True)
+    paragraph_font(p,24,'宋体',True)
+    title=md.splitlines()[0][2:]
+    english=re.search(r'> \*\*英文题目\*\*：(.*)',md)[1].strip()
+    for index,text,east in [(6,title.replace('与学习推荐','\n与学习推荐'),'黑体'),(7,english,'宋体')]:
+        p=d.paragraphs[index];p.clear()
+        fmt(p,size=16,indent=0,align=WD_ALIGN_PARAGRAPH.CENTER)
+        p.paragraph_format.line_spacing=1
+        font(p.add_run(text),16,east,True)
+        paragraph_font(p,16,east,True)
     append_sect(d,section_end(d,base[0]))
     # Preserve template layout, but correct the inherited text styles as well as
     # visible runs. New paragraphs must not revert to 10.5pt/Arial/22pt headings.
     edited_styles=[]
     header_style=d.styles['Header']
     header_style.paragraph_format.line_spacing=1
+    header_style.paragraph_format.space_after=Pt(5)
     header_style.paragraph_format.first_line_indent=Pt(0)
     edited_styles.append(header_style.style_id)
     # LibreOffice's PAGE field importer takes the footer's paragraph-style
-    # font even when cached field runs explicitly declare Song. Keep the
+    # font even when cached field runs explicitly declare a font. Keep the
     # semantic style consistent too, including Latin digits and Roman numerals.
     footer_style=d.styles['Footer']
-    font_properties(footer_style.element.get_or_add_rPr(),9,latin='宋体')
+    font_properties(footer_style.element.get_or_add_rPr(),10.5)
     footer_style.paragraph_format.first_line_indent=Pt(0)
     footer_style.paragraph_format.left_indent=Pt(0)
     footer_style.paragraph_format.right_indent=Pt(0)
@@ -292,13 +322,14 @@ def main():
             st=d.styles.add_style(name,WD_STYLE_TYPE.PARAGRAPH);edited_styles.append(st.style_id)
     for name,size,east,bold in [('Normal',12,'宋体',False),('Heading 1',14,'黑体',False),
             ('Heading 2',12,'黑体',False),('Heading 3',12,'黑体',False),
-            ('Title',16,'黑体',True),('Caption',10.5,'宋体',False),('Thesis Code',10.5,'宋体',False)]:
+            ('Title',16,'黑体',True),('Caption',10.5,'宋体',False),('Thesis Code',9.5,'宋体',False)]:
         st=d.styles[name];font_properties(st.element.get_or_add_rPr(),size,east,bold)
         if name.startswith('Heading'):
             st.base_style=d.styles['Normal'];st.next_paragraph_style=d.styles['Normal']
         if name=='Normal':
             st.paragraph_format.line_spacing=Pt(20);st.paragraph_format.first_line_indent=Pt(24)
         if name=='Thesis Code':
+            font_properties(st.element.get_or_add_rPr(),9.5,latin='Courier New')
             st.base_style=d.styles['Normal'];st.next_paragraph_style=d.styles['Normal']
             st.paragraph_format.line_spacing=Pt(15);st.paragraph_format.first_line_indent=Pt(0)
         if name=='Title':st.paragraph_format.alignment=WD_ALIGN_PARAGRAPH.CENTER
@@ -310,7 +341,7 @@ def main():
         if name not in d.styles:d.styles.add_style(name,WD_STYLE_TYPE.PARAGRAPH)
         st=d.styles[name];st.base_style=d.styles['Normal'];st.next_paragraph_style=d.styles['Normal']
         font_properties(st.element.get_or_add_rPr(),14 if level==1 else 12,'黑体')
-        f=st.paragraph_format;f.first_line_indent=Pt(0);f.left_indent=Cm((level-1)*.5)
+        f=st.paragraph_format;f.first_line_indent=Pt(0);f.left_indent=Pt({1:0,2:12,3:18}[level])
         f.right_indent=Pt(0);f.line_spacing=Pt(16);f.space_before=Pt(0);f.space_after=Pt(0)
         f.keep_with_next=False;f.page_break_before=False;f.alignment=WD_ALIGN_PARAGRAPH.LEFT
         f.tab_stops.add_tab_stop(Cm(15.5),WD_TAB_ALIGNMENT.RIGHT,WD_TAB_LEADER.DOTS)
@@ -328,7 +359,7 @@ def main():
         size=14 if lev==1 else 12
         p=d.add_paragraph(style=f'TOC {lev}');fmt(p,size=size,indent=0,line=16,align=WD_ALIGN_PARAGRAPH.LEFT)
         paragraph_font(p,size,'黑体')
-        p.paragraph_format.left_indent=Cm((lev-1)*.5)
+        p.paragraph_format.left_indent=Pt({1:0,2:12,3:18}[lev])
         p.paragraph_format.tab_stops.add_tab_stop(Cm(15.5),WD_TAB_ALIGNMENT.RIGHT,WD_TAB_LEADER.DOTS)
         if i==0:
             p.add_run()._r.append(el('fldChar',fldCharType='begin'));x=el('instrText');x.text=' TOC \\o "1-3" \\h \\z \\u ';p.add_run()._r.append(x);p.add_run()._r.append(el('fldChar',fldCharType='separate'))
@@ -336,21 +367,6 @@ def main():
         font(p.add_run('\t'),size,'黑体');field(p,f'PAGEREF {key} \\h',pages.get(key,'1'),size,'黑体')
         if i==len(entries)-1:p.add_run()._r.append(el('fldChar',fldCharType='end'))
     list_entries=[]
-    for label,identifier in [('表','T'),('图','F')]:
-        hp=heading(d,label+' 目 录',pagebreak=True);hp.style='Normal'
-        caps=[plain(line) for line in md.splitlines() if line.startswith('**'+label+' ')]
-        for ci,text in enumerate(caps):
-            number=re.match(r'[图表]\s*([A-Z0-9]+\.\d+)',text)[1]
-            key=('tab' if label=='表' else 'fig')+number.replace('.','_')
-            list_entries.append((text,key,1))
-            p=d.add_paragraph(style='TOC 2');fmt(p,indent=0,line=17,align=WD_ALIGN_PARAGRAPH.LEFT)
-            paragraph_font(p,12,'黑体')
-            p.paragraph_format.tab_stops.add_tab_stop(Cm(15.5),WD_TAB_ALIGNMENT.RIGHT,WD_TAB_LEADER.DOTS)
-            if ci==0:
-                p.add_run()._r.append(el('fldChar',fldCharType='begin'));x=el('instrText');x.text=f' TOC \\f {identifier} \\h \\z ';p.add_run()._r.append(x);p.add_run()._r.append(el('fldChar',fldCharType='separate'))
-            link=el('hyperlink',anchor=key,history=1);r=font(p.add_run(text),12,'黑体');link.append(r._r);p._p.append(link)
-            font(p.add_run('\t'),12,'黑体');field(p,f'PAGEREF {key} \\h',pages.get(key,'1'),12,'黑体')
-            if ci==len(caps)-1:p.add_run()._r.append(el('fldChar',fldCharType='end'))
     append_sect(d,section_end(d,base[1],header='rId6',footer='rId7'))
     for title,key in [('摘　要','abstract_cn'),('Abstract','abstract_en')]:
         p=heading(d,title,key=key,pagebreak=key=='abstract_en')
@@ -381,12 +397,12 @@ def main():
             i+=1
             d.paragraphs[-1].paragraph_format.keep_with_next=True
             for j,text in enumerate(code):
-                p=d.add_paragraph(style='Thesis Code');fmt(p,size=10.5,indent=0,align=WD_ALIGN_PARAGRAPH.LEFT,line=15,keep=j<len(code)-1)
+                p=d.add_paragraph(style='Thesis Code');fmt(p,size=9.5,indent=0,align=WD_ALIGN_PARAGRAPH.LEFT,line=14,keep=j<len(code)-1)
                 p.paragraph_format.left_indent=Pt(6);p.paragraph_format.right_indent=Pt(6);p.paragraph_format.keep_together=True
-                font(p.add_run(text),10.5)
+                font(p.add_run(text),9.5,latin='Courier New')
                 # Keep the original source line and indentation intact. Wrapped
                 # continuations start at that line's code indentation as well.
-                leading=len(text)-len(text.lstrip(' '));hanging=leading*10.5/4
+                leading=len(text)-len(text.lstrip(' '));hanging=leading*9.5*.6
                 if hanging:
                     p.paragraph_format.left_indent=Pt(6+hanging)
                     p.paragraph_format.first_line_indent=Pt(-hanging)
@@ -399,19 +415,15 @@ def main():
             continue
         if line.startswith('!['):
             target=re.search(r'\]\(([^)]+)\)',line)[1];path=ROOT/'docs/thesis'/target
-            im=Image.open(path).convert('RGB');w,h=im.size
-            # Derived visual assets remove editorial title bands; retained
-            # school / historical image originals are never overwritten.
-            from thesis_final_figures import derivative
-            im=derivative(target,im,RUN);w,h=im.size
-            # Never crop diagram ink: measured vector derivatives already have
-            # safe white margins. Historical screenshots are embedded whole.
-            max_height=19 if 'business-flow/' in target else 11 if re.search(r'(?:6-[123]\.png|6-9\.png)$',target) else 12.8 if re.search(r'/7-[2-6]\.png$',target) else 19
-            width=min(15.0 if 'business-flow/' in target else 15.75,max_height*w/h)
-            buf=BytesIO();im.save(buf,format='PNG');buf.seek(0);picture=buf
+            # Embed the exact asset linked in the current manuscript. A previous
+            # delivery's derivative can show superseded UI and diagram labels.
+            with Image.open(path) as im:w,h=im.size
+            tree='advisor-revision/chapter-6/6-' in target and path.stem in {'6-6','6-7','6-8'}
+            max_height=15.5 if tree else 11.75 if path.stem=="5-1" else 18.5
+            width=min(15.0,max_height*w/h)
             p=d.add_paragraph();fmt(p,indent=0,align=WD_ALIGN_PARAGRAPH.CENTER,line=14,keep=True,before=6)
             p.paragraph_format.line_spacing=1
-            p.add_run().add_picture(picture,width=Cm(width));continue
+            p.add_run().add_picture(str(path),width=Cm(width));continue
         if line.startswith('**图 '):
             p=caption(d,plain(line))
             continue
@@ -428,9 +440,14 @@ def main():
             font(p.add_run(plain(line)),10.5,'黑体');continue
         if in_refs and re.match(r'^\[\d+\]',line):
             num=re.match(r'^\[(\d+)\]',line)[1];k=bookmark_start(p,'ref'+num)
-            p.paragraph_format.left_indent=Pt(0);p.paragraph_format.first_line_indent=Pt(0);p.paragraph_format.line_spacing=Pt(22)
+            p.paragraph_format.left_indent=Pt(0);p.paragraph_format.first_line_indent=Pt(0);p.paragraph_format.line_spacing=Pt(22);p.paragraph_format.keep_together=True
             paragraph_font(p,10.5)
             inline(p,re.sub(r'^(\[\d+\])\s+',r'\1',line),10.5,refs=False);bookmark_end(p,k)
+        elif line.startswith('索引：'):
+            fmt(p,size=10.5,indent=0,line=16,before=3,after=3,align=WD_ALIGN_PARAGRAPH.LEFT)
+            p.paragraph_format.line_spacing=1
+            p.paragraph_format.keep_together=True
+            inline(p,line,10.5,refs=False)
         elif line.startswith('资料来源'):
             fmt(p,size=10.5,indent=0,line=13,before=6,after=12);inline(p,line,10.5,refs=False)
         else:inline(p,line)
@@ -476,19 +493,17 @@ def main():
                     pp.append(el('jc',val='center'))
                     mark=pp.find(qn('w:rPr'))
                     if mark is None:mark=el('rPr');pp.append(mark)
-                    font_properties(mark,9,latin='宋体')
+                    font_properties(mark,10.5)
                 for run in tree.iter(qn('w:r')):
                     rpr=run.find(qn('w:rPr'))
                     if rpr is None:rpr=el('rPr');run.insert(0,rpr)
-                    # Page numbers are a specific exception to body Latin text:
-                    # the confirmed school requirement is 9pt Song throughout.
-                    font_properties(rpr,9,latin='宋体')
+                    font_properties(rpr,10.5)
                 normalize_properties(tree)
                 data=etree.tostring(tree,xml_declaration=True,encoding='UTF-8',standalone=True)
             if name.startswith('word/comments') or name in ['word/footnotes.xml','word/endnotes.xml']:
                 tree=etree.fromstring(data)
                 for x in list(tree):
-                    if x.get(qn('w:id')) not in ['-1','0']:tree.remove(x)
+                    if name.startswith('word/comments') or x.get(qn('w:id')) not in ['-1','0']:tree.remove(x)
                 data=etree.tostring(tree,xml_declaration=True,encoding='UTF-8',standalone=True)
             out.writestr(name,data)
         for name in generated.namelist():

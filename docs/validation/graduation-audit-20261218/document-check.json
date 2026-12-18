@@ -1,0 +1,150 @@
+{
+  "template_sha256": "79da5538204e7d6a9dcf9f3d4a4db297c9dc69fbbe807f493dca4ae6ed1c6c8e",
+  "chapters": [
+    {
+      "chapter": "1",
+      "pdf_page": 7,
+      "body_page": 1
+    },
+    {
+      "chapter": "2",
+      "pdf_page": 10,
+      "body_page": 4
+    },
+    {
+      "chapter": "3",
+      "pdf_page": 13,
+      "body_page": 7
+    },
+    {
+      "chapter": "4",
+      "pdf_page": 31,
+      "body_page": 25
+    },
+    {
+      "chapter": "5",
+      "pdf_page": 33,
+      "body_page": 27
+    },
+    {
+      "chapter": "6",
+      "pdf_page": 46,
+      "body_page": 40
+    },
+    {
+      "chapter": "7",
+      "pdf_page": 68,
+      "body_page": 62
+    },
+    {
+      "chapter": "8",
+      "pdf_page": 97,
+      "body_page": 91
+    },
+    {
+      "chapter": "9",
+      "pdf_page": 113,
+      "body_page": 107
+    }
+  ],
+  "true_chapter_page_breaks": 9,
+  "pdf_pages": 123,
+  "landscape_pages": [],
+  "references": {
+    "total": 27,
+    "2024-2026": 23,
+    "2025-2027_published_by_audit": 15,
+    "foreign_language": 5,
+    "citation_first_appearance": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27
+    ],
+    "opening_report_unchanged": true,
+    "chinese_first": true
+  },
+  "figure_count": 38,
+  "table_count": 30,
+  "toc_destinations": 123,
+  "docx_tables_including_continuations": 43,
+  "page_bounds_errors": [],
+  "original_fonts_verified": false,
+  "visual_review": "Separate manual rendering review; this script does not certify visual quality.",
+  "linked_figures_byte_matched": 38,
+  "table_cells_on_caption_page": 1333,
+  "table_chunk_pages": [
+    18,
+    19,
+    23,
+    27,
+    28,
+    29,
+    35,
+    36,
+    38,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    58,
+    65,
+    66,
+    67,
+    70,
+    98,
+    99,
+    100,
+    101,
+    102,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    111,
+    112,
+    117,
+    118,
+    119,
+    120,
+    121,
+    121,
+    122,
+    122,
+    123,
+    123
+  ],
+  "toc_links_verified": 123,
+  "code_lines_including_omission_markers": 320,
+  "footer_sequence_verified": true,
+  "pdf_file": "毕业论文-字体受限预览.pdf",
+  "microsoft_word_verified": false,
+  "font_limited_preview": true
+}
