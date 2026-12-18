@@ -2,17 +2,12 @@
 import csv
 import json
 import re
-from pathlib import Path
-import pymysql
-
-ROOT = Path(__file__).resolve().parents[2]
-RUN = ROOT / 'docs/validation/thesis-system-consistency-20261113'
+from audit_support import DATABASE, ROOT, RUN, connect
 
 
 def main():
-    password = dict(line.split('=', 1) for line in (ROOT / '.local/mysql.env').read_text().splitlines())['MYSQL_ROOT_PASSWORD']
-    db = pymysql.connect(host='127.0.0.1', port=3307, user='root', password=password,
-                         database='wrongbook_browser', cursorclass=pymysql.cursors.DictCursor)
+    db = connect()
+
     def query(sql):
         with db.cursor() as cursor:
             cursor.execute(sql)
@@ -54,7 +49,7 @@ def main():
     assert expected_keys == {(r['TABLE_NAME'], r['INDEX_NAME'], r['NON_UNIQUE'], r['SEQ_IN_INDEX'], r['COLUMN_NAME']) for r in indexes}
     assert all(t['ENGINE'] == 'InnoDB' and t['TABLE_COLLATION'] == 'utf8mb4_unicode_ci' for t in tables)
     assert not any(c['CONSTRAINT_TYPE'] in ['FOREIGN KEY', 'CHECK'] for c in constraints)
-    result = {'database': 'wrongbook_browser', 'server_version': query('SELECT VERSION() version')[0]['version'],
+    result = {'database': DATABASE, 'server_version': query('SELECT VERSION() version')[0]['version'],
               'tables': tables, 'columns': columns, 'indexes': indexes, 'constraints': constraints,
               'table_count': len(tables), 'column_count': len(columns), 'named_index_count': len({(r['TABLE_NAME'], r['INDEX_NAME']) for r in indexes}),
               'foreign_key_count': 0, 'check_count': 0, 'ddl_exact_metadata_match': True}

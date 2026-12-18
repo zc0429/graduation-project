@@ -5,27 +5,7 @@ No model calls or credentials are written to the evidence file.
 """
 import argparse
 import json
-import os
-from pathlib import Path
-from urllib.request import Request, urlopen
-from urllib.error import HTTPError
-
-ROOT = Path(__file__).resolve().parents[2]
-RUN = ROOT / 'docs/validation/thesis-system-consistency-20261113'
-BASE = os.environ.get('AUDIT_API', 'http://127.0.0.1:8080/api')
-
-
-def call(path, method='GET', data=None, token=None):
-    headers = {'Content-Type': 'application/json'}
-    if token:
-        headers['Authorization'] = 'Bearer ' + token
-    request = Request(BASE + path, json.dumps(data).encode() if data is not None else None,
-                      headers, method=method)
-    try:
-        with urlopen(request, timeout=30) as response:
-            return response.status, json.load(response)
-    except HTTPError as error:
-        return error.code, json.loads(error.read())
+from audit_support import DATABASE, RUN, call, connect
 
 
 def main():
@@ -62,10 +42,7 @@ def main():
 
     # Use the model-independent DB fixture explicitly: normal APIs do not allow
     # students to assign a knowledge point manually. Do not alter seed records.
-    import pymysql
-    password = dict(line.split('=', 1) for line in (ROOT / '.local/mysql.env').read_text().splitlines())['MYSQL_ROOT_PASSWORD']
-    db = pymysql.connect(host='127.0.0.1', port=3307, user='root', password=password,
-                         database='wrongbook_browser', autocommit=True)
+    db = connect(as_dict=False)
     _, question = call('/question', 'POST', {'subjectId': 1, 'stem': '审计关联知识点删除边界'}, student)
     qid = question['data']
     try:
@@ -85,7 +62,7 @@ def main():
         call(f'/knowledge-point/{root_id}', 'DELETE', token=admin)
         db.close()
     (RUN / f'defect-probes-{phase}.json').write_text(json.dumps({
-        'phase': phase, 'scope': 'isolated wrongbook_browser; explicit Mock; direct SQL only for declared fixture',
+        'phase': phase, 'scope': f'isolated {DATABASE}, direct SQL only for declared fixture',
         'observations': rows, 'regression_assertions_passed': phase == 'after'}, ensure_ascii=False, indent=2) + '\n')
     print(json.dumps({'phase': phase, 'observed': len(rows), 'statuses': [r['http_status'] for r in rows]}))
 

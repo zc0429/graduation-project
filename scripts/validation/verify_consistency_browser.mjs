@@ -6,9 +6,9 @@ import { resolve } from 'node:path'
 const root = fileURLToPath(new URL('../../', import.meta.url))
 const require = createRequire(new URL('../../web/package.json', import.meta.url))
 const { chromium, expect } = require('@playwright/test')
-const run = resolve(root, 'docs/validation/thesis-system-consistency-20261113')
+const run = resolve(process.env.AUDIT_OUTPUT || resolve(root, '.local/graduation-audit'))
 const base = process.env.AUDIT_WEB || 'http://127.0.0.1:4175'
-const fixture = JSON.parse(readFileSync(resolve(root, '.local/browser-fixture.json'), 'utf8'))
+const fixture = JSON.parse(readFileSync(resolve(run, 'browser-fixture.json'), 'utf8'))
 const browser = await chromium.launch({ executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE || '/usr/bin/chromium', headless: true })
 const rows = [], created = {}
 mkdirSync(resolve(run, 'screenshots'), { recursive: true })
@@ -88,7 +88,10 @@ try {
   const unread = student.getByRole('button', { name: '标记已读', exact: true }).first()
   await expect(unread).toBeVisible()
   const readResponse = student.waitForResponse(r => /\/api\/message\/\d+\/read$/.test(r.url()) && r.request().method() === 'PUT')
-  await unread.click(); expect((await readResponse).status()).toBe(200)
+  await unread.click()
+  const read = await readResponse
+  expect(read.status()).toBe(200)
+  created.messageId = Number(read.url().split('/').at(-2))
   rows.push({ flow: 'teacher aggregate report and student generate/read message', passed: true })
 
   await student.goto(base + '/review')
@@ -99,9 +102,10 @@ try {
   await student.getByRole('button', { name: '开始重做', exact: true }).click()
   dialog = student.getByRole('dialog', { name: '重做这道错题' })
   await dialog.getByText('答对了', { exact: true }).click()
-  await mutation(student, '/api/practice', 'POST', () => dialog.getByRole('button', { name: '提交练习记录' }).click())
+  created.practiceId = await mutation(student, '/api/practice', 'POST', () => dialog.getByRole('button', { name: '提交练习记录' }).click())
   await expect(dialog).toBeHidden()
   await student.goto(base + '/review')
+  await expect(review).toBeVisible()
   await review.getByRole('button', { name: '完成复习' }).click()
   await mutation(student, `/api/review-plan/${fixture.planId}/finish`, 'PUT', () => student.getByRole('dialog').getByRole('button', { name: '确认完成' }).click())
   await expect(review).toHaveCount(0)

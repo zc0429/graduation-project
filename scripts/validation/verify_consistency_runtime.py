@@ -4,18 +4,17 @@ The model is explicitly Mock. Assertions concern persistence and access control,
 never GLM content quality. SQL fixtures for due dates/messages are labelled.
 """
 from datetime import date, timedelta
-from pathlib import Path
+from io import BytesIO
+from urllib.request import Request, urlopen
+from zipfile import ZipFile
 import json
 import re
 import time
-import pymysql
-from probe_consistency_defects import call, ROOT, RUN
+from audit_support import BASE, RUN, call, connect, controllers
 
 
 def main():
-    password = dict(line.split('=', 1) for line in (ROOT / '.local/mysql.env').read_text().splitlines())['MYSQL_ROOT_PASSWORD']
-    db = pymysql.connect(host='127.0.0.1', port=3307, user='root', password=password,
-                         database='wrongbook_browser', autocommit=True, cursorclass=pymysql.cursors.DictCursor)
+    db = connect()
     rows = []
 
     def sql(query, args=()):
@@ -25,12 +24,15 @@ def main():
 
     def check(name, path, method='GET', data=None, token=None, expected=200):
         status, body = call(path, method, data, token)
-        assert status == expected, (name, status, body)
+        assert status == expected, (name, status, body.get('message'))
+        assert body.get('code') == (0 if expected == 200 else expected), name
+        assert 'message' in body and 'data' in body, name
         # Never log tokens or full login/profile responses.
         rows.append({'case': name, 'method': method, 'path': path, 'http_status': status,
                      'business_code': body.get('code'), 'assertion': 'passed'})
         return body.get('data')
 
+    assert check('public health', '/health')['status'] == 'ok'
     tokens, users = {}, {}
     for role in ['student', 'teacher', 'admin']:
         data = check('seed login ' + role, '/auth/login', 'POST', {'username': role, 'password': '123456'})
@@ -38,15 +40,17 @@ def main():
     student, teacher, admin = (tokens[x] for x in ['student', 'teacher', 'admin'])
     name = 'audit_' + str(time.time_ns())[-14:]
     uid = check('FR01 registration', '/auth/register', 'POST', {'username': name, 'password': 'audit123456'})
+    assert sql('SELECT username FROM `user` WHERE id=%s', (uid,)) == [{'username': name}], 'API 与联调库不对应'
     other = check('FR01 new student login', '/auth/login', 'POST', {'username': name, 'password': 'audit123456'})['token']
     check('FR01 duplicate registration', '/auth/register', 'POST', {'username': name, 'password': 'audit123456'}, expected=400)
     check('FR01 invalid credentials', '/auth/login', 'POST', {'username': name, 'password': 'wrong'}, expected=401)
     check('FR01 profile update', '/user/profile', 'PUT', {'nickname': '审计临时账号', 'className': '仅文本无班级绑定'}, other)
     assert check('FR01 profile readback', '/user/profile', token=other)['nickname'] == '审计临时账号'
 
-    inventory = json.loads((RUN / 'inventory.json').read_text())
+    page = check('FR01 admin account page', '/user/page?pageNum=1&pageSize=100', token=admin)
+    assert page['records'] and all('password' not in user for user in page['records'])
     permission_rows = []
-    for endpoint in inventory['endpoints']:
+    for endpoint in controllers():
         if endpoint['roles'] == ['public']:
             continue
         path = re.sub(r'\{[^}]+\}', '1', endpoint['path'].removeprefix('/api'))
@@ -76,6 +80,7 @@ def main():
     q2 = check('FR07 same-owner reference question', '/question', 'POST', {'subjectId': 1, 'stem': '审计：另一道二次函数值域', 'answer': '[0,9]'}, student)
     foreign_q = check('FR04 other student question', '/question', 'POST', {'subjectId': 1, 'stem': '他人的私有题'}, other)
     cycle = []
+    variants = []
 
     def snapshot(step):
         value = sql('SELECT (SELECT COUNT(*) FROM learning_content WHERE question_id=%s) knowledge_rows,'
@@ -88,6 +93,19 @@ def main():
         return value
 
     try:
+        detail = check('FR04 read owned question', f'/question/{qid}', token=student)
+        assert detail['source'] == name and 'embedding' not in detail
+        page = check('FR04 student page', '/question/page?subjectId=1&pageNum=1&pageSize=10', token=student)
+        assert any(q['id'] == qid for q in page['records'])
+        assert all(q['userId'] == users['student'] and q['subjectId'] == 1 for q in page['records'])
+        export = '/question/export?subjectId=1'
+        with urlopen(Request(BASE + export, headers={'Authorization': 'Bearer ' + student}), timeout=30) as response:
+            assert response.status == 200 and 'attachment' in response.headers.get('Content-Disposition', '')
+            with ZipFile(BytesIO(response.read())) as book:
+                assert 'xl/worksheets/sheet1.xml' in book.namelist()
+                assert name.encode() in b''.join(book.read(f) for f in book.namelist() if f.endswith('.xml'))
+        rows.append({'case': 'FR12 export own XLSX', 'method': 'GET', 'path': export, 'http_status': 200,
+                     'business_code': None, 'assertion': 'passed'})
         plans = sql('SELECT plan_date,review_stage FROM review_plan WHERE question_id=%s ORDER BY review_stage', (qid,))
         assert [p['plan_date'] for p in plans] == [date.today() + timedelta(days=i) for i in [1, 2, 4, 7, 15]]
         snapshot('create: five fixed dates')
@@ -102,6 +120,8 @@ def main():
         # Explicitly verifies the old variant endpoint has its own pool boundary.
         variants = check('FR08 legacy variant generation before original attempt', f'/variant/generate/{qid}', 'POST', token=student)
         assert len(variants) == 3
+        listed = check('FR08 list stored variants', f'/variant/list?questionId={qid}', token=student)
+        assert [v['id'] for v in listed] == [v['id'] for v in variants]
         assert check('FR08 unified next still returns original', f'/learning/practice/next/{qid}', 'POST', token=student)['source'] == 'original'
         check('FR10 incorrect original consumes only original', '/practice', 'POST', {'questionId': qid, 'isCorrect': 0}, student)
         assert check('FR08 reuse stored unpracticed variant', f'/learning/practice/next/{qid}', 'POST', token=student)['source'] == 'existing'
@@ -116,6 +136,9 @@ def main():
         assert final['mastery'] == 15 and final['practice_rows'] == 5 and final['finished_plans'] == 0
         history = check('FR10 history is own', '/practice/page?pageSize=100', token=student)
         assert all(p['userId'] == users['student'] for p in history['records'])
+        assert sum(p.get('currentQuestionId') == qid for p in history['records']) == 5
+        progress = check('FR08 progress readback', f'/learning/practice/progress/{qid}', token=student)
+        assert progress == {'originalPracticed': True, 'practicedVariantIds': [v['id'] for v in variants]}
         check('FR10 exclusive target validation', '/practice', 'POST', {'questionId': qid, 'variantId': variants[0]['id'], 'isCorrect': 1}, student, expected=400)
         for suffix, method in [(f'/question/{qid}', 'GET'), (f'/question/{qid}', 'DELETE'),
                                (f'/ai/analysis/{qid}', 'GET'), (f'/ai/analyze/{qid}', 'POST'),
@@ -140,8 +163,10 @@ def main():
         similar = check('FR07 same-owner recommendation', f'/recommend/similar?questionId={qid}', token=student)
         assert any(q['id'] == q2 for q in similar)
         assert all(q['userId'] == users['student'] and q['id'] != qid for q in similar)
-        # SQL moves exactly one owned plan to today for review UI/API; no GLM experiment date is changed.
         pid = sql('SELECT id FROM review_plan WHERE question_id=%s ORDER BY review_stage LIMIT 1', (qid,))[0]['id']
+        check('FR09 future plan rejected', f'/review-plan/{pid}/finish', 'PUT', token=student, expected=400)
+        assert sql('SELECT finish_time FROM review_plan WHERE id=%s', (pid,))[0]['finish_time'] is None
+        # SQL moves exactly one owned plan to today for review UI/API; no GLM experiment date is changed.
         sql('UPDATE review_plan SET plan_date=CURRENT_DATE WHERE id=%s', (pid,))
         due = check('FR09 due list', '/review-plan/today', token=student)
         assert any(p['id'] == pid for p in due)
@@ -172,27 +197,43 @@ def main():
         check('FR04 core edit invalidates persisted derived rows', f'/question/{qid}', 'PUT', {'subjectId': 1, 'stem': '审计修改后的有效题干', 'answer': '[0,5]'}, student)
         for table in ['learning_content', 'variant_question', 'ai_analysis']:
             assert sql('SELECT COUNT(*) n FROM ' + table + ' WHERE question_id=%s', (qid,))[0]['n'] == 0
+        history = check('FR10 old variant no longer links to a question', '/practice/page?pageSize=100', token=student)
+        old = [p for p in history['records'] if p.get('variantId') in {v['id'] for v in variants}]
+        assert len(old) == 3 and not any(p.get('currentQuestionId') for p in old)
         check('FR01 admin cannot disable itself', f'/user/{users["admin"]}', 'DELETE', token=admin, expected=400)
         check('FR01 disable user', f'/user/{uid}', 'DELETE', token=admin)
         check('FR01 old session rejected after disable', '/user/profile', token=other, expected=401)
         check('FR01 disabled login rejected', '/auth/login', 'POST', {'username': name, 'password': 'audit123456'}, expected=401)
     finally:
+        sql('DELETE p FROM practice_record p LEFT JOIN variant_question v ON v.id=p.variant_id '
+            'WHERE p.user_id=%s AND (p.question_id=%s OR v.question_id=%s)', (users['student'], qid, qid))
+        for v in variants:
+            sql('DELETE FROM practice_record WHERE user_id=%s AND variant_id=%s', (users['student'], v['id']))
         for question_id in [qid, q2]:
-            call(f'/question/{question_id}', 'DELETE', token=student)
+            check('FR04 delete question', f'/question/{question_id}', 'DELETE', token=student)
         # Direct cleanup is confined to disposable fixtures, including a now disabled user.
         for question_id in [qid, q2, foreign_q]:
             for table in ['learning_content', 'ai_analysis', 'variant_question', 'review_plan']:
                 sql('DELETE FROM ' + table + ' WHERE question_id=%s', (question_id,))
             sql('DELETE FROM question WHERE id=%s', (question_id,))
-        call(f'/knowledge-point/{leaf}', 'DELETE', token=admin)
-        call(f'/knowledge-point/{chapter}', 'DELETE', token=admin)
+        check('FR03 delete leaf', f'/knowledge-point/{leaf}', 'DELETE', token=admin)
+        check('FR03 delete chapter', f'/knowledge-point/{chapter}', 'DELETE', token=admin)
         sql('DELETE FROM subject WHERE id=%s', (subject,))
         sql('DELETE FROM user WHERE id=%s', (uid,))
-    (RUN / 'runtime-api-audit.json').write_text(json.dumps({'model': 'explicit Mock; no external GLM request',
+    # Match concrete paths (including numeric question IDs) to each mapped method.
+    inventory = controllers()
+    def is_call(endpoint, row):
+        pattern = re.sub(r'\{[^}]+\}', '[0-9]+', endpoint['path'])
+        return endpoint['method'] == row['method'] and re.fullmatch(pattern, '/api' + row['path'].split('?')[0])
+    for endpoint in inventory:
+        expected = 400 if endpoint['path'] == '/api/question-recognition/recognize' else 200
+        assert any(is_call(endpoint, row) and row['http_status'] == expected for row in rows), endpoint
+    (RUN / 'runtime-api-audit.json').write_text(json.dumps({'model': 'explicit Mock, recognition disabled',
+        'covered_mappings': len(inventory),
         'cases': rows, 'permission_sweep': permission_rows, 'cycle_snapshots': cycle,
         'fixtures': 'SQL declares candidate vectors, one due date, and removes only task data; not historical experiments',
         'passed': True}, ensure_ascii=False, indent=2) + '\n')
-    print(json.dumps({'api_steps': len(rows), 'permission_assertions': len(permission_rows), 'cycle_snapshots': len(cycle), 'passed': True}))
+    print(json.dumps({'covered_mappings': len(inventory), 'api_steps': len(rows), 'permission_assertions': len(permission_rows), 'cycle_snapshots': len(cycle), 'passed': True}))
     db.close()
 
 
