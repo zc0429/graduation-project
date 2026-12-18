@@ -3,7 +3,7 @@
 The model is explicitly Mock. Assertions concern persistence and access control,
 never GLM content quality. SQL fixtures for due dates/messages are labelled.
 """
-from datetime import date, timedelta
+from datetime import timedelta
 from io import BytesIO
 from urllib.request import Request, urlopen
 from zipfile import ZipFile
@@ -28,6 +28,8 @@ def main():
         assert body.get('code') == (0 if expected == 200 else expected), name
         assert 'message' in body and 'data' in body, name
         # Never log tokens or full login/profile responses.
+        if path == '/question-recognition/recognize':
+            assert '图片识别功能未启用' in body['message']
         rows.append({'case': name, 'method': method, 'path': path, 'http_status': status,
                      'business_code': body.get('code'), 'assertion': 'passed'})
         return body.get('data')
@@ -107,7 +109,10 @@ def main():
         rows.append({'case': 'FR12 export own XLSX', 'method': 'GET', 'path': export, 'http_status': 200,
                      'business_code': None, 'assertion': 'passed'})
         plans = sql('SELECT plan_date,review_stage FROM review_plan WHERE question_id=%s ORDER BY review_stage', (qid,))
-        assert [p['plan_date'] for p in plans] == [date.today() + timedelta(days=i) for i in [1, 2, 4, 7, 15]]
+        # Compare with the persisted Asia/Shanghai creation day, even when the test runner is abroad.
+        day = sql('SELECT DATE(create_time) AS created_day FROM question WHERE id=%s', (qid,))[0]['created_day']
+        assert [p['review_stage'] for p in plans] == [1, 2, 3, 4, 5]
+        assert [p['plan_date'] for p in plans] == [day + timedelta(days=i) for i in [1, 2, 4, 7, 15]]
         snapshot('create: five fixed dates')
         knowledge = check('FR06 first knowledge', f'/learning/knowledge/{qid}', 'POST', token=student)
         assert not knowledge['reused']
@@ -193,7 +198,7 @@ def main():
             assert any(a['id'] == aid for a in check('FR14 visible to ' + role, '/announcement/list', token=tokens[role]))
         sql('DELETE FROM announcement WHERE id=%s', (aid,))
         # Recognition is explicitly disabled. This proves fallback, not image quality.
-        check('FR04 recognition unavailable retains manual workflow', '/question-recognition/recognize', 'POST', {'imageBase64': 'data:image/png;base64,iVBORw0KGgo='}, student, expected=400)
+        check('FR04 recognition unavailable retains manual workflow', '/question-recognition/recognize', 'POST', {'imageBase64': 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/WfQAAAAASUVORK5CYII='}, student, expected=400)
         check('FR04 core edit invalidates persisted derived rows', f'/question/{qid}', 'PUT', {'subjectId': 1, 'stem': '审计修改后的有效题干', 'answer': '[0,5]'}, student)
         for table in ['learning_content', 'variant_question', 'ai_analysis']:
             assert sql('SELECT COUNT(*) n FROM ' + table + ' WHERE question_id=%s', (qid,))[0]['n'] == 0

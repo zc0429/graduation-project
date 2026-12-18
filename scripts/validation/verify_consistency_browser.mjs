@@ -7,9 +7,9 @@ const root = fileURLToPath(new URL('../../', import.meta.url))
 const require = createRequire(new URL('../../web/package.json', import.meta.url))
 const { chromium, expect } = require('@playwright/test')
 const run = resolve(process.env.AUDIT_OUTPUT || resolve(root, '.local/graduation-audit'))
-const base = process.env.AUDIT_WEB || 'http://127.0.0.1:4175'
+const base = (process.env.AUDIT_WEB || 'http://127.0.0.1:4175').replace(/\/+$/, '')
 const fixture = JSON.parse(readFileSync(resolve(run, 'browser-fixture.json'), 'utf8'))
-const browser = await chromium.launch({ executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE || '/usr/bin/chromium', headless: true })
+const browser = await chromium.launch({ executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE || undefined, headless: true })
 const rows = [], created = {}
 mkdirSync(resolve(run, 'screenshots'), { recursive: true })
 async function login(role) {
