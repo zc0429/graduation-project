@@ -1,0 +1,122 @@
+[
+  {
+    "case": "MATH-QUAD-001",
+    "questionId": 1,
+    "owner": "student",
+    "referenceIds": [],
+    "correctPractices": 2,
+    "analysis_matches_archive": true,
+    "analysis_sha256": "e51ea88c10d3b3116e28ed72fb93c1b2b67f5fa7f8e9a26c3aa727dd554133c0"
+  },
+  {
+    "case": "MATH-QUAD-002",
+    "questionId": 2,
+    "owner": "student",
+    "referenceIds": [
+      1
+    ],
+    "correctPractices": 1,
+    "analysis_matches_archive": true,
+    "analysis_sha256": "014555b005e7c0860c4dd57d907326463509a34b27c516d3c955fd5eeab78dcb"
+  },
+  {
+    "case": "MATH-QUAD-003",
+    "questionId": 3,
+    "owner": "student",
+    "referenceIds": [
+      1,
+      2
+    ],
+    "correctPractices": 0,
+    "analysis_matches_archive": true,
+    "analysis_sha256": "042fe3617c5b78c11d5e6ffd878119b7689c68e4f2b7f672d6e1e57df6af1c64"
+  },
+  {
+    "case": "MATH-LINEAR-001",
+    "questionId": 4,
+    "owner": "student",
+    "referenceIds": [
+      1,
+      2,
+      3
+    ],
+    "correctPractices": 4,
+    "analysis_matches_archive": true,
+    "analysis_sha256": "1757c174b5ea52f2519ab0c33057c0c165501106c8d8d4ffcf4a444c0310f518"
+  },
+  {
+    "case": "MATH-CONG-001",
+    "questionId": 5,
+    "owner": "student",
+    "referenceIds": [
+      1,
+      2,
+      3
+    ],
+    "correctPractices": 3,
+    "analysis_matches_archive": true,
+    "analysis_sha256": "6cd610eb53b89730eff5d5f426d0958f3ce14e0234bfe86c6dd320a588ca615c"
+  },
+  {
+    "case": "PHYSICS-N2-001",
+    "questionId": 6,
+    "owner": "student",
+    "referenceIds": [],
+    "correctPractices": 1,
+    "analysis_matches_archive": true,
+    "analysis_sha256": "2958af8987c9e85d8ccd6758c5a219a83f5d76000f9d58e1f36c53b625d8ecec"
+  },
+  {
+    "case": "PHYSICS-FRIC-003",
+    "questionId": 7,
+    "owner": "student",
+    "referenceIds": [
+      6
+    ],
+    "correctPractices": 2,
+    "analysis_matches_archive": true,
+    "analysis_sha256": "2ae504ea49718dcac9409433c44c8fdd21e2bef48973ef5db0b2ee9bc7ead6f6"
+  },
+  {
+    "case": "BROWSER-GLM-225",
+    "questionId": 8,
+    "owner": "student",
+    "referenceIds": [
+      1,
+      2,
+      3
+    ],
+    "correctPractices": 3,
+    "analysis_matches_archive": true,
+    "analysis_sha256": "fa07cc92ba4493bf15c54dabf9adbc738178a12d6a79d6a35a3920f0e8d911b6"
+  },
+  {
+    "case": "MATH-LINEAR-002",
+    "questionId": 9,
+    "owner": "second_student",
+    "referenceIds": [],
+    "correctPractices": 2,
+    "analysis_matches_archive": true,
+    "analysis_sha256": "de077c32e048c5aa79c4f5dd77226a477eab9baddf9e728ab3461e3af1600369"
+  },
+  {
+    "case": "MATH-LINEAR-003",
+    "questionId": 10,
+    "owner": "second_student",
+    "referenceIds": [
+      9
+    ],
+    "correctPractices": 5,
+    "analysis_matches_archive": true,
+    "analysis_sha256": "5c92d3fbd01ce3174c1703b788851d859be9fae7a6960069ee5e9f16e7afa3bb"
+  },
+  {
+    "case": "PHYSICS-OHM-001",
+    "questionId": 11,
+    "owner": "second_student",
+    "referenceIds": [],
+    "correctPractices": 3,
+    "analysis_matches_archive": true,
+    "analysis_sha256": "9cae6b82b6aec50a269a9170f8e768db0f4a9636cde6e9b8a37be6204ae098a7"
+  }
+]

@@ -1,0 +1,39 @@
+{
+  "accountTotals": [
+    {
+      "questions": 8,
+      "mastery_total": 220.0,
+      "mastery": 27.5,
+      "total": 16,
+      "done": 3.0,
+      "practices": 17
+    },
+    {
+      "questions": 3,
+      "mastery_total": 150.0,
+      "mastery": 50.0,
+      "total": 6,
+      "done": 2.0,
+      "practices": 10
+    }
+  ],
+  "mainAnalysis": {
+    "id": 8,
+    "question_id": 8,
+    "reference_ids": "[1,2,3]"
+  },
+  "variants": [
+    {
+      "id": 1,
+      "no_answer": 1
+    },
+    {
+      "id": 2,
+      "no_answer": 1
+    },
+    {
+      "id": 3,
+      "no_answer": 1
+    }
+  ]
+}

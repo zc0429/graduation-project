@@ -1,0 +1,117 @@
+{
+  "entries": [
+    {
+      "name": "question-create",
+      "first": ".question-create-page",
+      "last": ".question-create-page",
+      "clip": {
+        "x": 282,
+        "y": 98,
+        "width": 1040,
+        "height": 1084
+      },
+      "sha256": "a2c22b8c9033f158d552267f7018c9b2f7481ccd0d999d7128257e6a5aba45ac"
+    },
+    {
+      "name": "knowledge",
+      "first": ".resource-panel:nth-of-type(1)",
+      "last": ".resource-panel:nth-of-type(1)",
+      "clip": {
+        "x": 310,
+        "y": 734,
+        "width": 984,
+        "height": 176
+      },
+      "sha256": "1ff4c117d507e979b72480dbd14d9ee16633c139513bad6d9064171e41160e27"
+    },
+    {
+      "name": "practice",
+      "first": ".resource-panel:nth-of-type(2)",
+      "last": ".resource-panel:nth-of-type(2)",
+      "clip": {
+        "x": 310,
+        "y": 922,
+        "width": 984,
+        "height": 313
+      },
+      "sha256": "93cfbc20645c6255ef8cc433dd464c5fb1ea4a8af56e340d116690ff4b12a538"
+    },
+    {
+      "name": "analysis",
+      "first": ".analysis-workbench",
+      "last": ".analysis-workbench",
+      "clip": {
+        "x": 282,
+        "y": 602,
+        "width": 1040,
+        "height": 402
+      },
+      "sha256": "b1bdf1aabafb728b051b514c6f0d2fb4b06e8fadc4272e545e00199d87438460"
+    },
+    {
+      "name": "references",
+      "first": ".analysis-workbench",
+      "last": ".analysis-workbench",
+      "clip": {
+        "x": 282,
+        "y": 602,
+        "width": 1040,
+        "height": 264
+      },
+      "sha256": "a4c7818f148d674aa785a1dfd9ae3a9befcbb20117de4687b4d7e934e3382e98"
+    },
+    {
+      "name": "variants",
+      "first": ".analysis-workbench",
+      "last": ".analysis-workbench",
+      "clip": {
+        "x": 282,
+        "y": 602,
+        "width": 1040,
+        "height": 660
+      },
+      "sha256": "305d6cb058e7911c7a23d468fa9d564003db0fb6d746bc82505ff7a477184a65"
+    },
+    {
+      "name": "student-report",
+      "first": ".stats-grid",
+      "last": ".insight-grid",
+      "clip": {
+        "x": 282,
+        "y": 262,
+        "width": 1040,
+        "height": 641
+      },
+      "sha256": "4739660a2b38f28ec3fca6b4f08c837ec8b16ba9d845a43cf55081d2b80e0fe0"
+    },
+    {
+      "name": "teacher-report",
+      "first": ".scope-note",
+      "last": ".insight-grid",
+      "clip": {
+        "x": 282,
+        "y": 256,
+        "width": 1040,
+        "height": 768
+      },
+      "sha256": "204b0d75a02892481189b39132275bdeea61cb18d52632cab3228b727b86af80"
+    }
+  ],
+  "errors": [],
+  "student": {
+    "newQuestionCount": 8,
+    "totalQuestionCount": 8,
+    "reviewFinishedCount": 3,
+    "reviewTotalCount": 16,
+    "masteryAvg": 27.5,
+    "practices": 17
+  },
+  "teacher": {
+    "newQuestionCount": 11,
+    "totalQuestionCount": 11,
+    "reviewFinishedCount": 5,
+    "reviewTotalCount": 22,
+    "masteryAvg": 33.6,
+    "practices": 27
+  }
+}

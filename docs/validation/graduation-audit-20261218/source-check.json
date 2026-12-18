@@ -1,0 +1,64 @@
+{
+  "thesis": {
+    "chapters": 9,
+    "figures": 38,
+    "tables": 30,
+    "FRs": 14
+  },
+  "code": {
+    "excerpts": 26,
+    "source_lines": 277
+  },
+  "database": {
+    "tables": 11,
+    "columns": 88,
+    "indexes": 20,
+    "entity_mappers": 11
+  },
+  "api": {
+    "mappings": 39,
+    "public": 3,
+    "pc": 38,
+    "mobile": 15,
+    "pages": 9,
+    "tabs": 4,
+    "compiled_manifest_checked": true
+  },
+  "references": {
+    "total": 27,
+    "2024-2026": 23,
+    "2025-2027_published_by_audit": 15,
+    "foreign_language": 5,
+    "citation_first_appearance": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27
+    ],
+    "opening_report_unchanged": true,
+    "chinese_first": true
+  }
+}
