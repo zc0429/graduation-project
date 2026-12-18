@@ -21,6 +21,7 @@ import MasteryIndicator from '@/components/MasteryIndicator.vue'
 import PageHeader from '@/components/PageHeader.vue'
 import PaperPanel from '@/components/PaperPanel.vue'
 import { useUserStore } from '@/store/user'
+import { learningDate, learningTimeZone } from '@/utils/learning-date'
 
 const router = useRouter()
 const route = useRoute()
@@ -42,13 +43,9 @@ const adminStats = ref<Record<'users' | 'subjects' | 'knowledge' | 'announcement
   announcements: undefined,
 })
 
-const overdueCount = computed(() => plans.value.filter((item) => item.status === 2 || item.planDate < today()).length)
+const overdueCount = computed(() => plans.value.filter((item) => item.status === 2 || item.planDate < learningDate()).length)
 const todayCount = computed(() => Math.max(0, plans.value.length - overdueCount.value))
 const weakPoints = computed(() => report.value?.weakPoints.slice(0, 5) || [])
-
-function today() {
-  return new Date().toLocaleDateString('sv-SE')
-}
 
 function subjectName(id?: number) {
   return subjects.value.find((item) => item.id === id)?.name || '未标注科目'
@@ -128,7 +125,7 @@ onMounted(load)
     <template v-else-if="store.role === 'student'">
       <section class="student-hero">
         <PaperPanel variant="lined" class="focus-board">
-          <div class="focus-date"><strong>{{ new Date().getDate().toString().padStart(2, '0') }}</strong><span>{{ new Date().toLocaleDateString('zh-CN', { month: '2-digit', weekday: 'short' }) }}</span></div>
+          <div class="focus-date"><strong>{{ learningDate().slice(-2) }}</strong><span>{{ new Date().toLocaleDateString('zh-CN', { month: '2-digit', weekday: 'short', timeZone: learningTimeZone }) }}</span></div>
           <p class="panel-kicker">今日学习焦点</p>
           <h2 v-if="!sourceFailed('plans')">先处理 <em>{{ overdueCount }}</em> 道逾期题，<br>再完成 <em>{{ todayCount }}</em> 道今日复习。</h2>
           <h2 v-else>复习任务暂时不可用，<br>仍可继续录入和整理错题。</h2>
@@ -154,7 +151,7 @@ onMounted(load)
           <AsyncState v-if="sourceFailed('plans')" status="error" compact title="复习清单暂不可用" description="任务数量未按 0 处理。" @retry="load" />
           <AsyncState v-else-if="plans.length === 0" status="empty" compact title="今天没有到期任务" description="新录入的错题会自动进入 1/2/4/7/15 天复习节奏。" />
           <button v-for="(plan, index) in plans.slice(0, 4)" :key="plan.id" class="task-row" type="button" @click="router.push(`/question/${plan.questionId}`)">
-            <span class="task-index">{{ index + 1 }}</span><span><strong>{{ plan.stemSummary || `错题 #${plan.questionId}` }}</strong><small>{{ subjectName(plan.subjectId) }} · 第 {{ plan.reviewStage }} / 5 轮</small></span><em :class="{ overdue: plan.status === 2 || plan.planDate < today() }">{{ plan.status === 2 || plan.planDate < today() ? '已逾期' : '今日' }}</em>
+            <span class="task-index">{{ index + 1 }}</span><span><strong>{{ plan.stemSummary || `错题 #${plan.questionId}` }}</strong><small>{{ subjectName(plan.subjectId) }} · 第 {{ plan.reviewStage }} / 5 轮</small></span><em :class="{ overdue: plan.status === 2 || plan.planDate < learningDate() }">{{ plan.status === 2 || plan.planDate < learningDate() ? '已逾期' : '今日' }}</em>
           </button>
         </PaperPanel>
 

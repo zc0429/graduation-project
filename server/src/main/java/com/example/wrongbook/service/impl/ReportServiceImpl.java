@@ -16,6 +16,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.time.DayOfWeek;
+import java.time.Clock;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -31,6 +32,7 @@ import java.util.stream.Collectors;
 public class ReportServiceImpl implements ReportService {
 
     private final QuestionMapper questionMapper;
+    private final Clock clock;
     private final ReviewPlanMapper reviewPlanMapper;
     private final PracticeRecordMapper practiceRecordMapper;
     private final KnowledgePointMapper knowledgePointMapper;
@@ -38,9 +40,9 @@ public class ReportServiceImpl implements ReportService {
 
     @Override
     public WeeklyReportVO weekly() {
-        // 学生返回本人数据；教师不限制 userId，返回科目维度聚合（教师班级视角缺口占位）
+        // 学生返回本人数据；教师不限制 userId，返回全站汇总和知识点分组统计
         Long userId = "student".equals(UserContext.getRole()) ? UserContext.getUserId() : null;
-        LocalDate weekStart = LocalDate.now().with(DayOfWeek.MONDAY);
+        LocalDate weekStart = LocalDate.now(clock).with(DayOfWeek.MONDAY);
         LocalDateTime weekStartTime = weekStart.atStartOfDay();
 
         WeeklyReportVO vo = new WeeklyReportVO();

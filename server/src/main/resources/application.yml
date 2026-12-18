@@ -14,6 +14,10 @@ spring:
   # 从工作目录 .env 读取敏感配置（.env 不入库，见 .env.example）
   config:
     import: optional:file:./.env[.properties]
+  datasource:
+    hikari:
+      # 与两端的学习日、复习计划和周报一致，避免数据库宿主机使用 UTC 时跨日。
+      connection-init-sql: "SET time_zone = '+08:00'"
   jackson:
     date-format: yyyy-MM-dd HH:mm:ss
     time-zone: Asia/Shanghai

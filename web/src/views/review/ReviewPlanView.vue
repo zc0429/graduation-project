@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
+import { learningDate } from '@/utils/learning-date'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { Check, Clock, Right, Timer } from '@element-plus/icons-vue'
 import { reviewPlanApi, subjectApi, type ReviewPlanItem, type Subject } from '@/api'
@@ -17,7 +18,6 @@ const error = ref('')
 const finishingId = ref<number>()
 const filter = ref<'all' | 'overdue' | 'today'>('all')
 
-const todayText = computed(() => new Date().toLocaleDateString('sv-SE'))
 const overduePlans = computed(() => plans.value.filter(isOverdue))
 const todayPlans = computed(() => plans.value.filter((plan) => !isOverdue(plan)))
 const visiblePlans = computed(() => {
@@ -27,7 +27,7 @@ const visiblePlans = computed(() => {
 })
 
 function isOverdue(plan: ReviewPlanItem) {
-  return plan.status === 2 || plan.planDate < todayText.value
+  return plan.status === 2 || plan.planDate < learningDate()
 }
 
 function subjectName(id?: number) {

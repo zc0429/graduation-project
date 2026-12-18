@@ -14,6 +14,7 @@ import com.example.wrongbook.util.QuestionContent;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.time.Clock;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
@@ -24,15 +25,16 @@ import java.util.stream.Collectors;
 @RequiredArgsConstructor
 public class ReviewPlanServiceImpl implements ReviewPlanService {
 
-    /** 艾宾浩斯遗忘曲线复习节点（第 1/2/4/7/15 天，论文 5.3 类设计 (6)） */
+    /** 固定复习间隔（论文 7.4.6） */
     private static final int[] REVIEW_DAYS = {1, 2, 4, 7, 15};
 
+    private final Clock clock;
     private final ReviewPlanMapper reviewPlanMapper;
     private final QuestionMapper questionMapper;
 
     @Override
     public void createPlans(Question question) {
-        LocalDate base = LocalDate.now();
+        LocalDate base = LocalDate.now(clock);
         for (int i = 0; i < REVIEW_DAYS.length; i++) {
             ReviewPlan plan = new ReviewPlan();
             plan.setUserId(question.getUserId());
@@ -47,18 +49,20 @@ public class ReviewPlanServiceImpl implements ReviewPlanService {
     public List<ReviewPlanVO> today() {
         LambdaQueryWrapper<ReviewPlan> wrapper = new LambdaQueryWrapper<>();
         wrapper.eq(ReviewPlan::getUserId, UserContext.getUserId())
-                .le(ReviewPlan::getPlanDate, LocalDate.now())
-                .ne(ReviewPlan::getStatus, 1)
+                .le(ReviewPlan::getPlanDate, LocalDate.now(clock))
+                .in(ReviewPlan::getStatus, 0, 2)
                 .orderByAsc(ReviewPlan::getPlanDate)
-                .orderByAsc(ReviewPlan::getReviewStage);
+                .orderByAsc(ReviewPlan::getReviewStage, ReviewPlan::getId);
         List<ReviewPlan> plans = reviewPlanMapper.selectList(wrapper);
         if (plans.isEmpty()) {
             return List.of();
         }
-        Map<Long, Question> questionMap = questionMapper.selectBatchIds(
-                        plans.stream().map(ReviewPlan::getQuestionId).distinct().toList())
+        Map<Long, Question> questionMap = questionMapper.selectList(new LambdaQueryWrapper<Question>()
+                        .select(Question::getId, Question::getSubjectId, Question::getMastery, Question::getStem)
+                        .eq(Question::getUserId, UserContext.getUserId())
+                        .in(Question::getId, plans.stream().map(ReviewPlan::getQuestionId).distinct().toList()))
                 .stream().collect(Collectors.toMap(Question::getId, q -> q));
-        return plans.stream().map(plan -> {
+        return plans.stream().filter(plan -> questionMap.containsKey(plan.getQuestionId())).map(plan -> {
             ReviewPlanVO vo = new ReviewPlanVO();
             vo.setId(plan.getId());
             vo.setQuestionId(plan.getQuestionId());
@@ -66,18 +70,21 @@ public class ReviewPlanServiceImpl implements ReviewPlanService {
             vo.setPlanDate(plan.getPlanDate());
             vo.setStatus(plan.getStatus());
             Question q = questionMap.get(plan.getQuestionId());
-            if (q != null) {
-                vo.setSubjectId(q.getSubjectId());
-                vo.setMastery(q.getMastery());
-                String stem = QuestionContent.plainText(q.getStem());
-                vo.setStemSummary(stem.length() > 60 ? stem.substring(0, 60) + "…" : stem);
-            }
+            vo.setSubjectId(q.getSubjectId());
+            vo.setMastery(q.getMastery());
+            String stem = QuestionContent.plainText(q.getStem());
+            vo.setStemSummary(stem.length() > 60 ? stem.substring(0, 60) + "…" : stem);
             return vo;
         }).collect(Collectors.toList());
     }
 
     @Override
     public void finish(Long id) {
+        LocalDateTime now = LocalDateTime.now(clock);
+        if (reviewPlanMapper.finishDue(id, UserContext.getUserId(), now.toLocalDate(), now) == 1) {
+            return;
+        }
+        // 更新失败才查询原因，重复请求不会改写首次完成时间。
         ReviewPlan plan = reviewPlanMapper.selectById(id);
         if (plan == null) {
             throw new BizException(ResultCode.NOT_FOUND.getCode(), "复习任务不存在");
@@ -88,8 +95,9 @@ public class ReviewPlanServiceImpl implements ReviewPlanService {
         if (plan.getStatus() == 1) {
             throw new BizException("该复习任务已完成");
         }
-        plan.setStatus(1);
-        plan.setFinishTime(LocalDateTime.now());
-        reviewPlanMapper.updateById(plan);
+        if (plan.getPlanDate().isAfter(now.toLocalDate())) {
+            throw new BizException("复习任务尚未到期");
+        }
+        throw new BizException(ResultCode.NOT_FOUND.getCode(), "复习任务关联的错题不存在");
     }
 }
